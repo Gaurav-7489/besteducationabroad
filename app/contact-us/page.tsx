@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { contact } from "@/lib/site";
 import PageHero from "@/components/sections/PageHero";
 import EnquiryForm from "@/components/forms/EnquiryForm";
@@ -12,11 +12,48 @@ export const metadata: Metadata = {
   description: "Contact Best Education Abroad in Gurugram. Call, WhatsApp or email for free counselling and university partnership enquiries.",
 };
 
+// Each card uses the colour people already associate with that action.
 const cards = [
-  { Icon: Phone, label: "Call", value: contact.phoneDisplay, href: contact.phoneHref },
-  { Icon: WhatsappIcon, label: "WhatsApp", value: "Chat with a counsellor", href: contact.whatsapp },
-  { Icon: Mail, label: "Email", value: contact.email, href: `mailto:${contact.email}` },
-  { Icon: MapPin, label: "Office", value: contact.address, href: "https://maps.google.com/?q=Gurugram,Haryana,India" },
+  {
+    Icon: Phone,
+    label: "Call",
+    value: contact.phoneDisplay,
+    action: "Tap to call",
+    href: contact.phoneHref,
+    card: "bg-[#1a73e8] text-white",
+    badge: "bg-white text-[#1a73e8]",
+    sub: "text-white/75",
+  },
+  {
+    Icon: WhatsappIcon,
+    label: "WhatsApp",
+    value: "Chat with a counsellor",
+    action: "Open chat",
+    href: contact.whatsapp,
+    card: "bg-[#25D366] text-white",
+    badge: "bg-white text-[#25D366]",
+    sub: "text-white/85",
+  },
+  {
+    Icon: Mail,
+    label: "Email",
+    value: contact.email,
+    action: "Send an email",
+    href: `mailto:${contact.email}`,
+    card: "bg-[#ea4335] text-white",
+    badge: "bg-white text-[#ea4335]",
+    sub: "text-white/80",
+  },
+  {
+    Icon: MapPin,
+    label: "Office",
+    value: contact.address,
+    action: "Open in Maps",
+    href: "https://maps.google.com/?q=Gurugram,Haryana,India",
+    card: "map-card text-ink ring-1 ring-line",
+    badge: "bg-[#ea4335] text-white",
+    sub: "text-muted",
+  },
 ];
 
 export default function ContactUs() {
@@ -25,21 +62,29 @@ export default function ContactUs() {
       <PageHero eyebrow="Contact us" title="Contact us" intro="Students, parents and universities can reach us by phone, WhatsApp or email." />
 
       <section className="container-x py-16">
-        <Stagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1.45fr_1fr]">
-          {cards.map(({ Icon, label, value, href }) => (
+        <Stagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1.35fr_1fr]">
+          {cards.map(({ Icon, label, value, href, action, card, badge, sub }) => (
             <StaggerItem key={label}>
               <a
                 href={href}
                 target={href.startsWith("http") ? "_blank" : undefined}
                 rel="noreferrer"
-                className="group flex h-full flex-col justify-between gap-10 rounded-[28px] bg-white p-6 ring-1 ring-line transition-all duration-500 ease-out-expo hover:-translate-y-1 hover:bg-sun"
+                className={`group relative flex h-full min-h-48 flex-col justify-between gap-8 overflow-hidden rounded-[28px] p-6 shadow-[0_18px_40px_-24px_rgba(13,13,15,0.45)] transition-all duration-500 ease-out-expo hover:-translate-y-1.5 hover:shadow-[0_28px_50px_-24px_rgba(13,13,15,0.55)] ${card}`}
               >
-                <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-paper">
-                  <Icon className="size-5" />
+                {/* oversized icon watermark */}
+                <Icon className="pointer-events-none absolute -bottom-6 -right-6 size-36 opacity-15 transition-transform duration-700 ease-out-expo group-hover:-rotate-6 group-hover:scale-110" />
+                <span className="flex items-center justify-between">
+                  <span className={`inline-flex size-14 items-center justify-center rounded-2xl shadow-md ${badge}`}>
+                    <Icon className="size-7" />
+                  </span>
+                  <span className={`text-xs font-medium uppercase tracking-[0.16em] ${sub}`}>{label}</span>
                 </span>
-                <span>
-                  <span className="block text-xs uppercase tracking-[0.18em] text-muted group-hover:text-ink/60">{label}</span>
-                  <span className="mt-1 block font-display text-[17px] font-semibold leading-snug [overflow-wrap:anywhere]">{value}</span>
+                <span className="relative">
+                  <span className="block font-display text-[19px] font-semibold leading-snug [overflow-wrap:anywhere]">{value}</span>
+                  <span className={`mt-2 inline-flex items-center gap-1 text-sm ${sub}`}>
+                    {action}
+                    <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </span>
                 </span>
               </a>
             </StaggerItem>

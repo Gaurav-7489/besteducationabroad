@@ -41,6 +41,19 @@ html.has-custom-cursor, html.has-custom-cursor * { cursor: none !important; }
 html.has-custom-cursor :is(input:not([type="radio"]):not([type="checkbox"]):not([type="submit"]), textarea, [contenteditable="true"]) { cursor: text !important; }
 html.has-custom-cursor iframe { cursor: auto !important; }
 
+/* Light street-map look for the office card */
+.map-card {
+  background-color: #eef1ea;
+  background-image:
+    linear-gradient(115deg, transparent 46%, #ffffff 46%, #ffffff 52%, transparent 52%),
+    linear-gradient(20deg, transparent 62%, #ffffff 62%, #ffffff 66%, transparent 66%),
+    linear-gradient(90deg, transparent 30%, #f6e7a6 30%, #f6e7a6 33%, transparent 33%),
+    radial-gradient(circle at 78% 30%, #cfe6c4 0 18%, transparent 19%),
+    linear-gradient(0deg, rgb(13 13 15 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(13 13 15 / 0.05) 1px, transparent 1px);
+  background-size: auto, auto, auto, auto, 22px 22px, 22px 22px;
+}
+
 /* Lenis */
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
