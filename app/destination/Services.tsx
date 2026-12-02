@@ -8,6 +8,22 @@ import { SplitHeading } from "@/components/ui/Reveal";
 
 const icons = [Languages, Compass, Globe2, School, FileText, Landmark, FileCheck2, BadgeCheck, Luggage, PlaneLanding, House, Mic];
 
+// Photos from the live site (public/images/services). null = image unavailable on the live site, use the icon.
+const photos: (string | null)[] = [
+  "finnish-online-training",
+  null, // study-option-support: broken on the live site
+  "destination-country-support",
+  "university-options-support",
+  "university-application-processing",
+  "fee-payments-banking",
+  "visa-application-processing",
+  "visa-approval",
+  "pre-travel-support",
+  "post-landing-support",
+  "accommodation-assistance",
+  null, // english-ielts-online: broken on the live site
+].map((n) => (n ? `/images/services/${n}.webp` : null));
+
 export default function Services() {
   return (
     <>
@@ -26,15 +42,22 @@ export default function Services() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ duration: 0.45, delay: (i % 4) * 0.05 }}
-                className="group flex flex-col gap-5 rounded-[22px] bg-white p-5 ring-1 ring-line transition-colors hover:bg-sun"
+                className="group flex flex-col gap-6 rounded-[28px] bg-white p-6 ring-1 ring-line transition-colors hover:bg-sun"
               >
                 <div className="flex items-center justify-between">
-                  <span className="inline-flex size-11 items-center justify-center rounded-2xl bg-paper-2 transition-colors group-hover:bg-white">
-                    <Icon className="size-5" />
-                  </span>
-                  <span className="text-xs font-bold text-muted group-hover:text-ink/60">Step {String(i + 1).padStart(2, "0")}</span>
+                  {photos[i] ? (
+                    <span className="relative inline-flex size-20 items-center justify-center overflow-hidden rounded-full bg-paper-2 ring-4 ring-paper transition-transform duration-500 group-hover:scale-105">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={photos[i] as string} alt="" className="size-full object-cover" loading="lazy" />
+                    </span>
+                  ) : (
+                    <span className="inline-flex size-20 items-center justify-center rounded-full bg-paper-2 transition-colors group-hover:bg-white">
+                      <Icon className="size-8" />
+                    </span>
+                  )}
+                  <span className="whitespace-nowrap text-xs font-bold text-muted group-hover:text-ink/60">Step {String(i + 1).padStart(2, "0")}</span>
                 </div>
-                <span className="font-bold leading-snug">{s}</span>
+                <span className="text-lg font-bold leading-snug">{s}</span>
               </motion.li>
             );
           })}
