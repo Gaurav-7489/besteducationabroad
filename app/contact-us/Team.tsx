@@ -27,7 +27,7 @@ export default function Team() {
           const hasPhoto = fs.existsSync(path.join(process.cwd(), "public", file));
           return (
             <li key={m.name} className="overflow-hidden rounded-[24px] bg-white ring-1 ring-line">
-              <div className="relative flex aspect-[4/5] items-center justify-center bg-paper-2">
+              <div className="relative flex aspect-[6/5] items-center justify-center bg-paper-2">
                 {hasPhoto ? (
                   <Image src={file} alt={m.name} fill sizes="(min-width:1024px) 25vw, 50vw" className="object-cover" />
                 ) : (

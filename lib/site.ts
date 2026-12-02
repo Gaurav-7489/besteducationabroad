@@ -254,7 +254,7 @@ export const posts: Post[] = [
   {
     slug: "why-should-you-study-abroad",
     title: "Why Should You Study Abroad?",
-    image: "/images/students-group.webp",
+    image: "/images/blog/p2-why-should-you-study-abroad.webp",
     views: 1314,
     excerpt:
       "Why Studying Abroad Is One of the Best Decisions You Can Make. Studying abroad is more than just an academic choice: it's a life-changing experience.",
@@ -262,7 +262,7 @@ export const posts: Post[] = [
   {
     slug: "study-in-the-magical-lapland-finland",
     title: "Study in the Magical Lapland, Finland",
-    image: "/images/blog/magic-finland-2.webp",
+    image: "/images/blog/p2-study-in-the-magical-lapland-finland.webp",
     views: 1043,
     excerpt:
       "Join one of our five international, high-quality Bachelor's degree programmes, designed with a focus on Arctic competence at Lapland University of Applied Sciences.",
@@ -270,7 +270,7 @@ export const posts: Post[] = [
   {
     slug: "study-at-haaga-helia-uas-helsinki-finland",
     title: "Study at Haaga-Helia UAS, Helsinki, Finland",
-    image: "/images/blog/haaga-helia.webp",
+    image: "/images/blog/p2-study-at-haaga-helia-uas-helsinki-finland.webp",
     views: 1120,
     excerpt:
       "At Haaga-Helia you can study to become an expert in business, tourism, hotel and restaurant management, journalism, information technology and more.",
@@ -278,14 +278,14 @@ export const posts: Post[] = [
   {
     slug: "study-in-finland",
     title: "Study in Finland",
-    image: "/images/blog/seamk.webp",
+    image: "/images/blog/p2-study-in-finland.webp",
     views: 834,
     excerpt: "Get to know us better!",
   },
   {
     slug: "why-study-in-finland",
     title: "Why Study in Finland",
-    image: "/images/finland-campus.webp",
+    image: "/images/blog/p2-why-study-in-finland.webp",
     views: 825,
     excerpt:
       "The Finnish education system is highly regarded worldwide, and degrees from Finnish institutions are well-respected in the global job market.",
@@ -293,7 +293,7 @@ export const posts: Post[] = [
   {
     slug: "common-visa-mistakes-and-how-to-avoid-them",
     title: "Common Visa Mistakes (and How to Avoid Them)",
-    image: "/images/counselling.webp",
+    image: "/images/blog/p2-common-visa-mistakes-and-how-to-avoid-them.webp",
     views: 1729,
     excerpt:
       "Common Visa Mistakes to Avoid for Study Abroad Admission: Essential Tips for Indian Students. Are you an Indian student preparing for study abroad?",
