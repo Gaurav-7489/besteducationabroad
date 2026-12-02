@@ -14,8 +14,7 @@ type Story = (typeof successStories)[number] & { quote?: string; quoteBy?: strin
 
 /** One success story: tap/click to expand it into a 70% side panel. */
 function StoryCard({ st, i }: { st: Story; i: number }) {
-  const { open, side, ref, close, trigger } = useExpand();
-  const id = `story-${i}`;
+  const { open, ref, close, trigger } = useExpand();
   const ease = [0.16, 1, 0.3, 1] as const;
 
   return (
@@ -29,7 +28,6 @@ function StoryCard({ st, i }: { st: Story; i: number }) {
       <div ref={ref as React.RefObject<HTMLDivElement>} className="h-full cursor-pointer" aria-label={`Read ${st.name}'s story`} {...trigger}>
         {!open ? (
           <motion.div
-            layoutId={id}
             transition={{ duration: 0.6, ease }}
             whileHover={{ y: -4 }}
             className={
@@ -81,9 +79,7 @@ function StoryCard({ st, i }: { st: Story; i: number }) {
       </div>
 
       <ExpandPanel
-        id={id}
         open={open}
-        side={side}
         onClose={close}
         label={`${st.name}'s story`}
         media={

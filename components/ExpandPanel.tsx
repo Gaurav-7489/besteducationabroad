@@ -10,11 +10,8 @@ const ease = [0.16, 1, 0.3, 1] as const;
 /** Open/close state for a card that expands into a side panel. */
 export function useExpand() {
   const [open, setOpen] = useState(false);
-  const [side, setSide] = useState<"left" | "right">("left");
   const ref = useRef<HTMLElement | null>(null);
   const expand = useCallback(() => {
-    const r = ref.current?.getBoundingClientRect();
-    if (r) setSide(r.left + r.width / 2 < window.innerWidth / 2 ? "left" : "right");
     setOpen(true);
   }, []);
   const close = useCallback(() => setOpen(false), []);
@@ -31,27 +28,22 @@ export function useExpand() {
       }
     },
   };
-  return { open, side, ref, expand, close, trigger };
+  return { open, ref, expand, close, trigger };
 }
 
 /**
- * The expanded card: 70% of the screen wide (92% on phones), anchored to the
- * side of the screen the card is on. Shares a layoutId with the card so the
- * card itself grows into it. No blur, no full-screen overlay. Closes on X,
+ * The expanded card: 70% of the screen wide (92% on phones). It slides in from
+ * the left edge of the screen. No blur, no full-screen overlay. Closes on X,
  * Esc or a tap/click outside it.
  */
 export function ExpandPanel({
-  id,
   open,
-  side,
   onClose,
   label,
   media,
   children,
 }: {
-  id: string;
   open: boolean;
-  side: "left" | "right";
   onClose: () => void;
   label: string;
   media: React.ReactNode;
@@ -83,13 +75,14 @@ export function ExpandPanel({
       {open && (
         <motion.div
           ref={panel}
-          layoutId={id}
           role="dialog"
           aria-label={label}
-          transition={{ duration: 0.6, ease }}
+          initial={{ x: "-110%" }}
+          animate={{ x: 0 }}
+          exit={{ x: "-110%" }}
+          transition={{ duration: 0.55, ease }}
           data-lenis-prevent
-          className="fixed top-[8vh] z-[80] grid h-[84vh] w-[92vw] grid-rows-[38%_1fr] overflow-hidden rounded-[32px] bg-ink text-paper shadow-[0_40px_120px_-30px_rgba(0,0,0,0.6)] md:w-[70vw] md:grid-cols-2 md:grid-rows-1"
-          style={side === "left" ? { left: "4vw" } : { right: "4vw" }}
+          className="fixed left-[4vw] top-[8vh] z-[80] grid h-[84vh] w-[92vw] grid-rows-[38%_1fr] overflow-hidden rounded-[32px] bg-ink text-paper shadow-[0_40px_120px_-30px_rgba(0,0,0,0.6)] md:w-[70vw] md:grid-cols-2 md:grid-rows-1"
         >
           <div className="relative overflow-hidden">{media}</div>
           <motion.div

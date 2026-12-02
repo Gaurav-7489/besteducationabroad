@@ -10,8 +10,7 @@ import { ExpandPanel, useExpand } from "@/components/ExpandPanel";
 
 /** Expert card: tap or click to expand it into a 70% side panel. */
 export default function ExpertCard({ name, role, photo, initials }: { name: string; role: string; photo?: string; initials: string }) {
-  const { open, side, ref, close, trigger } = useExpand();
-  const id = `expert-${initials}-${name.length}`;
+  const { open, ref, close, trigger } = useExpand();
 
   const Photo = ({ big }: { big?: boolean }) =>
     photo ? (
@@ -24,7 +23,7 @@ export default function ExpertCard({ name, role, photo, initials }: { name: stri
     <li className="overflow-hidden rounded-[24px] bg-white ring-1 ring-line">
       <div ref={ref as React.RefObject<HTMLDivElement>} className="group relative aspect-[6/5] cursor-pointer" aria-label={`More about ${name}`} {...trigger}>
         {!open && (
-          <motion.div layoutId={id} className="absolute inset-0 overflow-hidden bg-paper-2" transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>
+          <motion.div className="absolute inset-0 overflow-hidden bg-paper-2" transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>
             <Photo />
             <span className="absolute bottom-3 right-3 inline-flex size-9 items-center justify-center rounded-full bg-white/90 text-ink opacity-0 transition-opacity group-hover:opacity-100">
               <ArrowUpRight className="size-4" />
@@ -37,7 +36,7 @@ export default function ExpertCard({ name, role, photo, initials }: { name: stri
         <p className="text-sm text-muted">{role}</p>
       </div>
 
-      <ExpandPanel id={id} open={open} side={side} onClose={close} label={name} media={<Photo big />}>
+      <ExpandPanel open={open} onClose={close} label={name} media={<Photo big />}>
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-sun">Our expert</p>
           <h3 className="mt-4 text-4xl font-bold leading-[0.98] sm:text-6xl">{name}</h3>
