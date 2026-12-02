@@ -1,0 +1,113 @@
+"use client";
+
+import Image from "next/image";
+import { AnimatePresence, motion } from "motion/react";
+import { ArrowUpRight, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { useLenis } from "lenis/react";
+import { programmes } from "@/lib/site";
+import { Button } from "../ui/Button";
+import { Reveal, SplitHeading } from "../ui/Reveal";
+
+export default function Programmes() {
+  const [active, setActive] = useState<number | null>(null);
+  const lenis = useLenis();
+  const p = active !== null ? programmes[active] : null;
+
+  useEffect(() => {
+    if (active !== null) lenis?.stop();
+    else lenis?.start();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setActive(null);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [active, lenis]);
+
+  return (
+    <section className="container-x py-24" id="programmes">
+      <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div>
+          <Reveal className="text-xs uppercase tracking-[0.2em] text-muted">Finland & Europe</Reveal>
+          <SplitHeading text="Degree programmes" className="mt-3 text-4xl font-semibold sm:text-6xl" />
+        </div>
+        <Reveal className="max-w-sm text-muted">Choose the degree that suits your educational background and career goals.</Reveal>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {programmes.map((prog, i) => (
+          <Reveal key={prog.title} delay={(i % 3) * 0.08}>
+            <motion.button
+              layoutId={`prog-${i}`}
+              onClick={() => setActive(i)}
+              whileTap={{ scale: 0.98 }}
+              className="group relative block aspect-[4/5] w-full overflow-hidden rounded-[28px] bg-ink text-left"
+            >
+              <motion.div layoutId={`prog-img-${i}`} className="absolute inset-0">
+                <Image src={prog.image} alt="" fill sizes="(min-width:1024px) 400px, (min-width:640px) 50vw, 100vw" className="object-cover transition duration-[1.2s] ease-out-expo group-hover:scale-110" />
+              </motion.div>
+              <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-6 text-paper">
+                <span className="text-xs text-white/60">0{i + 1}</span>
+                <motion.h3 layoutId={`prog-title-${i}`} className="mt-1 font-display text-2xl font-semibold leading-tight">
+                  {prog.title}
+                </motion.h3>
+                <div className="mt-3 grid grid-rows-[0fr] transition-all duration-500 ease-out-expo group-hover:grid-rows-[1fr]">
+                  <p className="overflow-hidden text-sm text-white/70">{prog.items.slice(0, 3).join(" · ")}…</p>
+                </div>
+                <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-sun">
+                  Read more <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </span>
+              </div>
+            </motion.button>
+          </Reveal>
+        ))}
+      </div>
+
+      <AnimatePresence>
+        {p && active !== null && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-3">
+            <motion.button
+              aria-label="Close"
+              onClick={() => setActive(null)}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="absolute inset-0 bg-ink/60 backdrop-blur-sm"
+            />
+            <motion.div
+              layoutId={`prog-${active}`}
+              role="dialog"
+              aria-modal
+              data-lenis-prevent
+              className="relative z-10 grid max-h-[90dvh] w-full max-w-4xl overflow-auto rounded-[32px] bg-paper md:grid-cols-2"
+              transition={{ type: "spring", stiffness: 260, damping: 30 }}
+            >
+              <motion.div layoutId={`prog-img-${active}`} className="relative min-h-56 md:min-h-full">
+                <Image src={p.image} alt="" fill sizes="450px" className="object-cover" />
+              </motion.div>
+              <div className="p-7 sm:p-10">
+                <button onClick={() => setActive(null)} aria-label="Close" className="absolute right-4 top-4 z-10 inline-flex size-10 items-center justify-center rounded-full bg-paper/90 transition hover:rotate-90">
+                  <X className="size-5" />
+                </button>
+                <motion.h3 layoutId={`prog-title-${active}`} className="font-display text-3xl font-semibold leading-tight">
+                  {p.title}
+                </motion.h3>
+                <motion.ul initial="h" animate="s" variants={{ s: { transition: { staggerChildren: 0.04, delayChildren: 0.2 } } }} className="mt-6 space-y-2.5">
+                  {p.items.map((it) => (
+                    <motion.li key={it} variants={{ h: { opacity: 0, x: -10 }, s: { opacity: 1, x: 0 } }} className="flex gap-3 border-b border-line pb-2.5 text-[15px]">
+                      <span className="mt-2 size-1.5 shrink-0 rounded-full bg-sun-deep" />
+                      {it}
+                    </motion.li>
+                  ))}
+                </motion.ul>
+                {p.note && <p className="mt-5 text-sm text-muted">{p.note}</p>}
+                <div className="mt-8">
+                  <Button href="/contact-us">Check my eligibility</Button>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+    </section>
+  );
+}

@@ -1,0 +1,50 @@
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
+import "./globals.css";
+import SmoothScroll from "@/components/SmoothScroll";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import FloatingActions from "@/components/FloatingActions";
+import JourneyPopup from "@/components/JourneyPopup";
+import ScrollProgress from "@/components/ScrollProgress";
+
+const bricolage = localFont({
+  src: "../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2",
+  variable: "--font-bricolage",
+  weight: "200 800",
+  display: "swap",
+});
+const inter = localFont({
+  src: "../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
+  variable: "--font-inter",
+  weight: "100 900",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://www.besteducationabroad.in"),
+  title: { default: "Best Education Abroad — Study in Finland & Europe | India Market Development", template: "%s | Best Education Abroad" },
+  description:
+    "Best Education Abroad (BEA) helps universities build their presence, partnerships and student pipeline in India — and gives students transparent, personalised guidance to study in Finland, Europe, Canada, Ireland and Japan.",
+  icons: { icon: "/images/logo.png" },
+  openGraph: { siteName: "Best Education Abroad", type: "website", locale: "en_IN" },
+};
+
+export const viewport: Viewport = { themeColor: "#f7f5ef" };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={`${bricolage.variable} ${inter.variable}`}>
+      <body className="min-h-dvh">
+        <SmoothScroll>
+          <ScrollProgress />
+          <Header />
+          <main>{children}</main>
+          <Footer />
+          <FloatingActions />
+          <JourneyPopup />
+        </SmoothScroll>
+      </body>
+    </html>
+  );
+}
