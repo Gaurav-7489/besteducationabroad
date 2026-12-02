@@ -113,7 +113,7 @@ export default function ContactUs() {
           </div>
           <div className="rounded-[28px] bg-ink p-7 text-paper">
             <p className="text-sm text-white/60">Follow our updates</p>
-            <Socials className="-ml-2 mt-2 text-paper" size="size-5" />
+            <Socials className="-ml-2 mt-2 text-paper" size="size-7" />
           </div>
         </Reveal>
       </section>

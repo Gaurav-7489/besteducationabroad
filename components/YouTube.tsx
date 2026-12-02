@@ -5,7 +5,7 @@ import { motion } from "motion/react";
 import { Play } from "lucide-react";
 import { useState } from "react";
 import { socials } from "@/lib/site";
-import { YoutubeIcon } from "./icons";
+import { YoutubeLogo } from "./brandLogos";
 
 /** Lightweight YouTube embed: loads the player only after the visitor presses play. */
 export default function YouTube({ id, title }: { id: string; title: string }) {
@@ -46,7 +46,7 @@ export default function YouTube({ id, title }: { id: string; title: string }) {
         rel="noreferrer"
         className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1.5 text-xs font-medium text-ink backdrop-blur transition hover:bg-white"
       >
-        <YoutubeIcon className="size-4 text-[#FF0000]" /> Subscribe
+        <YoutubeLogo className="size-4" /> Subscribe
       </a>
     </div>
   );

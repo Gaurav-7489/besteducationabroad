@@ -12,14 +12,14 @@ import { contact, nav, socials } from "@/lib/site";
 import { Button } from "./ui/Button";
 import LanguageSwitcher from "./LanguageSwitcher";
 import SoundToggle from "./SoundToggle";
-import { FacebookIcon, InstagramIcon, WhatsappIcon, YoutubeIcon } from "./icons";
+import { FacebookLogo, InstagramLogo, WhatsappLogo, YoutubeLogo } from "./brandLogos";
 
-export function Socials({ className, size = "size-4" }: { className?: string; size?: string }) {
+export function Socials({ className, size = "size-6" }: { className?: string; size?: string }) {
   const items = [
-    { href: socials.instagram, label: "Instagram", Icon: InstagramIcon },
-    { href: socials.whatsapp, label: "WhatsApp", Icon: WhatsappIcon },
-    { href: socials.facebook, label: "Facebook", Icon: FacebookIcon },
-    { href: socials.youtube, label: "YouTube", Icon: YoutubeIcon },
+    { href: socials.instagram, label: "Instagram", Icon: InstagramLogo },
+    { href: socials.whatsapp, label: "WhatsApp", Icon: WhatsappLogo },
+    { href: socials.facebook, label: "Facebook", Icon: FacebookLogo },
+    { href: socials.youtube, label: "YouTube", Icon: YoutubeLogo },
   ];
   return (
     <div className={clsx("flex items-center gap-1", className)}>
@@ -32,7 +32,7 @@ export function Socials({ className, size = "size-4" }: { className?: string; si
           aria-label={label}
           whileHover={{ y: -2, scale: 1.08 }}
           whileTap={{ scale: 0.9 }}
-          className="inline-flex size-9 items-center justify-center rounded-full transition-colors hover:bg-current/10"
+          className="inline-flex size-9 items-center justify-center rounded-full"
         >
           <Icon className={size} />
         </motion.a>
@@ -79,7 +79,7 @@ export default function Header() {
           </div>
           <div className="flex items-center gap-2">
             <span>MSME Certified · Gurugram, India</span>
-            <Socials size="size-3.5" />
+            <Socials size="size-5" />
           </div>
         </div>
       </div>
