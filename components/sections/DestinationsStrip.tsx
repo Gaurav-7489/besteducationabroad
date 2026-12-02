@@ -18,7 +18,91 @@ const spans = [
   "col-span-1 row-span-1",
   "col-span-2 row-span-1 md:col-span-4",
 ];
-const flagFile: Record<string, string> = { Finland: "fi", Ireland: "ie", Canada: "ca", Japan: "jp", Europe: "eu", USA: "us" };
+// Pin positions on the 139×70 dotted map (from dotted-map's getPin for each city).
+const VB = { w: 139, h: 70 };
+const india = { x: 101.5, y: 29.4 };
+const pins: Record<string, { x: number; y: number; flag: string; label: string }[]> = {
+  finland: [{ x: 80, y: 11.3, flag: "Finland", label: "Finland" }],
+  ireland: [{ x: 67, y: 16.5, flag: "Ireland", label: "Ireland" }],
+  canada: [{ x: 36.5, y: 22.5, flag: "Canada", label: "Canada" }],
+  japan: [{ x: 127, y: 26.8, flag: "Japan", label: "Japan" }],
+  "europe-usa": [
+    { x: 73, y: 18.2, flag: "Europe", label: "Europe" },
+    { x: 39, y: 23.4, flag: "USA", label: "USA" },
+  ],
+};
+
+function arc(to: { x: number; y: number }) {
+  const mx = (india.x + to.x) / 2;
+  const lift = Math.min(18, Math.abs(india.x - to.x) * 0.28 + 4);
+  const my = Math.min(india.y, to.y) - lift;
+  return `M ${india.x} ${india.y} Q ${mx} ${my} ${to.x} ${to.y}`;
+}
+
+/** A simple dotted world map with India and the destinations; a dashed flight path draws to the active one. */
+function WorldMap({ active }: { active: string }) {
+  const all = Object.entries(pins).flatMap(([slug, ps]) => ps.map((p) => ({ ...p, slug })));
+  return (
+    <div aria-hidden className="pointer-events-none relative mb-8 overflow-hidden rounded-[28px] bg-white/60 ring-1 ring-line [aspect-ratio:107/36]">
+      {/* the full map, shifted so the band shows Canada → Japan */}
+      <div className="absolute [aspect-ratio:139/70]" style={{ width: `${(139 / 107) * 100}%`, left: `${(-28 / 107) * 100}%`, top: `${(-3 / 36) * 100}%` }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/images/world-dots.svg" alt="" className="absolute inset-0 size-full opacity-[0.22]" loading="lazy" />
+        <svg viewBox={`0 0 ${VB.w} ${VB.h}`} className="absolute inset-0 size-full overflow-visible">
+          <AnimatePresence>
+            {(pins[active] ?? []).map((p) => (
+              <motion.path
+                key={active + p.label}
+                d={arc(p)}
+                fill="none"
+                stroke="var(--color-sun-deep)"
+                strokeWidth={0.35}
+                strokeDasharray="1.2 1"
+                strokeLinecap="round"
+                initial={{ pathLength: 0, opacity: 0 }}
+                animate={{ pathLength: 1, opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 1.1, ease: [0.65, 0, 0.35, 1] }}
+              />
+            ))}
+          </AnimatePresence>
+        </svg>
+        {/* India: starting point */}
+        <span className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${(india.x / VB.w) * 100}%`, top: `${(india.y / VB.h) * 100}%` }}>
+          <span className="absolute inset-0 -m-1 animate-ping rounded-full bg-sun/50 [animation-duration:2.4s] sm:-m-2" />
+          <Flag country="India" round size={22} className="relative size-3.5 ring-2 ring-sun sm:size-[22px]" />
+          <span className="absolute left-1/2 top-full mt-1 -translate-x-1/2 whitespace-nowrap rounded-full bg-ink px-2 py-0.5 text-[10px] font-bold text-paper">India</span>
+        </span>
+        {all.map((p) => {
+          const on = p.slug === active;
+          return (
+            <motion.span
+              key={p.label}
+              className="absolute -translate-x-1/2 -translate-y-1/2"
+              style={{ left: `${(p.x / VB.w) * 100}%`, top: `${(p.y / VB.h) * 100}%` }}
+              animate={{ scale: on ? 1.25 : 0.85, opacity: on ? 1 : 0.55 }}
+              transition={{ type: "spring", stiffness: 260, damping: 18 }}
+            >
+              <Flag country={p.flag} round size={22} className="size-3.5 ring-1 ring-white sm:size-[22px] sm:ring-2" />
+              <AnimatePresence>
+                {on && (
+                  <motion.span
+                    initial={{ opacity: 0, y: -4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    className="absolute left-1/2 top-full mt-1 -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-2 py-0.5 text-[10px] font-bold text-ink shadow"
+                  >
+                    {p.label}
+                  </motion.span>
+                )}
+              </AnimatePresence>
+            </motion.span>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
 
 /**
  * Study destinations bento. The whole section's background is the flag of the
@@ -42,30 +126,6 @@ export default function DestinationsStrip() {
 
   return (
     <div ref={ref} className="relative">
-      {/* flag backdrop */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_140px,black_calc(100%-140px),transparent)]"
-      >
-        <AnimatePresence initial={false}>
-          <motion.div
-            key={current.slug}
-            className="absolute inset-0 flex"
-            initial={{ opacity: 0, scale: 1.08 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 1.1, ease: [0.65, 0, 0.35, 1] }}
-          >
-            {current.flags.map((f) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img key={f} src={`/flags/${flagFile[f]}.svg`} alt="" className="h-full min-w-0 flex-1 object-cover" />
-            ))}
-          </motion.div>
-        </AnimatePresence>
-        {/* keep the heading readable and the flags calm */}
-        <div className="absolute inset-0 bg-gradient-to-b from-paper/80 via-paper/10 to-black/15" />
-      </div>
-
       <section className="container-x relative py-24">
         <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <SplitHeading text="Study destinations" className="text-4xl font-bold sm:text-6xl" />
@@ -75,6 +135,7 @@ export default function DestinationsStrip() {
             </Link>
           </Reveal>
         </div>
+        <WorldMap active={current.slug} />
         <div
           className="grid auto-rows-[170px] grid-cols-2 gap-3 sm:auto-rows-[210px] md:grid-cols-4"
           onMouseLeave={() => setHovering(false)}

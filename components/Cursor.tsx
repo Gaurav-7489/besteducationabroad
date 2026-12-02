@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 const INTERACTIVE = "a, button, [role='option'], [role='tab'], summary, label:has(input[type='radio'])";
 const TEXT = "input:not([type='radio']):not([type='checkbox']):not([type='submit']), textarea, select, [contenteditable='true']";
 const IDLE_MS = 5000;
-const TRAIL_POINTS = 90;
+const TRAIL_MAX = 6000; // the whole flight stays drawn until the mouse moves
 
 type Mode = "follow" | "fly" | "return";
 
@@ -93,16 +93,23 @@ export default function Cursor() {
       ctx.clearRect(0, 0, innerWidth, innerHeight);
       const t = s.trail;
       if (t.length < 2) return;
+      // one continuous "- - - -" contrail along the whole path
       ctx.lineCap = "round";
-      ctx.setLineDash([6, 9]);
-      for (let i = 1; i < t.length; i++) {
-        ctx.strokeStyle = `rgba(255,255,255,${(i / t.length) * 0.9})`;
-        ctx.lineWidth = 1 + (i / t.length) * 2;
-        ctx.beginPath();
-        ctx.moveTo(t[i - 1].x, t[i - 1].y);
-        ctx.lineTo(t[i].x, t[i].y);
-        ctx.stroke();
-      }
+      ctx.lineJoin = "round";
+      ctx.setLineDash([7, 8]);
+      ctx.strokeStyle = "rgba(255,255,255,0.9)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(t[0].x, t[0].y);
+      for (let i = 1; i < t.length; i++) ctx.lineTo(t[i].x, t[i].y);
+      ctx.stroke();
+    };
+
+    const addPoint = (px: number, py: number) => {
+      const l = s.trail[s.trail.length - 1];
+      if (l && (px - l.x) ** 2 + (py - l.y) ** 2 < 9) return; // keep points ~3px apart
+      s.trail.push({ x: px, y: py });
+      if (s.trail.length > TRAIL_MAX) s.trail.shift();
     };
 
     // --- animation loop (only runs while flying, returning or fading the trail)
@@ -111,17 +118,16 @@ export default function Cursor() {
         const t = (now - s.flyStart) / 1000;
         const w = innerWidth;
         const h = innerHeight;
-        // a lazy figure-of-eight across the whole screen
-        const px = w / 2 + w * 0.4 * Math.sin(t * 0.55);
-        const py = h / 2 + h * 0.36 * Math.sin(t * 1.1);
-        const k = Math.min(1, t / 1.4); // ease off the parked spot into the loop
+        // a slow, lazy figure-of-eight across the whole screen
+        const px = w / 2 + w * 0.4 * Math.sin(t * 0.26);
+        const py = h / 2 + h * 0.34 * Math.sin(t * 0.52);
+        const k = Math.min(1, t / 2.4); // ease off the parked spot into the loop
         const e = k * k * (3 - 2 * k);
         const nx = s.from.x + (px - s.from.x) * e;
         const ny = s.from.y + (py - s.from.y) * e;
         turnTo(nx - s.pos.x, ny - s.pos.y);
         place(nx, ny);
-        s.trail.push({ x: nx, y: ny });
-        if (s.trail.length > TRAIL_POINTS) s.trail.shift();
+        addPoint(nx, ny);
       } else if (s.mode === "return") {
         const dx = s.pointer.x - s.pos.x;
         const dy = s.pointer.y - s.pos.y;
@@ -130,12 +136,11 @@ export default function Cursor() {
           setM("follow");
         } else {
           turnTo(dx, dy);
-          place(s.pos.x + dx * 0.12, s.pos.y + dy * 0.12);
-          s.trail.push({ ...s.pos });
-          if (s.trail.length > TRAIL_POINTS) s.trail.shift();
+          place(s.pos.x + dx * 0.09, s.pos.y + dy * 0.09);
+          addPoint(s.pos.x, s.pos.y);
         }
       } else if (s.trail.length) {
-        s.trail.splice(0, 3); // fade the contrail out
+        s.trail.splice(0, Math.max(4, Math.ceil(s.trail.length / 45))); // wipe the contrail away from its start
       }
       drawTrail();
       if (s.mode !== "follow" || s.trail.length) s.raf = requestAnimationFrame(loop);
