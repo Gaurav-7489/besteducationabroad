@@ -14,11 +14,11 @@ export default function Announcement() {
 
   return (
     <section ref={ref} className="px-3">
-      <motion.div style={{ scale }} className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[36px] bg-[#003580]">
+      <motion.div style={{ scale }} className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[36px] bg-ink">
         <motion.div style={{ y }} className="absolute inset-[-12%_0]">
           <Image src="/images/blog/magic-finland.webp" alt="" fill sizes="100vw" className="object-cover opacity-55" />
         </motion.div>
-        <div className="absolute inset-0 bg-gradient-to-r from-[#003580] via-[#003580]/75 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/70 to-transparent" />
         <div className="relative px-7 py-20 sm:px-14 sm:py-28">
           <span className="inline-flex items-center gap-2 rounded-full bg-sun py-1 pl-1 pr-3 text-xs font-semibold uppercase tracking-[0.14em] text-ink">
             <Flag country="Finland" round size={20} />

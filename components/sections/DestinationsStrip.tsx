@@ -6,7 +6,6 @@ import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { destinations, universities } from "@/lib/site";
 import Flag from "../Flag";
-import { countryThemes } from "@/lib/countries";
 import { Reveal, SplitHeading } from "../ui/Reveal";
 
 // Bento layout: Finland is the hero tile; sizes and corner shapes vary on purpose.
@@ -35,9 +34,9 @@ export default function DestinationsStrip() {
           const count = universities.filter((u) => u.country === d.country).length;
           return (
             <Reveal key={d.slug} delay={i * 0.06} className={spans[i]}>
-              <Link href={`/destination#${d.slug}`} data-country={d.flags[0]} className={`group relative block h-full overflow-hidden bg-ink ${shapes[i]}`}>
+              <Link href={`/destination#${d.slug}`} className={`group relative block h-full overflow-hidden bg-ink ${shapes[i]}`}>
                 <Image src={d.image} alt="" fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover opacity-80 transition duration-[1.2s] ease-out-expo group-hover:scale-110 group-hover:opacity-100" />
-                <div className="absolute inset-0 opacity-90 transition-opacity duration-500 group-hover:opacity-100" style={{ background: `linear-gradient(to top, ${countryThemes[d.flags[0]].primary}, ${countryThemes[d.flags[0]].primary}33 45%, transparent 70%)` }} />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent" />
                 <div className="absolute left-4 top-4 flex gap-1.5">
                   {d.flags.map((f) => (
                     <motion.span key={f} className="block">
