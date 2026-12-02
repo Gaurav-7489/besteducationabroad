@@ -46,7 +46,6 @@ export default function Programmes() {
               </motion.div>
               <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-6 text-paper">
-                <span className="text-xs text-white/60">0{i + 1}</span>
                 <motion.h3 layoutId={`prog-title-${i}`} className="mt-1 font-display text-2xl font-semibold leading-tight">
                   {prog.title}
                 </motion.h3>

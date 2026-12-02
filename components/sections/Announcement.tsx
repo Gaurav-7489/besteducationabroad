@@ -20,16 +20,12 @@ export default function Announcement() {
         <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/70 to-transparent" />
         <div className="relative px-7 py-20 sm:px-14 sm:py-28">
           <span className="inline-flex items-center gap-2 rounded-full bg-sun px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-ink">
-            <span className="relative flex size-2">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-ink/60" />
-              <span className="relative inline-flex size-2 rounded-full bg-ink" />
-            </span>
             Update
           </span>
           <h2 className="mt-5 max-w-2xl text-4xl font-semibold leading-[1.05] text-paper sm:text-6xl">
             Application fee introduced in Finland
           </h2>
-          <p className="mt-4 text-lg text-white/70">For the 2026–27 intake. Talk to us before you apply so nothing catches you off guard.</p>
+          <p className="mt-4 text-lg text-white/70">For the 2026-27 intake.</p>
           <div className="mt-8">
             <Button href="/contact-us" variant="sun" size="lg">Ask a counsellor</Button>
           </div>

@@ -35,7 +35,6 @@ export default function YouTube({ id, title }: { id: string; title: string }) {
             whileTap={{ scale: 0.9 }}
             className="absolute left-1/2 top-1/2 inline-flex size-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-sun text-ink shadow-xl"
           >
-            <span className="absolute inset-0 animate-ping rounded-full bg-sun/50 [animation-duration:2s]" />
             <Play className="relative ml-1 size-7 fill-ink" />
           </motion.span>
           <span className="absolute bottom-4 left-5 text-left text-sm font-medium text-white">{title}</span>

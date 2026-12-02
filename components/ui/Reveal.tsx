@@ -59,14 +59,11 @@ export function SplitHeading({
   text,
   className,
   as = "h2",
-  delay = 0,
-  highlight,
-}: {
+  delay = 0,}: {
   text: string;
   className?: string;
   as?: "h1" | "h2" | "h3";
   delay?: number;
-  highlight?: string[];
 }) {
   const M = motion[as];
   const words = text.split(" ");
@@ -77,10 +74,9 @@ export function SplitHeading({
   return (
     <M className={clsx(className)} aria-label={text} initial="hidden" whileInView="show" viewport={{ once: true, margin: "0px 0px -40px 0px" }}>
       {words.map((w, i) => {
-        const hl = highlight?.some((h) => w.toLowerCase().replace(/[^a-z]/g, "").startsWith(h.toLowerCase()));
-        return (
+                return (
           <span key={i} className="-mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-top" aria-hidden>
-            <motion.span custom={i} variants={word} className={clsx("inline-block", hl && "pr-[0.08em] italic text-sun-deep")}>
+            <motion.span custom={i} variants={word} className="inline-block">
               {w}
               {i < words.length - 1 && "\u00A0"}
             </motion.span>
@@ -93,15 +89,6 @@ export function SplitHeading({
 
 export function Eyebrow({ children, className, dark }: { children: React.ReactNode; className?: string; dark?: boolean }) {
   return (
-    <span
-      className={clsx(
-        "inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[12px] font-medium uppercase tracking-[0.14em]",
-        dark ? "border-white/15 text-white/70" : "border-line text-muted",
-        className,
-      )}
-    >
-      <span className="size-1.5 rounded-full bg-leaf" />
-      {children}
-    </span>
+    <p className={clsx("text-xs font-medium uppercase tracking-[0.14em]", dark ? "text-white/60" : "text-muted", className)}>{children}</p>
   );
 }

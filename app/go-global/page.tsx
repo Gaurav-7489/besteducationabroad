@@ -8,7 +8,7 @@ import { LogoMarquee } from "@/components/sections/Universities";
 import EnquirySection from "@/components/sections/EnquirySection";
 
 export const metadata: Metadata = {
-  title: "For Universities — India Market Development",
+  title: "For Universities: India Market Development",
   description: "Expand your university into India. Local representation, market intelligence, a qualified student pipeline and full reporting from Best Education Abroad.",
 };
 
@@ -25,7 +25,6 @@ export default function GoGlobal() {
       <PageHero
         eyebrow="Your international team in India"
         title="Expand your university presence in India."
-        highlight={["presence"]}
         intro="Best Education Abroad: India market development for universities. A partnership built on trust."
         image="/images/prog-engineering.webp"
       >
@@ -52,14 +51,13 @@ export default function GoGlobal() {
       <section className="container-x pb-24">
         <SplitHeading text="What BEA brings to your institution" className="max-w-3xl text-4xl font-semibold sm:text-5xl" />
         <Stagger className="mt-12 grid gap-4 md:grid-cols-2">
-          {pillars.map(({ Icon, title, text }, i) => (
+          {pillars.map(({ Icon, title, text }) => (
             <StaggerItem key={title}>
               <div className="group h-full rounded-[28px] bg-white p-8 ring-1 ring-line transition-all duration-500 ease-out-expo hover:-translate-y-1 hover:bg-ink hover:text-paper hover:shadow-2xl">
                 <div className="flex items-center justify-between">
                   <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-sun/30 text-ink transition-colors duration-500 group-hover:bg-sun">
                     <Icon className="size-5" />
                   </span>
-                  <span className="font-display text-sm text-muted group-hover:text-white/40">0{i + 1}</span>
                 </div>
                 <h3 className="mt-8 text-2xl font-semibold">{title}</h3>
                 <p className="mt-3 leading-relaxed text-muted transition-colors group-hover:text-white/70">{text}</p>
@@ -69,7 +67,7 @@ export default function GoGlobal() {
         </Stagger>
       </section>
 
-      <section className="grain relative mx-3 overflow-hidden rounded-[36px] bg-ink py-24 text-paper">
+      <section className="relative mx-3 overflow-hidden rounded-[36px] bg-ink py-24 text-paper">
         <div className="container-x relative z-10 grid gap-12 lg:grid-cols-2">
           <div>
             <p className="text-xs uppercase tracking-[0.2em] text-sun">Why now</p>
@@ -99,7 +97,7 @@ export default function GoGlobal() {
       </section>
 
       <div className="container-x text-center">
-        <SplitHeading text="Let's build your India pipeline together" className="mx-auto max-w-3xl text-4xl font-semibold sm:text-5xl" highlight={["together"]} />
+        <SplitHeading text="Let's build your India pipeline together" className="mx-auto max-w-3xl text-4xl font-semibold sm:text-5xl" />
         <Reveal className="mx-auto mt-5 max-w-xl text-muted">
           If your institution is ready to develop the Indian market, we would welcome a conversation about a structured partnership. Get in touch: WhatsApp {contact.phoneDisplay} or {contact.email}.
         </Reveal>

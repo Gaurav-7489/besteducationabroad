@@ -11,12 +11,12 @@ import { Button } from "./ui/Button";
 
 export default function Footer() {
   return (
-    <footer className="grain relative overflow-hidden rounded-t-[40px] bg-ink text-paper">
+    <footer className="relative overflow-hidden rounded-t-[40px] bg-ink text-paper">
       <div className="container-x relative z-10 pt-20">
         {/* Big CTA */}
         <div className="flex flex-col items-start justify-between gap-10 border-b border-white/10 pb-16 lg:flex-row lg:items-end">
           <h2 className="max-w-3xl text-4xl font-semibold leading-[1.02] sm:text-6xl">
-            Building futures through <span className="italic text-sun">informed</span> educational choices.
+            Building futures through informed educational choices.
           </h2>
           <div className="flex flex-wrap gap-3">
             <Button href="/contact-us" variant="sun" size="lg">
@@ -75,30 +75,18 @@ export default function Footer() {
                   </motion.span>
                 ))}
               </span>
-              Student reviews — 5 stars
+              Student reviews: 5 stars
             </div>
           </div>
 
           <div className="lg:col-span-3">
-            <h3 className="mb-4 text-xs uppercase tracking-[0.18em] text-white/40">Stay in the loop</h3>
-            <p className="mb-4 text-sm text-white/60">Intake updates, scholarships and deadlines — straight to your inbox.</p>
+            <h3 className="mb-4 text-xs uppercase tracking-[0.18em] text-white/40">Newsletter</h3>
+            <p className="mb-4 text-sm text-white/60">Get intake and scholarship updates by email.</p>
             <EmailOtpForm source="footer" dark />
           </div>
         </div>
       </div>
 
-      <div className="relative z-10 select-none overflow-hidden">
-        <motion.p
-          initial={{ y: "40%" }}
-          whileInView={{ y: "0%" }}
-          viewport={{ once: true }}
-          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-          className="-mb-[0.18em] whitespace-nowrap text-center font-display text-[18vw] font-bold leading-none tracking-tighter text-white/[0.04]"
-          aria-hidden
-        >
-          Go Global
-        </motion.p>
-      </div>
 
       <div className="relative z-10 border-t border-white/10">
         <div className="container-x flex flex-col gap-2 py-6 text-xs text-white/40 sm:flex-row sm:justify-between">

@@ -9,7 +9,7 @@ import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
 
 export const metadata: Metadata = {
   title: "Contact Us",
-  description: "Talk to Best Education Abroad in Gurugram — call, WhatsApp or email for free counselling and university partnership enquiries.",
+  description: "Contact Best Education Abroad in Gurugram. Call, WhatsApp or email for free counselling and university partnership enquiries.",
 };
 
 const cards = [
@@ -22,7 +22,7 @@ const cards = [
 export default function ContactUs() {
   return (
     <>
-      <PageHero eyebrow="Contact us" title="Let's talk about what's next." highlight={["next"]} intro="Students, parents and universities — reach us the way that suits you. We usually reply the same day." />
+      <PageHero eyebrow="Contact us" title="Contact us" intro="Students, parents and universities can reach us by phone, WhatsApp or email." />
 
       <section className="container-x py-16">
         <Stagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -55,7 +55,7 @@ export default function ContactUs() {
         <Reveal delay={0.1} className="flex flex-col gap-6 lg:col-span-2">
           <div className="relative min-h-80 flex-1 overflow-hidden rounded-[36px] ring-1 ring-line">
             <iframe
-              title="Best Education Abroad — Gurugram"
+              title="Best Education Abroad, Gurugram"
               src="https://www.google.com/maps?q=Gurugram,Haryana,India&output=embed"
               className="absolute inset-0 size-full grayscale-[0.4]"
               loading="lazy"

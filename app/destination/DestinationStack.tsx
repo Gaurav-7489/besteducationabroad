@@ -22,7 +22,6 @@ function Card({ d, i, total, progress }: { d: (typeof destinations)[number]; i: 
         <div className="relative min-h-48 overflow-hidden">
           <Image src={d.image} alt="" fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-ink/70 to-transparent md:bg-gradient-to-r" />
-          <span className="absolute bottom-6 left-6 font-display text-6xl font-bold text-paper/90 sm:text-7xl">0{i + 1}</span>
         </div>
         <div className="flex flex-col overflow-auto p-7 sm:p-10" data-lenis-prevent>
           <h2 className="text-4xl font-semibold sm:text-5xl">{d.country}</h2>

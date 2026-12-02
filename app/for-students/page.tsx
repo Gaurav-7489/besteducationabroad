@@ -10,7 +10,7 @@ import YouTube from "@/components/YouTube";
 import StepsTimeline from "./StepsTimeline";
 
 export const metadata: Metadata = {
-  title: "For Students — Study in Finland, Europe, USA & Japan",
+  title: "For Students: Study in Finland, Europe, USA & Japan",
   description: "Transparent, personalised guidance for choosing programmes, preparing applications and planning your international education journey.",
 };
 
@@ -20,7 +20,6 @@ export default function ForStudents() {
       <PageHero
         eyebrow="For students & parents"
         title="Plan your Finland, Europe, USA and Japan education."
-        highlight={["finland", "europe", "usa", "japan"]}
         intro="Transparent, personalised guidance for choosing programmes, preparing applications and planning your international education journey."
         image="/images/students-group.webp"
       >
@@ -32,7 +31,7 @@ export default function ForStudents() {
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
             <Reveal className="text-xs uppercase tracking-[0.2em] text-muted">How we help</Reveal>
-            <SplitHeading text="With you from first question to first semester." className="mt-3 text-4xl font-semibold leading-[1.05] sm:text-5xl" highlight={["first"]} />
+            <SplitHeading text="How we help" className="mt-3 text-4xl font-semibold leading-[1.05] sm:text-5xl" />
             <Reveal className="mt-8">
               <YouTube id={videos.students} title="Study abroad with BEA" />
             </Reveal>

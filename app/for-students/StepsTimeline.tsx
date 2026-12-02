@@ -3,7 +3,7 @@
 import { motion, useScroll, useSpring } from "motion/react";
 import { useRef } from "react";
 
-export default function StepsTimeline({ steps }: { steps: { title: string; text: string }[] }) {
+export default function StepsTimeline({ steps }: { steps: string[] }) {
   const ref = useRef<HTMLOListElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 70%", "end 60%"] });
   const scaleY = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
@@ -14,7 +14,7 @@ export default function StepsTimeline({ steps }: { steps: { title: string; text:
       <motion.span style={{ scaleY }} className="absolute left-[15px] top-2 h-[calc(100%-1rem)] w-0.5 origin-top bg-sun-deep" />
       {steps.map((s, i) => (
         <motion.li
-          key={s.title}
+          key={s}
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
@@ -24,8 +24,7 @@ export default function StepsTimeline({ steps }: { steps: { title: string; text:
           <span className="absolute -left-10 top-6 inline-flex size-8 items-center justify-center rounded-full bg-paper font-display text-xs font-semibold ring-2 ring-sun-deep transition-colors duration-300 group-hover:bg-sun">
             {i + 1}
           </span>
-          <h3 className="text-xl font-semibold">{s.title}</h3>
-          <p className="mt-1.5 text-muted">{s.text}</p>
+          <h3 className="text-xl font-semibold">{s}</h3>
         </motion.li>
       ))}
     </ol>

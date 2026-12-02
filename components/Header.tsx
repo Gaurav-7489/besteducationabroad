@@ -94,13 +94,12 @@ export default function Header() {
             scrolled || open ? "bg-paper/80 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.18)] ring-1 ring-line backdrop-blur-xl" : "bg-transparent",
           )}
         >
-          <Link href="/" className="flex items-center gap-3 rounded-full pr-3" aria-label="Best Education Abroad — home">
+          <Link href="/" className="flex items-center gap-3 rounded-full pr-3" aria-label="Best Education Abroad home">
             <motion.span whileHover={{ rotate: -8, scale: 1.05 }} className="relative block size-12 overflow-hidden rounded-full bg-ink">
               <Image src="/images/logo.png" alt="" fill sizes="48px" className="object-cover" priority />
             </motion.span>
             <span className="hidden leading-tight sm:block">
               <span className="block font-display text-[15px] font-semibold">Best Education Abroad</span>
-              <span className="block text-[11px] uppercase tracking-[0.16em] text-muted">Finland · Europe · India</span>
             </span>
           </Link>
 
@@ -165,7 +164,6 @@ export default function Header() {
                       )}
                     >
                       {item.label}
-                      <span className="text-sm text-white/40">0{i + 1}</span>
                     </Link>
                   </motion.div>
                 ))}

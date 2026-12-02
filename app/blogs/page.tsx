@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function Blogs() {
   return (
     <>
-      <PageHero eyebrow="Blogs" title="News, stories and tips." highlight={["stories"]} intro="Insights on studying in Finland and beyond, and on building a university presence in India." />
+      <PageHero eyebrow="Blogs" title="News, stories and tips." />
       <BlogIndex />
     </>
   );

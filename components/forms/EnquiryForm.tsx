@@ -57,7 +57,7 @@ export default function EnquiryForm({ source = "enquiry", cta = "Get free counse
             <Select label="Degree programme" name="programme" options={[...programmes.map((p) => p.title), "Other / not sure"]} />
             <Textarea label="Your message" name="message" className="sm:col-span-2" />
             <div className="flex flex-wrap items-center justify-between gap-4 pt-2 sm:col-span-2">
-              <p className="max-w-xs text-xs text-muted">We verify your number with a one-time code. No spam — ever.</p>
+              <p className="max-w-xs text-xs text-muted">We verify your number with a one-time code.</p>
               <Button type="submit" variant="dark" size="lg" disabled={busy} icon={busy ? <Loader2 className="size-4 animate-spin" /> : undefined}>
                 {busy ? "Sending code" : cta}
               </Button>
@@ -99,8 +99,8 @@ export default function EnquiryForm({ source = "enquiry", cta = "Get free counse
             <motion.span initial={{ scale: 0, rotate: -30 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 260, damping: 14, delay: 0.1 }}>
               <CheckCircle2 className="size-10 text-leaf" />
             </motion.span>
-            <h3 className="text-2xl font-semibold">Thank you — we&apos;ve got it.</h3>
-            <p className="text-muted">A BEA counsellor will reach out shortly. Prefer to talk now? Message us on WhatsApp.</p>
+            <h3 className="text-2xl font-semibold">Thank you. We&apos;ve received your enquiry.</h3>
+            <p className="text-muted">A BEA counsellor will contact you.</p>
             <button onClick={() => setStep("details")} className="text-sm underline underline-offset-4">
               Send another enquiry
             </button>

@@ -10,14 +10,12 @@ export default function PageHero({
   title,
   intro,
   image,
-  highlight,
   children,
 }: {
   eyebrow: string;
   title: string;
   intro?: string;
   image?: string;
-  highlight?: string[];
   children?: React.ReactNode;
 }) {
   const ref = useRef<HTMLElement>(null);
@@ -27,12 +25,11 @@ export default function PageHero({
 
   return (
     <section ref={ref} className="relative -mt-[76px] overflow-hidden pt-36">
-      <div aria-hidden className="pointer-events-none absolute -right-40 -top-40 size-[560px] rounded-full bg-sun/30 blur-[120px]" />
       <div className="container-x relative">
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
           <Eyebrow>{eyebrow}</Eyebrow>
         </motion.div>
-        <SplitHeading as="h1" text={title} highlight={highlight} className="mt-6 max-w-5xl text-[2.6rem] font-semibold leading-[1.02] sm:text-6xl lg:text-7xl" />
+        <SplitHeading as="h1" text={title} className="mt-6 max-w-5xl text-[2.6rem] font-semibold leading-[1.02] sm:text-6xl lg:text-7xl" />
         {intro && (
           <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4, duration: 0.8 }} className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
             {intro}

@@ -36,13 +36,13 @@ export const universityServices = [
 ];
 
 export const studentServices = [
-  { title: "Programme selection", text: "Find the degree that fits your background and career goals." },
-  { title: "Eligibility assessment", text: "Know exactly where you stand before you apply." },
-  { title: "Application support", text: "Every form, deadline and requirement handled with you." },
-  { title: "Scholarship information", text: "Understand the funding open to you." },
-  { title: "Documentation guidance", text: "Get your paperwork right the first time." },
-  { title: "Pre-departure support", text: "Prepare for the move with confidence." },
-  { title: "Post-arrival guidance", text: "Settle in with someone still in your corner." },
+  "Programme selection",
+  "Eligibility assessment",
+  "Application support",
+  "Scholarship information",
+  "Documentation guidance",
+  "Pre-departure support",
+  "Post-arrival guidance",
 ];
 
 export const videos = {
@@ -73,9 +73,9 @@ export const universities: University[] = [
   { name: "University of Limerick", country: "Ireland", note: "Bachelor of Business Administration, Accounting, Supply Chain", logo: "limerick" },
   { name: "Yorkville University", country: "Canada", note: "Bachelor of Business Administration · Fastest admission", logo: "yorkville" },
   { name: "Algoma University", country: "Canada", note: "Bachelor's Degree in Business" },
-  { name: "Conestoga College", country: "Canada", note: "Advanced College Diploma — Animation and others", logo: "conestoga" },
-  { name: "St. Clair College (W)", country: "Canada", note: "Post-Graduate Certificate — HRM", logo: "st-clair" },
-  { name: "Trent University — Durham", country: "Canada", note: "Bachelor's Degrees in Business & Engineering. Admission open", logo: "trent" },
+  { name: "Conestoga College", country: "Canada", note: "Advanced College Diploma - Animation and others", logo: "conestoga" },
+  { name: "St. Clair College (W)", country: "Canada", note: "Post-Graduate Certificate - HRM", logo: "st-clair" },
+  { name: "Trent University - Durham", country: "Canada", note: "Bachelor's Degrees in Business & Engineering. Admission open", logo: "trent" },
   { name: "Tokyo International University", country: "Japan", note: "Business Bachelor's & Master's Degree", logo: "tiu", official: true },
 ];
 
@@ -85,7 +85,7 @@ export const programmes = [
     image: "/images/prog-business.webp",
     items: [
       "Master of Business Administration",
-      "Master of Engineering — IT, Healthcare etc.",
+      "Master of Engineering - IT, Healthcare etc.",
       "Bachelor of Business Administration",
       "Digital International Business",
       "Bachelor of Engineering",
@@ -189,7 +189,7 @@ export const posts: Post[] = [
     date: "09 Jun",
     views: 379,
     excerpt:
-      "How National Promotion Helps Recruitment Agents Attract More International Students. In today's highly competitive international education market, universities no longer compete only against other universities — they compete against entire countries.",
+      "How National Promotion Helps Recruitment Agents Attract More International Students. In today's highly competitive international education market, universities no longer compete only against other universities - they compete against entire countries.",
   },
   {
     slug: "the-magic-of-studying-in-finland-2",
@@ -216,7 +216,7 @@ export const posts: Post[] = [
     date: "03 Jun",
     views: 283,
     excerpt:
-      "Choosing a university is one of the most consequential decisions a student will make. The right institution does more than award a degree — it shapes professional competence and expands international networks.",
+      "Choosing a university is one of the most consequential decisions a student will make. The right institution does more than award a degree - it shapes professional competence and expands international networks.",
   },
   {
     slug: "the-future-of-higher-education-partnerships-in-india",
@@ -241,11 +241,11 @@ export const posts: Post[] = [
     image: "/images/blog/magic-finland.webp",
     views: 1241,
     excerpt:
-      "Discover the Magic of Studying in Finland: Study Abroad Admission 2026 for Indian Students. Consider study in Europe from India by choosing Finland — a country renowned for its innovation, natural beauty, and high quality of life.",
+      "Discover the Magic of Studying in Finland: Study Abroad Admission 2026 for Indian Students. Consider study in Europe from India by choosing Finland - a country renowned for its innovation, natural beauty, and high quality of life.",
   },
   {
     slug: "study-in-tokyo-japan",
-    title: "Study in Tokyo — Japan",
+    title: "Study in Tokyo - Japan",
     image: "/images/blog/tokyo.webp",
     views: 1472,
     excerpt:
@@ -258,35 +258,35 @@ export const destinations = [
     country: "Finland",
     slug: "finland",
     image: "/images/finland-campus.webp",
-    tagline: "Our core destination — world-class education, practical degrees and a high quality of life.",
-    highlights: ["Bachelor's & Master's degrees taught in English", "Universities of Applied Sciences", "Vocational diplomas", "Application fee introduced for the 2026–27 intake"],
+    tagline: "Bachelor's and Master's degrees, Universities of Applied Sciences and vocational diplomas.",
+    highlights: ["Bachelor's & Master's degrees", "Universities of Applied Sciences", "Vocational diplomas", "Application fee introduced for the 2026–27 intake"],
   },
   {
     country: "Ireland",
     slug: "ireland",
     image: "/images/prog-humanities.webp",
-    tagline: "English-speaking Europe with strong graduate employment.",
-    highlights: ["Maynooth University — 96% employment rate", "University of Limerick — Business, Accounting, Supply Chain"],
+    tagline: "Business, accounting and supply chain degrees.",
+    highlights: ["Maynooth University: 96% employment rate", "University of Limerick: Business, Accounting, Supply Chain"],
   },
   {
     country: "Canada",
     slug: "canada",
     image: "/images/prog-eng-tech.webp",
-    tagline: "Degrees, diplomas and post-graduate certificates across business, engineering and creative fields.",
+    tagline: "Bachelor's degrees, college diplomas and post-graduate certificates.",
     highlights: ["Bachelor's in Business & Engineering", "Advanced College Diplomas", "Post-Graduate Certificates"],
   },
   {
     country: "Japan",
     slug: "japan",
     image: "/images/blog/tokyo.webp",
-    tagline: "English-taught degrees in the heart of Tokyo.",
-    highlights: ["Tokyo International University — Official Partner", "E-Track: fully English-taught programmes", "Business Bachelor's & Master's"],
+    tagline: "English-taught degrees at Tokyo International University.",
+    highlights: ["Tokyo International University: Official Partner", "E-Track: fully English-taught programmes", "Business Bachelor's & Master's"],
   },
   {
     country: "Europe & USA",
     slug: "europe-usa",
     image: "/images/students-group.webp",
-    tagline: "Planning beyond Finland? We guide students towards the right programmes across Europe and the USA.",
-    highlights: ["Personalised programme shortlisting", "Eligibility & application guidance", "Scholarship information"],
+    tagline: "Programme selection and application support beyond Finland.",
+    highlights: ["Programme selection", "Eligibility assessment and application support", "Scholarship information"],
   },
 ];

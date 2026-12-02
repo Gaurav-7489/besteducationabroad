@@ -6,7 +6,7 @@ import { X } from "lucide-react";
 import { useEffect, useState } from "react";
 import EmailOtpForm from "./forms/EmailOtpForm";
 
-/** The current site's "Start your study abroad journey" popup — shown once per session, after a pause. */
+/** The current site's "Start your study abroad journey" popup, shown once per session after a delay. */
 export default function JourneyPopup() {
   const [open, setOpen] = useState(false);
 
@@ -54,7 +54,7 @@ export default function JourneyPopup() {
               </button>
               <span className="text-xs uppercase tracking-[0.18em] text-muted">Free profile assessment</span>
               <h2 id="popup-title" className="mt-3 text-3xl font-semibold leading-tight">
-                Start your <span className="italic text-sun-deep">study abroad</span> journey
+                Start your study abroad journey
               </h2>
               <p className="mt-3 text-sm text-muted">Leave your email and a BEA counsellor will help you shortlist programmes that match your profile.</p>
               <div className="mt-6">

@@ -52,7 +52,6 @@ export default function FloatingActions() {
         whileTap={{ scale: 0.92 }}
         className="group relative inline-flex h-14 items-center gap-2 rounded-full bg-[#25D366] pl-4 pr-4 text-white shadow-[0_10px_30px_-8px_rgba(37,211,102,0.6)]"
       >
-        <span className="absolute inset-0 -z-10 animate-ping rounded-full bg-[#25D366]/40 [animation-duration:2.4s]" />
         <WhatsappIcon className="size-6" />
         <span className="max-w-0 overflow-hidden whitespace-nowrap text-sm font-medium transition-all duration-500 ease-out-expo group-hover:max-w-40">Chat with us</span>
       </motion.a>
