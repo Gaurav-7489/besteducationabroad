@@ -57,7 +57,7 @@ export default function AudienceSplit() {
       </div>
 
       <div className="grid items-start gap-5 lg:grid-cols-12">
-        <Reveal className="lg:col-span-7">
+        <Reveal className="min-w-0 lg:col-span-7">
           <div className="relative isolate h-full overflow-hidden rounded-[32px] bg-ink p-7 text-paper sm:p-10">
             <FlagBackdrop from="fi" to="in" overlay="rgba(13,13,15,0.58)" />
             <div className="relative flex flex-wrap items-center justify-between gap-3">
@@ -89,7 +89,7 @@ export default function AudienceSplit() {
           </div>
         </Reveal>
 
-        <Reveal delay={0.1} className="relative lg:col-span-5 lg:mt-16">
+        <Reveal delay={0.1} className="relative min-w-0 lg:col-span-5 lg:mt-16">
           <div className="relative isolate h-full overflow-hidden rounded-[32px] bg-paper-2 p-7 ring-1 ring-line sm:p-10">
             <FlagBackdrop from="in" to="fi" overlay="rgba(239,236,227,0.7)" />
             <div className="relative flex flex-wrap items-center justify-between gap-3">

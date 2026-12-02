@@ -4,7 +4,6 @@ import Image from "next/image";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useRef, useState } from "react";
 import { Building2, GraduationCap } from "lucide-react";
-import { useLenis } from "lenis/react";
 import { Button } from "../ui/Button";
 import { introDelay } from "@/lib/intro";
 
@@ -19,13 +18,12 @@ const BANNER_BG = "#e5e5e5"; // the banner's own background, so it blends edge t
 export default function Hero() {
   const ref = useRef<HTMLElement>(null);
   const [d] = useState(introDelay);
-  const lenis = useLenis();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const bannerY = useTransform(scrollYProgress, [0, 1], [0, -70]);
   const shade = useTransform(scrollYProgress, [0, 1], [0, 0.35]);
 
   return (
-    <section ref={ref} className="relative -mt-[76px] flex flex-col overflow-hidden pt-[76px] md:min-h-[100svh] lg:min-h-[calc(100svh-40px)]" style={{ backgroundColor: BANNER_BG }}>
+    <section ref={ref} className="relative -mt-[84px] flex flex-col overflow-hidden pt-[84px] md:min-h-[100svh] lg:min-h-[calc(100svh-40px)]" style={{ backgroundColor: BANNER_BG }}>
       {/* The banner's headline is part of the image, so give the page a real heading for search engines and screen readers. */}
       <h1 className="sr-only">Best Education Abroad, official university partner: your dream university abroad starts here</h1>
 
@@ -74,14 +72,6 @@ export default function Hero() {
             <Button href="/for-students" variant="sun" size="lg" icon={<GraduationCap className="size-4" />}>
               For Students
             </Button>
-            <button
-              type="button"
-              onClick={() => lenis?.scrollTo(ref.current?.offsetHeight ?? window.innerHeight, { duration: 1.2 })}
-              className="ml-2 hidden text-sm font-bold tracking-[-0.01em] text-ink/60 transition-colors hover:text-ink lg:inline"
-              aria-label="Scroll to content"
-            >
-              (scroll)
-            </button>
           </motion.div>
         </div>
       </div>

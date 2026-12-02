@@ -142,7 +142,7 @@ The CSP was tested locally with 0 violations. **Google Translate could not be te
 
 ## 7. QA results
 
-Automated checks on **20 routes** (all pages, every blog post, the redirect and the 404) at **320, 390, 768, 1024, 1440 and 1920 px**:
+Automated checks on **26 routes** (all pages, every blog post, the redirect and the 404) at **320, 390, 768, 1024, 1440 and 1920 px**:
 
 | Check | Result |
 | --- | --- |
@@ -152,10 +152,13 @@ Automated checks on **20 routes** (all pages, every blog post, the redirect and 
 | Images without alt | 0 |
 | Exactly one `<h1>` per page | ✅ |
 | Tap targets ≥ 24 px on phones | ✅ (one false positive: the WhatsApp button measured mid pop-in on the 404 page) |
-| Broken internal links | 0 / 18 |
+| Broken internal links | 0 / 24 |
 | Console / runtime errors | 0 |
 | Scroll reaches the bottom on every page, no stuck areas | ✅ |
-| Back button restores position | ✅ |
+| Back button restores position | ✅ (exact, also after back then forward) |
+| Panels, assistant, popups lock the page and release it on close | ✅ |
+| Link to `/destination#finland` lands on the section below the header | ✅ |
+| Header nav on one line at 1024, 1280, 1440 px | ✅ |
 | Hero fits one screen at 1920×1080, 1440×900, 1366×768, 1280×720 | ✅ |
 
 ---
@@ -164,7 +167,39 @@ Automated checks on **20 routes** (all pages, every blog post, the redirect and 
 
 1. **Forms**: enquiry, OTP, newsletter and popup are front-end only. Connect them in `lib/forms.ts` (`requestOtp`, `verifyOtpAndSubmit`) to your email, CRM or SMS provider.
 2. **Blog articles**: only the summaries were in the saved pages. Paste the full text per article (`app/blogs/[slug]/page.tsx`, or move posts to MDX or a CMS).
-3. **Missing images**: Diaconia and Algoma logos (add to `public/images/unis/`, set `logo` in `lib/site.ts`). Team photos: drop `dhiraj.webp`, `heikki-varis.webp`, `hillevi-ylitorvi.webp` and `arto.webp` into `public/images/team/` and they appear automatically. The 6 page-2 blog posts reuse existing photos until their own images are added.
+3. **Missing images**: Diaconia and Algoma logos (add to `public/images/unis/`, set `logo` in `lib/site.ts`). The 6 page-2 blog posts reuse existing photos until their own images are added.
 4. **Verify once on the live site**: Google Translate, YouTube thumbnails and the contact map (all blocked in the build environment, allowed by the CSP).
 5. **Custom domain**: add `besteducationabroad.in` in Vercel → Project → Settings → Domains when ready.
 6. `refernce_website_data/` can be deleted once you are happy with the content.
+
+---
+
+## 9. Latest pass: bigger header, copy clean-up, scroll check
+
+**Header**
+- Nav links 14 → 16 px, utility bar 13 → 14 px, site name 15 → 18 px, language button 16 px, “Free assessment” 14 → 15 px. The header bar is 64 → 72 px tall.
+- Nothing wraps: the site name is hidden between 1024 and 1279 px, where only the logo shows. The page tops (home hero and inner pages) were moved to match the taller header.
+
+**Copy and visual clean-up** (removed what read as generated filler)
+- Removed the “(scroll)” text button from the hero.
+- Removed the invented line on the expert panel (“Part of the Best Education Abroad team, a diverse group…”). The panel now shows only the name, role and contact buttons.
+- Assistant subtitle “AI · voice ready · replies in seconds” changed to “Ask by typing or by voice”.
+- Replaced the sparkle “AI” icons with plain ones: a chat bubble on the assistant button and a question mark on “Other / not sure”.
+- The assistant button is now a compact round button that shows “Ask BEA” on hover or keyboard focus. It no longer covers the hero text in the bottom-left corner.
+- Wording taken from the original site, such as the hero headline and the footer text, was left unchanged.
+
+**Bugs found and fixed**
+| Bug | Where | Fix |
+| --- | --- | --- |
+| Page scrolled sideways on small phones (365 px of content on a 320 px screen) | Home, “What we do” cards | Grid columns can now shrink |
+| Page scrolled sideways at 390 px | Destinations, the long “Book a Consultation…” button | Long button labels wrap again; only the header button keeps one line |
+| “Accommodation Assistance” cut off | Destinations service tiles, 390 px | Long words break inside the tile |
+| Back button could land short of the saved spot if the page was still loading images | All pages | Restore retries for up to 2 s until the saved position is reached |
+| Two nav items wrapped onto two lines at 1440 px after the size increase | Header | Labels kept on one line, spacing adjusted |
+
+**Scroll behaviour verified** (real wheel input with smooth scrolling on, 1366×850 and 390×844)
+- Every page scrolls to the very bottom with no stuck areas, including the sticky destination flags and the home Finland panel.
+- Back returns to the exact position (2850 → 2850). Forward and new pages start at the top. Links with `#section` scroll to the section, which stops just below the header.
+- While an expert or success-story card is open, or the assistant panel or the language picker, the page behind stays still. When it closes, scrolling works normally again. Scrolling inside the assistant and the picker works.
+- The mobile menu opens and closes without leaving the page locked.
+- No console errors. The only network errors in testing were for Google Translate and YouTube, which this test machine cannot reach.

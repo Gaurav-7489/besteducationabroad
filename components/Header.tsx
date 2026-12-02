@@ -67,7 +67,7 @@ export default function Header() {
   return (
     <>
       {/* Utility bar */}
-      <div className={clsx("hidden border-b border-line text-[13px] text-muted lg:block", pathname === "/" ? "bg-[#e5e5e5]" : "bg-paper")}>
+      <div className={clsx("hidden border-b border-line text-sm text-muted lg:block", pathname === "/" ? "bg-[#e5e5e5]" : "bg-paper")}>
         <div className="container-x flex h-10 items-center justify-between">
           <div className="flex items-center gap-6">
             <a href={contact.phoneHref} className="inline-flex items-center gap-1.5 transition-colors hover:text-ink">
@@ -91,7 +91,7 @@ export default function Header() {
       >
         <div
           className={clsx(
-            "mx-auto flex h-16 max-w-[1240px] items-center justify-between rounded-full pl-2 pr-2 transition-all duration-500 ease-out-expo",
+            "mx-auto flex h-[72px] max-w-[1240px] items-center justify-between rounded-full pl-2 pr-2 transition-all duration-500 ease-out-expo",
             scrolled || open ? "bg-paper/80 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.18)] ring-1 ring-line backdrop-blur-xl" : "bg-transparent",
           )}
         >
@@ -99,8 +99,8 @@ export default function Header() {
             <motion.span className="relative block size-12 overflow-hidden rounded-full bg-ink">
               <Image src="/images/logo-sm.png" alt="" fill unoptimized priority className="object-cover" />
             </motion.span>
-            <span className="hidden leading-tight sm:block">
-              <span className="block font-display text-[15px] font-bold">Best Education Abroad</span>
+            <span className="hidden leading-tight sm:block lg:hidden xl:block">
+              <span className="block whitespace-nowrap font-display text-lg font-bold">Best Education Abroad</span>
             </span>
           </Link>
 
@@ -110,7 +110,7 @@ export default function Header() {
                 key={item.href}
                 href={item.href}
                 onMouseEnter={() => setHovered(item.href)}
-                className={clsx("relative px-4 py-2 text-sm transition-colors", isActive(item.href) ? "text-ink" : "text-ink/65 hover:text-ink")}
+                className={clsx("relative whitespace-nowrap px-3 py-2 text-base font-medium transition-colors xl:px-4", isActive(item.href) ? "text-ink" : "text-ink/65 hover:text-ink")}
               >
                 {hovered === item.href && (
                   <motion.span layoutId="nav-hover" className="absolute inset-0 rounded-full bg-ink/[0.06]" transition={{ type: "spring", stiffness: 380, damping: 30 }} />
@@ -127,7 +127,7 @@ export default function Header() {
             <SoundToggle />
             <LanguageSwitcher />
             <span className="hidden md:block">
-              <Button href="/contact-us">Free assessment</Button>
+              <Button href="/contact-us" className="whitespace-nowrap">Free assessment</Button>
             </span>
             <button
               onClick={() => setOpen((o) => !o)}
@@ -171,7 +171,7 @@ export default function Header() {
                     </Link>
                   </motion.div>
                 ))}
-                <div className="mt-6 flex flex-col gap-3 text-sm text-white/70">
+                <div className="mt-6 flex flex-col gap-3 text-base text-white/70">
                   <a href={contact.phoneHref}>{contact.phoneDisplay}</a>
                   <a href={`mailto:${contact.email}`}>{contact.email}</a>
                   <Socials className="-ml-2 text-paper" />

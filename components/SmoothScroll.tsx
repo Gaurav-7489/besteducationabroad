@@ -42,9 +42,17 @@ function RouteScroll() {
     if (fromHistory.current) {
       fromHistory.current = false;
       const y = positions.current[pathname] ?? 0;
-      lenis.scrollTo(0, { immediate: true, force: true });
-      const t = setTimeout(() => lenis.scrollTo(y, { immediate: true, force: true }), 60);
-      return () => clearTimeout(t);
+      // The restored page may still be growing (images, lazy sections), so keep
+      // re-applying the saved position until it sticks or ~2s have passed.
+      let raf = 0;
+      const start = performance.now();
+      const restore = () => {
+        lenis.resize();
+        lenis.scrollTo(y, { immediate: true, force: true });
+        if (Math.abs(lenis.scroll - y) > 2 && performance.now() - start < 2000) raf = requestAnimationFrame(restore);
+      };
+      raf = requestAnimationFrame(restore);
+      return () => cancelAnimationFrame(raf);
     }
     lenis.scrollTo(0, { immediate: true, force: true });
     const hash = window.location.hash;

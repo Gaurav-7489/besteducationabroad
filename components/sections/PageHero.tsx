@@ -24,7 +24,7 @@ export default function PageHero({
   const scale = useTransform(scrollYProgress, [0, 1], [1, 1.12]);
 
   return (
-    <section ref={ref} className="relative -mt-[76px] overflow-hidden pt-36">
+    <section ref={ref} className="relative -mt-[84px] overflow-hidden pt-36">
       <div className="container-x relative">
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
           <Eyebrow>{eyebrow}</Eyebrow>

@@ -107,7 +107,7 @@ export function Button({ children, href, onClick, variant = "dark", className, i
 
   const cls = clsx(
     "group relative isolate inline-flex select-none items-center justify-center overflow-hidden rounded-full font-medium",
-    size === "lg" ? "h-14 pl-7 pr-3 text-[15px]" : "h-12 pl-5 pr-2.5 text-sm",
+    size === "lg" ? "h-14 pl-7 pr-3 text-base" : "h-12 pl-5 pr-2.5 text-[15px]",
     icon === false && (size === "lg" ? "pr-7" : "pr-5"),
     s.base,
     disabled && "pointer-events-none opacity-60",

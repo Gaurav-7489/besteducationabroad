@@ -78,7 +78,7 @@ export default function LanguageSwitcher({ dark }: { dark?: boolean }) {
         }}
         aria-label={`Language: ${current.name}. Change language`}
         className={clsx(
-          "inline-flex h-10 items-center gap-1.5 rounded-full pl-1.5 pr-3 text-sm transition-colors",
+          "inline-flex h-10 items-center gap-1.5 rounded-full pl-1.5 pr-3 text-base font-medium transition-colors",
           dark ? "text-white hover:bg-white/15" : "text-ink/80 hover:bg-ink/5",
         )}
       >

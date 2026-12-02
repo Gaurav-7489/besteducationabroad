@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Sparkles } from "lucide-react";
+import { CircleHelp } from "lucide-react";
 import { programmes } from "@/lib/site";
 import FieldPicker from "./FieldPicker";
 
@@ -22,7 +22,7 @@ const options = [
     label: "Other / not sure",
     visual: (
       <span className="inline-flex size-10 items-center justify-center rounded-xl bg-paper-2 text-muted">
-        <Sparkles className="size-4" />
+        <CircleHelp className="size-4" />
       </span>
     ),
   },

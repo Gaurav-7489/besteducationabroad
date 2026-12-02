@@ -57,7 +57,7 @@ export default function Services() {
                   )}
                   <span className="whitespace-nowrap text-xs font-bold text-muted group-hover:text-ink/60">Step {String(i + 1).padStart(2, "0")}</span>
                 </div>
-                <span className="text-lg font-bold leading-snug">{s}</span>
+                <span className="text-lg font-bold leading-snug [overflow-wrap:anywhere] hyphens-auto">{s}</span>
               </motion.li>
             );
           })}

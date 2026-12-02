@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUp, Mic, Sparkles, Square, Volume2, VolumeX, X } from "lucide-react";
+import { ArrowUp, Mic, MessageCircle, Square, Volume2, VolumeX, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import clsx from "clsx";
 import { localAnswer } from "@/lib/assistant/local";
@@ -269,13 +269,13 @@ export default function Assistant() {
             whileHover={{ y: -3 }}
             whileTap={{ scale: 0.94 }}
             aria-label="Open the BEA assistant"
-            className="fixed bottom-5 left-5 z-40 inline-flex h-14 items-center gap-2.5 rounded-full bg-ink pl-2 pr-5 text-paper shadow-[0_14px_34px_-12px_rgba(13,13,15,0.6)] md:pr-6"
+            className="group fixed bottom-5 left-5 z-40 inline-flex h-14 items-center rounded-full bg-ink p-2 text-paper shadow-[0_14px_34px_-12px_rgba(13,13,15,0.6)]"
           >
             <span className="relative inline-flex size-10 items-center justify-center rounded-full bg-sun text-ink">
-              <Sparkles className="size-5" />
+              <MessageCircle className="size-5" />
               <span className="absolute -right-0.5 -top-0.5 size-3 rounded-full bg-leaf ring-2 ring-ink" />
             </span>
-            <span className="text-sm font-bold">Ask BEA</span>
+            <span className="max-w-0 overflow-hidden whitespace-nowrap text-sm font-bold transition-all duration-500 ease-out-expo group-hover:ml-2.5 group-hover:mr-3 group-hover:max-w-24 group-focus-visible:ml-2.5 group-focus-visible:mr-3 group-focus-visible:max-w-24">Ask BEA</span>
           </motion.button>
         )}
       </AnimatePresence>
@@ -301,7 +301,7 @@ export default function Assistant() {
               <div className="min-w-0 flex-1">
                 <p className="font-bold leading-tight">BEA Assistant</p>
                 <p className="flex items-center gap-1.5 text-xs text-paper/60">
-                  <span className="size-1.5 rounded-full bg-leaf" /> AI · voice ready · replies in seconds
+                  <span className="size-1.5 rounded-full bg-leaf" /> Ask by typing or by voice
                 </p>
               </div>
               <button

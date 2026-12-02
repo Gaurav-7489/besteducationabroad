@@ -42,9 +42,6 @@ export default function ExpertCard({ name, role, photo, initials }: { name: stri
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-sun">Our expert</p>
           <h3 className="mt-4 text-4xl font-bold leading-[0.98] sm:text-6xl">{name}</h3>
           <p className="mt-4 text-xl text-paper/75">{role}</p>
-          <p className="mt-8 max-w-md text-paper/60">
-            Part of the Best Education Abroad team, a diverse group of professionals delivering global expertise, local insights and proven results.
-          </p>
         </div>
         <div className="flex flex-wrap gap-3">
           <Link href="/contact-us#enquire" onClick={close} className="inline-flex items-center gap-2 rounded-full bg-sun px-5 py-3 text-sm font-bold text-ink">
