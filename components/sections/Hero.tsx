@@ -39,6 +39,7 @@ export default function Hero() {
             width={1851}
             height={785}
             priority
+            fetchPriority="high"
             sizes="(min-width:1500px) 1500px, 100vw"
             className="h-auto w-full object-contain md:max-h-[62svh] md:w-auto md:max-w-full"
           />

@@ -2,7 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
-    qualities: [75, 90],
+    // Images in /public are already compressed WebP. Serving them straight from
+    // the CDN avoids the on-demand optimiser's first-request delay and quota.
+    unoptimized: true,
     remotePatterns: [{ protocol: "https", hostname: "i.ytimg.com" }],
   },
   async redirects() {

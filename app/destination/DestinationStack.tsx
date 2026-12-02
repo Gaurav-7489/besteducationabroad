@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "motion/react";
+import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { BadgeCheck, Check } from "lucide-react";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { destinations, universities } from "@/lib/site";
 import { Button } from "@/components/ui/Button";
 import Flag from "@/components/Flag";
@@ -72,30 +72,36 @@ const flagColour: Record<string, { bg: string; glow: string }> = {
 export default function DestinationStack() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const [active, setActive] = useState(0);
-  useMotionValueEvent(scrollYProgress, "change", (p) => {
-    setActive(Math.min(destinations.length - 1, Math.max(0, Math.floor(p * destinations.length))));
+
+  // Colour follows the scroll continuously: each country's colour holds while its
+  // card is on top, then blends gradually into the next one.
+  const n = destinations.length;
+  const stops: number[] = [];
+  const colours: string[] = [];
+  destinations.forEach((d, i) => {
+    const c = flagColour[d.slug]?.bg ?? "#0d0d0f";
+    stops.push((i + 0.3) / n, (i + 0.7) / n);
+    colours.push(c, c);
   });
-  const c = flagColour[destinations[active].slug] ?? { bg: "#0d0d0f", glow: "#ffffff" };
+  const bg = useTransform(scrollYProgress, [0, ...stops, 1], [colours[0], ...colours, colours[colours.length - 1]]);
+  const glows = destinations.map((d) => flagColour[d.slug]?.glow ?? "#ffffff");
+  const glow = useTransform(scrollYProgress, [0, ...stops, 1], [glows[0], ...glows.flatMap((g) => [g, g]), glows[glows.length - 1]]);
+  const glowBg = useTransform(glow, (g) => `radial-gradient(60% 40% at 80% 10%, ${g}33, transparent 70%)`);
+
+  // Fade the colour in as the section arrives and back out as it leaves.
+  const { scrollYProgress: enter } = useScroll({ target: ref, offset: ["start end", "start 30%"] });
+  const { scrollYProgress: leave } = useScroll({ target: ref, offset: ["end end", "end 20%"] });
+  const opacity = useTransform([enter, leave], ([a, b]: number[]) => Math.min(a, 1 - b));
 
   return (
-    <motion.div
-      className="relative overflow-clip"
-      animate={{ backgroundColor: c.bg }}
-      transition={{ duration: 0.7, ease: [0.65, 0, 0.35, 1] }}
-    >
-      {/* soft light in the flag's second colour */}
-      <motion.div
-        aria-hidden
-        className="pointer-events-none absolute inset-0"
-        animate={{ background: `radial-gradient(60% 40% at 80% 10%, ${c.glow}33, transparent 70%)` }}
-        transition={{ duration: 0.7 }}
-      />
+    <div className="relative overflow-clip">
+      <motion.div aria-hidden className="pointer-events-none absolute inset-0" style={{ backgroundColor: bg, opacity }} />
+      <motion.div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: glowBg, opacity }} />
       <section ref={ref} className="container-x relative py-20">
         {destinations.map((d, i) => (
           <Card key={d.slug} d={d} i={i} total={destinations.length} progress={scrollYProgress} />
         ))}
       </section>
-    </motion.div>
+    </div>
   );
 }

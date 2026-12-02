@@ -17,7 +17,7 @@ export function LogoMarquee() {
       <div className="flex w-max animate-marquee gap-6 [--marquee-duration:55s] group-hover:[animation-play-state:paused]">
         {row.map((u, i) => (
           <div key={i} className={`flex h-20 w-44 shrink-0 items-center justify-center rounded-2xl bg-white px-5 ring-1 ring-line`}>
-            <Image src={`/images/unis/${u.logo}.webp`} alt={u.name} width={140} height={56} className="max-h-12 w-auto object-contain" />
+            <Image src={`/images/unis/${u.logo}.webp`} alt={u.name} width={140} height={56} loading="eager" className="max-h-12 w-auto object-contain" />
           </div>
         ))}
       </div>
