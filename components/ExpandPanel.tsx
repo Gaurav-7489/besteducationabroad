@@ -7,7 +7,7 @@ import { useLenis } from "lenis/react";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
-/** Open/close state for a card that expands into a side panel. */
+/** Open/close state for a card that opens into a centred panel. */
 export function useExpand() {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLElement | null>(null);
@@ -32,9 +32,9 @@ export function useExpand() {
 }
 
 /**
- * The expanded card: 70% of the screen wide (92% on phones). It slides in from
- * the left edge of the screen. No blur, no full-screen overlay. Closes on X,
- * Esc or a tap/click outside it.
+ * The expanded card: 70% of the screen wide (92% on phones), centred. The rest of
+ * the screen darkens behind it and the card enters like the hero does. Closes on
+ * X, Esc, or a tap/click on the dark area.
  */
 export function ExpandPanel({
   open,
@@ -70,38 +70,59 @@ export function ExpandPanel({
     };
   }, [open, lenis, onClose]);
 
+  // Entry matches the hero: a clip-path reveal that settles from a slight zoom.
+  const reveal = {
+    initial: { clipPath: "inset(8% 6% 8% 6% round 28px)", scale: 1.12, opacity: 0 },
+    animate: { clipPath: "inset(0% 0% 0% 0% round 32px)", scale: 1, opacity: 1 },
+    exit: { clipPath: "inset(8% 6% 8% 6% round 28px)", scale: 1.06, opacity: 0, transition: { duration: 0.45, ease } },
+  };
+
   return (
     <AnimatePresence>
       {open && (
-        <motion.div
-          ref={panel}
-          role="dialog"
-          aria-label={label}
-          initial={{ x: "-110%" }}
-          animate={{ x: 0 }}
-          exit={{ x: "-110%" }}
-          transition={{ duration: 0.55, ease }}
-          data-lenis-prevent
-          className="fixed left-[4vw] top-[8vh] z-[80] grid h-[84vh] w-[92vw] grid-rows-[38%_1fr] overflow-hidden rounded-[32px] bg-ink text-paper shadow-[0_40px_120px_-30px_rgba(0,0,0,0.6)] md:w-[70vw] md:grid-cols-2 md:grid-rows-1"
-        >
-          <div className="relative overflow-hidden">{media}</div>
+        <>
+          {/* The screen darkens around the card. A tap on this backdrop closes it. */}
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0, transition: { delay: 0.25, duration: 0.5, ease } }}
-            exit={{ opacity: 0, transition: { duration: 0.12 } }}
-            className="flex flex-col justify-between gap-6 overflow-y-auto p-7 sm:p-12"
-          >
-            {children}
-          </motion.div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close"
-            className="absolute right-4 top-4 inline-flex size-11 items-center justify-center rounded-full bg-white/90 text-ink transition hover:rotate-90"
-          >
-            <X className="size-5" />
-          </button>
-        </motion.div>
+            key="backdrop"
+            aria-hidden
+            data-lenis-prevent
+            className="fixed inset-0 z-[79] bg-black/85"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.5, ease }}
+          />
+          <div key="stage" className="pointer-events-none fixed inset-0 z-[80] flex items-center justify-center">
+            <motion.div
+              ref={panel}
+              role="dialog"
+              aria-modal="true"
+              aria-label={label}
+              data-lenis-prevent
+              {...reveal}
+              transition={{ duration: 1.1, ease }}
+              className="pointer-events-auto relative grid h-[84vh] w-[92vw] grid-rows-[38%_1fr] overflow-hidden rounded-[32px] bg-ink text-paper shadow-[0_40px_120px_-30px_rgba(0,0,0,0.6)] md:w-[70vw] md:grid-cols-2 md:grid-rows-1"
+            >
+              <div className="relative overflow-hidden">{media}</div>
+              <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0, transition: { delay: 0.35, duration: 0.6, ease } }}
+                exit={{ opacity: 0, transition: { duration: 0.12 } }}
+                className="flex flex-col justify-between gap-6 overflow-y-auto p-7 sm:p-12"
+              >
+                {children}
+              </motion.div>
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Close"
+                className="absolute right-4 top-4 inline-flex size-11 items-center justify-center rounded-full bg-white/90 text-ink transition hover:rotate-90"
+              >
+                <X className="size-5" />
+              </button>
+            </motion.div>
+          </div>
+        </>
       )}
     </AnimatePresence>
   );
