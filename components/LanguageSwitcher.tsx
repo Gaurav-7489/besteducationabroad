@@ -1,17 +1,15 @@
 "use client";
 
 import Script from "next/script";
-import { AnimatePresence, motion } from "motion/react";
-import { Check, Languages } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { Globe2, Languages } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
 import clsx from "clsx";
+import languages from "@/lib/languages.json";
+import PickerSheet from "./ui/PickerSheet";
 
-// Same Google Translate service the current site uses, behind a cleaner picker.
-const LANGS = [
-  ["en", "English"], ["hi", "हिन्दी"], ["fi", "Suomi"], ["sv", "Svenska"], ["ja", "日本語"],
-  ["pa", "ਪੰਜਾਬੀ"], ["bn", "বাংলা"], ["mr", "मराठी"], ["gu", "ગુજરાતી"], ["ta", "தமிழ்"],
-  ["te", "తెలుగు"], ["ur", "اردو"], ["ar", "العربية"], ["fr", "Français"], ["de", "Deutsch"], ["es", "Español"],
-] as const;
+// The same Google Translate service the current site uses, behind a searchable flag picker.
+type Lang = { code: string; name: string; flag: string | null };
+const LANGS = languages as Lang[];
 
 declare global {
   interface Window {
@@ -26,19 +24,38 @@ function currentLang() {
   return m?.[1] ?? "en";
 }
 
+function LangFlag({ flag, size = 28 }: { flag: string | null; size?: number }) {
+  return flag ? (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={`/flags/round/${flag}.svg`} alt="" width={size} height={size} loading="lazy" decoding="async" className="shrink-0 rounded-full shadow-[0_0_0_1px_rgba(13,13,15,0.12)]" />
+  ) : (
+    <span className="inline-flex shrink-0 items-center justify-center rounded-full bg-paper-2 text-muted" style={{ width: size, height: size }}>
+      <Globe2 className="size-4" />
+    </span>
+  );
+}
+
 export default function LanguageSwitcher({ dark }: { dark?: boolean }) {
   const [open, setOpen] = useState(false);
   const [lang, setLang] = useState("en");
-  const ref = useRef<HTMLDivElement>(null);
+  const [load, setLoad] = useState(false);
 
   useEffect(() => {
-    setLang(currentLang());
+    const c = currentLang();
+    setLang(c);
+    // Only fetch Google's script when it's needed: a non-English choice is active, or the picker was opened.
+    if (c !== "en") setLoad(true);
     window.googleTranslateElementInit = () => {
       if (window.google) new window.google.translate.TranslateElement({ pageLanguage: "en", autoDisplay: false }, "google_translate_element");
     };
-    const close = (e: MouseEvent) => !ref.current?.contains(e.target as Node) && setOpen(false);
-    document.addEventListener("click", close);
-    return () => document.removeEventListener("click", close);
+  }, []);
+
+  const current = LANGS.find((l) => l.code === lang) ?? LANGS.find((l) => l.code === "en")!;
+
+  const options = useMemo(() => {
+    const en = LANGS.find((l) => l.code === "en")!;
+    const rest = LANGS.filter((l) => l.code !== "en");
+    return [en, ...rest].map((l) => ({ value: l.code, label: l.name, hint: l.code, visual: <LangFlag flag={l.flag} size={30} /> }));
   }, []);
 
   const choose = (code: string) => {
@@ -51,45 +68,34 @@ export default function LanguageSwitcher({ dark }: { dark?: boolean }) {
   };
 
   return (
-    <div ref={ref} className="relative">
+    <div className="notranslate">
       <div id="google_translate_element" />
-      <Script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" strategy="lazyOnload" />
+      {load && <Script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" strategy="lazyOnload" />}
       <button
-        onClick={() => setOpen((o) => !o)}
-        aria-expanded={open}
-        aria-label="Change language"
+        onClick={() => {
+          setLoad(true);
+          setOpen(true);
+        }}
+        aria-label={`Language: ${current.name}. Change language`}
         className={clsx(
-          "inline-flex h-10 items-center gap-1.5 rounded-full px-3 text-sm transition-colors notranslate",
-          dark ? "text-white/80 hover:bg-white/10" : "text-ink/80 hover:bg-ink/5",
+          "inline-flex h-10 items-center gap-1.5 rounded-full pl-1.5 pr-3 text-sm transition-colors",
+          dark ? "text-white hover:bg-white/15" : "text-ink/80 hover:bg-ink/5",
         )}
       >
-        <Languages className="size-4" />
-        <span className="uppercase">{lang}</span>
+        {lang === "en" ? <Languages className="ml-1 size-4" /> : <LangFlag flag={current.flag} size={24} />}
+        <span className="uppercase">{lang.split("-")[0]}</span>
       </button>
-      <AnimatePresence>
-        {open && (
-          <motion.ul
-            initial={{ opacity: 0, y: -8, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -8, scale: 0.96 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            data-lenis-prevent
-            className="notranslate absolute right-0 top-12 z-50 max-h-80 w-48 origin-top-right overflow-auto rounded-2xl border border-line bg-paper p-1.5 text-ink shadow-xl shadow-black/10"
-          >
-            {LANGS.map(([code, label]) => (
-              <li key={code}>
-                <button
-                  onClick={() => choose(code)}
-                  className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-sm transition-colors hover:bg-ink/5"
-                >
-                  {label}
-                  {lang === code && <Check className="size-4 text-leaf" />}
-                </button>
-              </li>
-            ))}
-          </motion.ul>
-        )}
-      </AnimatePresence>
+      <PickerSheet
+        open={open}
+        onClose={() => setOpen(false)}
+        title="Choose your language"
+        options={options}
+        value={lang}
+        onSelect={choose}
+        searchable
+        searchPlaceholder={`Search ${LANGS.length} languages`}
+        columns={2}
+      />
     </div>
   );
 }

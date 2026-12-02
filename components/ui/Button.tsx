@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useMotionValue, useSpring } from "motion/react
 import { ArrowUpRight } from "lucide-react";
 import clsx from "clsx";
 import { useRef, useState } from "react";
+import { countryThemes } from "@/lib/countries";
 
 type Variant = "dark" | "sun" | "light" | "outline" | "outline-light";
 
@@ -27,13 +28,24 @@ type Props = {
   external?: boolean;
   size?: "md" | "lg";
   disabled?: boolean;
+  /** Country this button leads to: tints the click feedback and the page transition. */
+  country?: string;
 };
 
 /**
  * Magnetic pill button: drifts toward the cursor, fills from the entry point,
  * arrow slides through on hover, compresses on press.
  */
-export function Button({ children, href, onClick, variant = "dark", className, icon, type = "button", external, size = "md", disabled }: Props) {
+/** Click-feedback colour based on what the button does. */
+function rippleFor(href: string | undefined, variant: Variant, country?: string) {
+  if (country && countryThemes[country]) return countryThemes[country].primary;
+  if (href?.includes("whatsapp") || href?.includes("wa.me")) return "#25D366";
+  if (href?.startsWith("tel:")) return "#f2cf5b";
+  if (href?.startsWith("mailto:")) return "#5fb46a";
+  return variant === "sun" || variant === "light" ? "#ffffff" : "#f2cf5b";
+}
+
+export function Button({ children, href, onClick, variant = "dark", className, icon, type = "button", external, size = "md", disabled, country }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -42,6 +54,8 @@ export function Button({ children, href, onClick, variant = "dark", className, i
   const [origin, setOrigin] = useState({ x: "50%", y: "50%" });
   const [ripples, setRipples] = useState<{ id: number; x: number; y: number }[]>([]);
   const s = styles[variant];
+  const ripple = rippleFor(href, variant, country);
+  const [ring, setRing] = useState(0);
 
   const move = (e: React.PointerEvent) => {
     if (e.pointerType !== "mouse" || !ref.current) return;
@@ -60,6 +74,7 @@ export function Button({ children, href, onClick, variant = "dark", className, i
     const id = Date.now();
     setRipples((rs) => [...rs, { id, x: e.clientX - r.left, y: e.clientY - r.top }]);
     setTimeout(() => setRipples((rs) => rs.filter((p) => p.id !== id)), 700);
+    if (href?.startsWith("tel:")) setRing((r) => r + 1);
   };
   const leave = () => {
     x.set(0);
@@ -68,14 +83,18 @@ export function Button({ children, href, onClick, variant = "dark", className, i
 
   const arrow =
     icon === false ? null : (
-      <span className="relative ml-1 inline-flex size-7 items-center justify-center overflow-hidden rounded-full bg-current/10">
+      <motion.span
+        key={ring}
+        animate={ring ? { rotate: [0, -18, 16, -12, 8, 0] } : undefined}
+        transition={{ duration: 0.5 }}
+        className="relative ml-1 inline-flex size-7 items-center justify-center overflow-hidden rounded-full bg-current/10">
         {icon ?? (
           <>
             <ArrowUpRight className="size-4 transition-transform duration-500 ease-out-expo group-hover:translate-x-5 group-hover:-translate-y-5" />
             <ArrowUpRight className="absolute size-4 -translate-x-5 translate-y-5 transition-transform duration-500 ease-out-expo group-hover:translate-x-0 group-hover:translate-y-0" />
           </>
         )}
-      </span>
+      </motion.span>
     );
 
   const inner = (
@@ -85,11 +104,11 @@ export function Button({ children, href, onClick, variant = "dark", className, i
           <motion.span
             key={p.id}
             aria-hidden
-            initial={{ scale: 0, opacity: 0.45 }}
+            initial={{ scale: 0, opacity: 0.8 }}
             animate={{ scale: 1, opacity: 0 }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="pointer-events-none absolute z-20 size-[260px] rounded-full bg-white"
-            style={{ left: p.x - 130, top: p.y - 130 }}
+            className="pointer-events-none absolute z-20 size-[260px] rounded-full mix-blend-screen"
+            style={{ left: p.x - 130, top: p.y - 130, background: `radial-gradient(circle, ${ripple} 0%, ${ripple}00 70%)` }}
           />
         ))}
       </AnimatePresence>
@@ -127,11 +146,11 @@ export function Button({ children, href, onClick, variant = "dark", className, i
     >
       {href ? (
         external || href.startsWith("http") || href.startsWith("tel:") || href.startsWith("mailto:") ? (
-          <a href={href} className={cls} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer">
+          <a href={href} className={cls} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" data-country={country}>
             {inner}
           </a>
         ) : (
-          <Link href={href} className={cls}>
+          <Link href={href} className={cls} data-country={country}>
             {inner}
           </Link>
         )

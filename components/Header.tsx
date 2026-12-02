@@ -11,6 +11,7 @@ import clsx from "clsx";
 import { contact, nav, socials } from "@/lib/site";
 import { Button } from "./ui/Button";
 import LanguageSwitcher from "./LanguageSwitcher";
+import SoundToggle from "./SoundToggle";
 import { FacebookIcon, InstagramIcon, WhatsappIcon, YoutubeIcon } from "./icons";
 
 export function Socials({ className, size = "size-4" }: { className?: string; size?: string }) {
@@ -61,18 +62,25 @@ export default function Header() {
     else lenis?.start();
   }, [open, lenis]);
 
+  // On the home page the header floats over the full-bleed hero photo until you scroll.
+  const light = pathname === "/" && !scrolled && !open;
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
     <>
       {/* Utility bar */}
-      <div className="hidden border-b border-line bg-paper text-[13px] text-muted md:block">
+      <div
+        className={clsx(
+          "relative z-50 hidden border-b text-[13px] md:block",
+          pathname === "/" ? "border-white/15 bg-transparent text-white/80" : "border-line bg-paper text-muted",
+        )}
+      >
         <div className="container-x flex h-10 items-center justify-between">
           <div className="flex items-center gap-6">
-            <a href={contact.phoneHref} className="inline-flex items-center gap-1.5 transition-colors hover:text-ink">
+            <a href={contact.phoneHref} className="inline-flex items-center gap-1.5 transition-colors hover:opacity-70">
               <Phone className="size-3.5" /> {contact.phoneDisplay}
             </a>
-            <a href={`mailto:${contact.email}`} className="inline-flex items-center gap-1.5 transition-colors hover:text-ink">
+            <a href={`mailto:${contact.email}`} className="inline-flex items-center gap-1.5 transition-colors hover:opacity-70">
               <Mail className="size-3.5" /> {contact.email}
             </a>
           </div>
@@ -98,7 +106,7 @@ export default function Header() {
             <motion.span className="relative block size-12 overflow-hidden rounded-full bg-ink">
               <Image src="/images/logo-sm.png" alt="" fill unoptimized priority className="object-cover" />
             </motion.span>
-            <span className="hidden leading-tight sm:block">
+            <span className={clsx("hidden leading-tight transition-colors sm:block", light && "text-white")}>
               <span className="block font-display text-[15px] font-semibold">Best Education Abroad</span>
             </span>
           </Link>
@@ -109,10 +117,13 @@ export default function Header() {
                 key={item.href}
                 href={item.href}
                 onMouseEnter={() => setHovered(item.href)}
-                className={clsx("relative px-4 py-2 text-sm transition-colors", isActive(item.href) ? "text-ink" : "text-ink/65 hover:text-ink")}
+                className={clsx(
+                  "relative px-4 py-2 text-sm transition-colors",
+                  light ? (isActive(item.href) ? "text-white" : "text-white/75 hover:text-white") : isActive(item.href) ? "text-ink" : "text-ink/65 hover:text-ink",
+                )}
               >
                 {hovered === item.href && (
-                  <motion.span layoutId="nav-hover" className="absolute inset-0 rounded-full bg-ink/[0.06]" transition={{ type: "spring", stiffness: 380, damping: 30 }} />
+                  <motion.span layoutId="nav-hover" className={clsx("absolute inset-0 rounded-full", light ? "bg-white/15" : "bg-ink/[0.06]")} transition={{ type: "spring", stiffness: 380, damping: 30 }} />
                 )}
                 <span className="relative">{item.label}</span>
                 {isActive(item.href) && (
@@ -123,15 +134,18 @@ export default function Header() {
           </nav>
 
           <div className="flex items-center gap-1">
-            <LanguageSwitcher />
+            <SoundToggle light={light} />
+            <LanguageSwitcher dark={light} />
             <span className="hidden md:block">
-              <Button href="/contact-us">Free assessment</Button>
+              <Button href="/contact-us" variant={light ? "sun" : "dark"}>
+                Free assessment
+              </Button>
             </span>
             <button
               onClick={() => setOpen((o) => !o)}
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
-              className="relative inline-flex size-12 items-center justify-center rounded-full bg-ink text-paper lg:hidden"
+              className={clsx("relative inline-flex size-12 items-center justify-center rounded-full lg:hidden", light ? "bg-white text-ink" : "bg-ink text-paper")}
             >
               <span className="relative block h-3 w-5">
                 <motion.span animate={open ? { rotate: 45, top: 5 } : { rotate: 0, top: 0 }} className="absolute left-0 h-0.5 w-5 rounded bg-current" />

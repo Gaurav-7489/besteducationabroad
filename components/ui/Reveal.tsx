@@ -22,10 +22,10 @@ export function Reveal({
   return (
     <M
       className={className}
-      initial={{ opacity: 0, y, filter: "blur(6px)" }}
-      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.9, ease, delay }}
+      initial={{ opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.05 }}
+      transition={{ duration: 0.8, ease, delay }}
     >
       {children}
     </M>
@@ -40,7 +40,7 @@ const item: Variants = {
 
 export function Stagger({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <motion.div className={className} variants={container} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-60px" }}>
+    <motion.div className={className} variants={container} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.05 }}>
       {children}
     </motion.div>
   );
