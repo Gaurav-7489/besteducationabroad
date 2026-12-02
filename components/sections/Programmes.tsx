@@ -61,9 +61,6 @@ export default function Programmes() {
                 <motion.h3 layoutId={`prog-title-${i}`} className={`mt-1 font-display font-semibold leading-tight ${i === 0 ? "text-3xl sm:text-5xl" : "text-2xl"}`}>
                   {prog.title}
                 </motion.h3>
-                <div className="mt-3 grid grid-rows-[0fr] transition-all duration-500 ease-out-expo group-hover:grid-rows-[1fr]">
-                  <p className="overflow-hidden text-sm text-white/70">{prog.items.slice(0, 3).join(" · ")}…</p>
-                </div>
                 <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-sun">
                   Read more <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </span>
