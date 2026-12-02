@@ -25,13 +25,13 @@ export default function Hero() {
       style={{ backgroundColor: BANNER_BG }}
     >
       {/* Banner */}
-      <div className="relative flex items-center justify-end pt-4 md:flex-1 md:pt-0">
+      <div className="container-x relative flex items-center justify-center pt-4 md:flex-1 md:pt-0">
         <motion.div
           style={{ y: bannerY, scale: bannerScale }}
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease }}
-          className="relative w-full md:w-auto"
+          className="relative w-full"
         >
           <Image
             src="/images/hero-banner.webp"
@@ -40,8 +40,8 @@ export default function Hero() {
             height={785}
             priority
             fetchPriority="high"
-            sizes="(min-width:1500px) 1500px, 100vw"
-            className="h-auto w-full object-contain md:max-h-[62svh] md:w-auto md:max-w-full"
+            sizes="(min-width:1240px) 1240px, 100vw"
+            className="mx-auto h-auto w-full object-contain [mask-image:linear-gradient(to_left,transparent,black_7%)] md:max-h-[62svh] md:w-auto md:max-w-full"
           />
         </motion.div>
       </div>
