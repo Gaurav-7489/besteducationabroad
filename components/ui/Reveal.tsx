@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, type Variants } from "motion/react";
+import { useEffect, useState } from "react";
 import clsx from "clsx";
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -54,7 +55,21 @@ export function StaggerItem({ children, className }: { children: React.ReactNode
   );
 }
 
-/** Word-by-word masked heading reveal (triggered by the heading, not each clipped word). */
+/** True while Google Translate is translating the page (googtrans cookie set to a non-English language). */
+export function useTranslating() {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const m = document.cookie.match(/googtrans=\/[^/]+\/([^;]+)/);
+    setOn(!!m && m[1] !== "en");
+  }, []);
+  return on;
+}
+
+/**
+ * Word-by-word masked heading reveal (triggered by the heading, not each clipped word).
+ * While the page is being translated it renders the heading as one piece of
+ * text, so Google Translate can translate the whole sentence, not word by word.
+ */
 export function SplitHeading({
   text,
   className,
@@ -66,11 +81,19 @@ export function SplitHeading({
   delay?: number;
 }) {
   const M = motion[as];
+  const translating = useTranslating();
   const words = text.split(" ");
   const word: Variants = {
     hidden: { y: "110%" },
     show: (i: number) => ({ y: "0%", transition: { duration: 0.9, ease, delay: delay + i * 0.04 } }),
   };
+  if (translating) {
+    return (
+      <M className={clsx(className)} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, ease, delay }}>
+        {text}
+      </M>
+    );
+  }
   return (
     <M className={clsx(className)} aria-label={text} initial="hidden" whileInView="show" viewport={{ once: true, margin: "0px 0px -40px 0px" }}>
       {words.map((w, i) => {

@@ -33,6 +33,11 @@ export const viewport: Viewport = { themeColor: "#f7f5ef" };
  * finished (or on later pages), data-intro="done" lets hero animations start
  * straight away.
  */
+// When Google Translate is active it swaps the page's text nodes; React then
+// trips over the missing nodes on later updates. This guard (runs before React
+// loads, only when a translation is active) makes those removals/inserts safe.
+const translateGuard = `(function(){try{var m=document.cookie.match(/googtrans=\\/[^\\/]+\\/([^;]+)/);if(!m||m[1]==='en')return;var rc=Node.prototype.removeChild;Node.prototype.removeChild=function(c){if(c.parentNode!==this)return c;return rc.apply(this,arguments)};var ib=Node.prototype.insertBefore;Node.prototype.insertBefore=function(n,r){if(r&&r.parentNode!==this)return n;return ib.apply(this,arguments)}}catch(e){}})();`;
+
 const introScript = `(function(){try{var d=document.documentElement;if(sessionStorage.getItem('bea-intro')||matchMedia('(prefers-reduced-motion: reduce)').matches){d.dataset.intro='done';return}sessionStorage.setItem('bea-intro','1');setTimeout(function(){d.dataset.intro='done'},2300)}catch(e){document.documentElement.dataset.intro='done'}})();`;
 
 const WORDMARK = "Best Education Abroad";
@@ -41,7 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={inter.variable} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: introScript }} />
+        <script dangerouslySetInnerHTML={{ __html: translateGuard + introScript }} />
         <noscript>
           <style>{`.preloader{display:none}`}</style>
         </noscript>
