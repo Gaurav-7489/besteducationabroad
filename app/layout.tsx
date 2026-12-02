@@ -8,6 +8,7 @@ import FloatingActions from "@/components/FloatingActions";
 import JourneyPopup from "@/components/JourneyPopup";
 import PageTransition from "@/components/PageTransition";
 import SoundEffects from "@/components/SoundEffects";
+import Cursor from "@/components/Cursor";
 
 const bricolage = localFont({
   src: "../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2",
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <JourneyPopup />
           <PageTransition />
           <SoundEffects />
+          <Cursor />
         </SmoothScroll>
       </body>
     </html>

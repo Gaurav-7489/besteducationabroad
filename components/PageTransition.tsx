@@ -4,20 +4,40 @@ import { AnimatePresence, motion } from "motion/react";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { play } from "@/lib/sound";
+import { nav, posts } from "@/lib/site";
 
 const COVER_MS = 340; // time until the screen is fully covered (fast, but eased)
 const sweep = [0.65, 0, 0.35, 1] as const;
+const MIN_SHOW_MS = 750; // keep the label on screen long enough to read
+
+/** Words for what is loading: menu name, blog title, or destination + country. */
+function labelFor(url: URL, a: HTMLAnchorElement) {
+  const path = url.pathname;
+  if (path.startsWith("/blogs/")) {
+    const post = posts.find((p) => p.slug === path.slice(7));
+    return { kicker: "Opening article", title: post?.title ?? "Article" };
+  }
+  const page = nav.find((n) => n.href === path)?.label;
+  const hash = url.hash.slice(1);
+  if (path === "/destination" && hash) {
+    const place = hash === "europe-usa" ? "Europe & USA" : hash.charAt(0).toUpperCase() + hash.slice(1);
+    return { kicker: "Loading", title: `Destinations · ${place}` };
+  }
+  return { kicker: "Loading", title: page ?? (a.textContent?.trim() || "Page") };
+}
 
 /**
  * "Magician's hand" route change: colour sweeps down from the top to cover the
  * page, the page is swapped underneath, then the colour keeps travelling down
- * and the new page appears in its wake, top to bottom. No text, no logo.
+ * and the new page appears in its wake, top to bottom, with a label saying
+ * what is loading.
  */
 export default function PageTransition() {
   const router = useRouter();
   const pathname = usePathname();
-  const [cover, setCover] = useState<number | null>(null);
+  const [cover, setCover] = useState<{ id: number; kicker: string; title: string } | null>(null);
   const pending = useRef<{ id: number; href: string } | null>(null);
+  const startedAt = useRef(0);
 
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
@@ -31,13 +51,14 @@ export default function PageTransition() {
 
       const id = Date.now();
       pending.current = { id, href: url.pathname + url.search + url.hash };
-      setCover(id);
+      startedAt.current = performance.now();
+      setCover({ id, ...labelFor(url, a) });
       play("whoosh");
       setTimeout(() => pending.current?.id === id && router.push(pending.current.href, { scroll: false }), COVER_MS);
       // Never leave the screen covered if navigation stalls.
       setTimeout(() => {
         if (pending.current?.id === id) pending.current = null;
-        setCover((c) => (c === id ? null : c));
+        setCover((c) => (c?.id === id ? null : c));
       }, 4000);
     };
     document.addEventListener("click", onClick, true);
@@ -48,14 +69,15 @@ export default function PageTransition() {
     if (!pending.current) return;
     const { id } = pending.current;
     pending.current = null;
-    const t = setTimeout(() => setCover((c) => (c === id ? null : c)), 40);
+    const wait = Math.max(40, MIN_SHOW_MS - (performance.now() - startedAt.current));
+    const t = setTimeout(() => setCover((c) => (c?.id === id ? null : c)), wait);
     return () => clearTimeout(t);
   }, [pathname]);
 
   return (
     <AnimatePresence>
-      {cover !== null && (
-        <motion.div key={cover} aria-hidden className="pointer-events-auto fixed inset-0 z-[100]" exit={{ opacity: 1, transition: { duration: 0.5 } }}>
+      {cover && (
+        <motion.div key={cover.id} role="status" aria-live="polite" className="pointer-events-auto fixed inset-0 z-[100]" exit={{ opacity: 1, transition: { duration: 0.5 } }}>
           {/* leading colour */}
           <motion.div
             className="absolute inset-0 bg-sun"
@@ -70,6 +92,37 @@ export default function PageTransition() {
             animate={{ clipPath: "inset(0 0 0% 0)", transition: { duration: 0.3, ease: sweep, delay: 0.04 } }}
             exit={{ clipPath: "inset(100% 0 0 0)", transition: { duration: 0.4, ease: sweep } }}
           />
+          {/* what is loading: swept in and out by the same wipe */}
+          <motion.div
+            className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center"
+            initial={{ clipPath: "inset(0 0 100% 0)" }}
+            animate={{ clipPath: "inset(0 0 0% 0)", transition: { duration: 0.3, ease: sweep, delay: 0.04 } }}
+            exit={{ clipPath: "inset(100% 0 0 0)", transition: { duration: 0.4, ease: sweep } }}
+          >
+            <motion.span
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0, transition: { delay: 0.18, duration: 0.3 } }}
+              className="text-xs font-medium uppercase tracking-[0.2em] text-white/55"
+            >
+              {cover.kicker}
+            </motion.span>
+            <span className="mt-3 overflow-hidden pb-1">
+              <motion.span
+                initial={{ y: "105%" }}
+                animate={{ y: "0%", transition: { delay: 0.2, duration: 0.45, ease: [0.16, 1, 0.3, 1] } }}
+                className="block max-w-4xl font-display text-4xl font-semibold leading-tight text-sun sm:text-6xl"
+              >
+                {cover.title}
+              </motion.span>
+            </span>
+            <span className="mt-6 h-0.5 w-40 overflow-hidden rounded-full bg-white/15">
+              <motion.span
+                className="block h-full origin-left bg-sun"
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1, transition: { duration: MIN_SHOW_MS / 1000, ease: "easeInOut" } }}
+              />
+            </span>
+          </motion.div>
         </motion.div>
       )}
     </AnimatePresence>
