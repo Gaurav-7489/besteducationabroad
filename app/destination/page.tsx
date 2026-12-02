@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/Button";
 import DestinationStack from "./DestinationStack";
 import Services from "./Services";
 import ConsultationCTA, { TrustedBy } from "@/components/sections/ConsultationCTA";
+import VideoBand from "@/components/VideoBand";
 
 export const metadata: Metadata = {
   title: "Destinations: Finland, Ireland, Canada, Japan, Europe & USA",
@@ -21,6 +22,7 @@ export default function Destination() {
       >
         <Button href="#enquire" size="lg">Help me choose</Button>
       </PageHero>
+      <VideoBand src="/videos/student-university.mp4" poster="/videos/student-university-poster.jpg" label="A student studying at a university library" className="pt-24" />
       <DestinationStack />
       <Services />
       <ConsultationCTA />

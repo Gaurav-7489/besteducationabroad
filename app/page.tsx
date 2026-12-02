@@ -7,6 +7,7 @@ import Universities from "@/components/sections/Universities";
 import Programmes from "@/components/sections/Programmes";
 import BlogRail from "@/components/sections/BlogRail";
 import EnquirySection from "@/components/sections/EnquirySection";
+import VideoBand from "@/components/VideoBand";
 
 export default function Home() {
   return (
@@ -18,6 +19,7 @@ export default function Home() {
         </div>
         <FinlandSpotlight />
       </div>
+      <VideoBand src="/videos/brand-reveal.mp4" poster="/videos/brand-reveal-poster.jpg" label="Best Education Abroad brand film" className="py-20" />
       <AudienceSplit />
       <DestinationsStrip />
       <Announcement />
