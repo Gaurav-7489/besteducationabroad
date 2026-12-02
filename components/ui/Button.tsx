@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useMotionValue, useSpring } from "motion/react";
+import { AnimatePresence, motion, useMotionValue, useSpring } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import clsx from "clsx";
 import { useRef, useState } from "react";
@@ -40,6 +40,7 @@ export function Button({ children, href, onClick, variant = "dark", className, i
   const sx = useSpring(x, { stiffness: 220, damping: 15, mass: 0.4 });
   const sy = useSpring(y, { stiffness: 220, damping: 15, mass: 0.4 });
   const [origin, setOrigin] = useState({ x: "50%", y: "50%" });
+  const [ripples, setRipples] = useState<{ id: number; x: number; y: number }[]>([]);
   const s = styles[variant];
 
   const move = (e: React.PointerEvent) => {
@@ -52,6 +53,13 @@ export function Button({ children, href, onClick, variant = "dark", className, i
     if (!ref.current) return;
     const r = ref.current.getBoundingClientRect();
     setOrigin({ x: `${e.clientX - r.left}px`, y: `${e.clientY - r.top}px` });
+  };
+  const down = (e: React.PointerEvent) => {
+    if (!ref.current) return;
+    const r = ref.current.getBoundingClientRect();
+    const id = Date.now();
+    setRipples((rs) => [...rs, { id, x: e.clientX - r.left, y: e.clientY - r.top }]);
+    setTimeout(() => setRipples((rs) => rs.filter((p) => p.id !== id)), 700);
   };
   const leave = () => {
     x.set(0);
@@ -72,6 +80,19 @@ export function Button({ children, href, onClick, variant = "dark", className, i
 
   const inner = (
     <>
+      <AnimatePresence>
+        {ripples.map((p) => (
+          <motion.span
+            key={p.id}
+            aria-hidden
+            initial={{ scale: 0, opacity: 0.45 }}
+            animate={{ scale: 1, opacity: 0 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            className="pointer-events-none absolute z-20 size-[260px] rounded-full bg-white"
+            style={{ left: p.x - 130, top: p.y - 130 }}
+          />
+        ))}
+      </AnimatePresence>
       <span
         aria-hidden
         className={clsx("absolute size-[300%] scale-0 rounded-full transition-transform duration-[650ms] ease-out-expo group-hover:scale-100", s.fill)}
@@ -99,6 +120,7 @@ export function Button({ children, href, onClick, variant = "dark", className, i
       onPointerMove={move}
       onPointerEnter={enter}
       onPointerLeave={leave}
+      onPointerDown={down}
       whileTap={{ scale: 0.95 }}
       transition={{ type: "spring", stiffness: 400, damping: 20 }}
       className={clsx("inline-block", className)}

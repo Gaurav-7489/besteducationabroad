@@ -32,7 +32,7 @@ export default function Footer() {
           <div className="lg:col-span-4">
             <div className="flex items-center gap-3">
               <span className="relative block size-14 overflow-hidden rounded-full">
-                <Image src="/images/logo.png" alt="Best Education Abroad logo" fill sizes="56px" className="object-cover" />
+                <Image src="/images/logo-sm.png" alt="Best Education Abroad logo" fill unoptimized className="object-cover" />
               </span>
               <span className="font-display text-lg font-semibold">Best Education Abroad</span>
             </div>

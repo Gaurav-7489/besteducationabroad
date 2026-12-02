@@ -256,6 +256,7 @@ export const posts: Post[] = [
 export const destinations = [
   {
     country: "Finland",
+    flags: ["Finland"],
     slug: "finland",
     image: "/images/finland-campus.webp",
     tagline: "Bachelor's and Master's degrees, Universities of Applied Sciences and vocational diplomas.",
@@ -263,6 +264,7 @@ export const destinations = [
   },
   {
     country: "Ireland",
+    flags: ["Ireland"],
     slug: "ireland",
     image: "/images/prog-humanities.webp",
     tagline: "Business, accounting and supply chain degrees.",
@@ -270,6 +272,7 @@ export const destinations = [
   },
   {
     country: "Canada",
+    flags: ["Canada"],
     slug: "canada",
     image: "/images/prog-eng-tech.webp",
     tagline: "Bachelor's degrees, college diplomas and post-graduate certificates.",
@@ -277,13 +280,15 @@ export const destinations = [
   },
   {
     country: "Japan",
+    flags: ["Japan"],
     slug: "japan",
-    image: "/images/blog/tokyo.webp",
+    image: "/images/prog-business.webp",
     tagline: "English-taught degrees at Tokyo International University.",
     highlights: ["Tokyo International University: Official Partner", "E-Track: fully English-taught programmes", "Business Bachelor's & Master's"],
   },
   {
     country: "Europe & USA",
+    flags: ["Europe", "USA"],
     slug: "europe-usa",
     image: "/images/students-group.webp",
     tagline: "Programme selection and application support beyond Finland.",

@@ -6,6 +6,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingActions from "@/components/FloatingActions";
 import JourneyPopup from "@/components/JourneyPopup";
+import PageTransition from "@/components/PageTransition";
 
 const bricolage = localFont({
   src: "../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2",
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
   openGraph: { siteName: "Best Education Abroad", type: "website", locale: "en_IN" },
 };
 
-export const viewport: Viewport = { themeColor: "#f7f5ef" };
+export const viewport: Viewport = { themeColor: "#0b1d3a" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -41,6 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Footer />
           <FloatingActions />
           <JourneyPopup />
+          <PageTransition />
         </SmoothScroll>
       </body>
     </html>

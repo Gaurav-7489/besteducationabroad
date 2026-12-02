@@ -5,6 +5,7 @@ import { ArrowRight, Check, Loader2 } from "lucide-react";
 import { useState } from "react";
 import clsx from "clsx";
 import { requestOtp, verifyOtpAndSubmit } from "@/lib/forms";
+import Burst from "../Burst";
 
 /** Compact email + OTP capture, used in the footer and the welcome popup. */
 export default function EmailOtpForm({ source, dark }: { source: string; dark?: boolean }) {
@@ -31,7 +32,11 @@ export default function EmailOtpForm({ source, dark }: { source: string; dark?: 
   if (step === "done")
     return (
       <motion.p initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className={clsx("flex items-center gap-2 text-sm", dark ? "text-paper" : "text-ink")}>
-        <Check className="size-4 text-leaf" /> You&apos;re in. We&apos;ll be in touch.
+        <span className="relative inline-flex">
+          <Burst count={14} />
+          <Check className="size-4 text-leaf" />
+        </span>
+        Subscribed. We&apos;ll be in touch.
       </motion.p>
     );
 

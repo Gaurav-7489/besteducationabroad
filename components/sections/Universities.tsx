@@ -7,6 +7,7 @@ import { useMemo, useState } from "react";
 import clsx from "clsx";
 import { universities } from "@/lib/site";
 import { Reveal, SplitHeading } from "../ui/Reveal";
+import Flag from "../Flag";
 
 const tabs = ["All", "Finland", "Ireland", "Canada", "Japan"] as const;
 
@@ -50,7 +51,7 @@ export default function Universities({ limit }: { limit?: number }) {
                   className={clsx("relative rounded-full px-4 py-2 text-sm transition-colors", tab === t ? "text-paper" : "text-ink/70 hover:text-ink")}
                 >
                   {tab === t && <motion.span layoutId="uni-tab" className="absolute inset-0 rounded-full bg-ink" transition={{ type: "spring", stiffness: 400, damping: 32 }} />}
-                  <span className="relative">{t}</span>
+                  <span className="relative flex items-center gap-1.5">{t !== "All" && <Flag country={t} round size={16} />}{t}</span>
                 </button>
               ))}
             </div>
@@ -74,7 +75,7 @@ export default function Universities({ limit }: { limit?: number }) {
                 exit={{ opacity: 0, scale: 0.94 }}
                 transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                 whileHover={{ y: -4 }}
-                className="group flex items-center gap-4 rounded-3xl bg-white p-4 ring-1 ring-line transition-shadow duration-500 hover:shadow-[0_20px_40px_-24px_rgba(13,13,15,0.35)]"
+                className="group flex items-center gap-4 rounded-3xl bg-white p-4 ring-1 ring-line transition-shadow duration-500 hover:shadow-[0_20px_40px_-24px_rgba(11,29,58,0.35)]"
               >
                 <div className="flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-paper p-2">
                   {u.logo ? (
@@ -85,6 +86,7 @@ export default function Universities({ limit }: { limit?: number }) {
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-muted">
+                    <Flag country={u.country} size={12} />
                     {u.country}
                     {u.official && (
                       <span className="inline-flex items-center gap-1 rounded-full bg-leaf/12 px-2 py-0.5 normal-case tracking-normal text-leaf">

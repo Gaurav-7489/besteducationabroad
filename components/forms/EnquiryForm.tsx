@@ -1,7 +1,9 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { CheckCircle2, Loader2 } from "lucide-react";
+import { Loader2, Send } from "lucide-react";
+import Burst from "../Burst";
+import CountryPicker from "./CountryPicker";
 import { useRef, useState } from "react";
 import { programmes } from "@/lib/site";
 import { requestOtp, verifyOtpAndSubmit } from "@/lib/forms";
@@ -53,12 +55,26 @@ export default function EnquiryForm({ source = "enquiry", cta = "Get free counse
             <Input label="Full name" name="name" required autoComplete="name" className="sm:col-span-2" />
             <Input label="Email" name="email" type="email" required autoComplete="email" />
             <Input label="Mobile number" name="phone" type="tel" required autoComplete="tel" pattern="[0-9+\-\s]{7,}" />
-            <Select label="Country" name="country" options={["Finland", "Ireland", "Canada", "Japan", "Europe (other)", "USA", "Not sure yet"]} required />
-            <Select label="Degree programme" name="programme" options={[...programmes.map((p) => p.title), "Other / not sure"]} />
+            <CountryPicker />
+            <Select label="Degree programme" name="programme" options={[...programmes.map((p) => p.title), "Other / not sure"]} className="sm:col-span-2" />
             <Textarea label="Your message" name="message" className="sm:col-span-2" />
             <div className="flex flex-wrap items-center justify-between gap-4 pt-2 sm:col-span-2">
               <p className="max-w-xs text-xs text-muted">We verify your number with a one-time code.</p>
-              <Button type="submit" variant="dark" size="lg" disabled={busy} icon={busy ? <Loader2 className="size-4 animate-spin" /> : undefined}>
+              <Button
+                type="submit"
+                variant="dark"
+                size="lg"
+                disabled={busy}
+                icon={
+                  <motion.span
+                    animate={busy ? { x: [0, 4, 60], y: [0, -2, -40], rotate: [0, -10, -25], opacity: [1, 1, 0] } : { x: 0, y: 0, opacity: 1 }}
+                    transition={busy ? { duration: 0.9, times: [0, 0.3, 1], ease: "easeIn" } : { duration: 0 }}
+                    className="inline-flex"
+                  >
+                    <Send className="size-4" />
+                  </motion.span>
+                }
+              >
                 {busy ? "Sending code" : cta}
               </Button>
             </div>
@@ -94,11 +110,14 @@ export default function EnquiryForm({ source = "enquiry", cta = "Get free counse
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5, ease }}
-            className="flex flex-col items-start gap-4 rounded-3xl bg-leaf/10 p-8"
+            className="relative flex flex-col items-center gap-4 overflow-visible rounded-3xl bg-leaf/10 p-10 text-center"
           >
-            <motion.span initial={{ scale: 0, rotate: -30 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 260, damping: 14, delay: 0.1 }}>
-              <CheckCircle2 className="size-10 text-leaf" />
-            </motion.span>
+            <span className="relative inline-flex size-20 items-center justify-center rounded-full bg-leaf text-white shadow-[0_12px_30px_-10px_var(--color-leaf)]">
+              <Burst />
+              <svg viewBox="0 0 24 24" className="size-10" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+                <motion.path d="M5 12.5l4.5 4.5L19 7.5" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }} />
+              </svg>
+            </span>
             <h3 className="text-2xl font-semibold">Thank you. We&apos;ve received your enquiry.</h3>
             <p className="text-muted">A BEA counsellor will contact you.</p>
             <button onClick={() => setStep("details")} className="text-sm underline underline-offset-4">

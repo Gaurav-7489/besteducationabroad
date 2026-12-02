@@ -96,7 +96,7 @@ export default function Header() {
         >
           <Link href="/" className="flex items-center gap-3 rounded-full pr-3" aria-label="Best Education Abroad home">
             <motion.span whileHover={{ rotate: -8, scale: 1.05 }} className="relative block size-12 overflow-hidden rounded-full bg-ink">
-              <Image src="/images/logo.png" alt="" fill sizes="48px" className="object-cover" priority />
+              <Image src="/images/logo-sm.png" alt="" fill unoptimized priority className="object-cover" />
             </motion.span>
             <span className="hidden leading-tight sm:block">
               <span className="block font-display text-[15px] font-semibold">Best Education Abroad</span>

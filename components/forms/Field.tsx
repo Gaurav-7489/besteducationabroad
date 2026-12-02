@@ -1,10 +1,10 @@
 import clsx from "clsx";
 
 const base =
-  "peer w-full rounded-2xl border border-line bg-white/70 px-4 pb-2.5 pt-6 text-[15px] text-ink outline-none transition-all duration-300 placeholder:text-transparent hover:border-ink/25 focus:border-ink focus:bg-white focus:shadow-[0_0_0_4px_rgba(242,207,91,0.35)]";
+  "peer w-full rounded-2xl border border-line bg-white/70 px-4 pb-2.5 pt-6 text-[15px] text-ink outline-none transition-all duration-300 placeholder:text-transparent hover:border-ink/25 focus:-translate-y-0.5 focus:border-ink focus:bg-white focus:shadow-[0_0_0_4px_rgba(245,197,54,0.35),0_10px_24px_-14px_rgba(11,29,58,0.4)]";
 
 const labelCls =
-  "pointer-events-none absolute left-4 top-4 origin-left text-[15px] text-muted transition-all duration-300 ease-out-expo peer-focus:top-2 peer-focus:scale-[0.78] peer-[:not(:placeholder-shown)]:top-2 peer-[:not(:placeholder-shown)]:scale-[0.78]";
+  "pointer-events-none absolute left-4 top-4 origin-left text-[15px] text-muted transition-all duration-300 ease-out-expo peer-focus:top-2 peer-focus:scale-[0.78] peer-focus:-translate-y-0.5 peer-focus:text-ink peer-[:not(:placeholder-shown)]:top-2 peer-[:not(:placeholder-shown)]:scale-[0.78]";
 
 type Common = { label: string; name: string; required?: boolean; className?: string };
 

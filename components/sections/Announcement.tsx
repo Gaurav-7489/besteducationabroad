@@ -4,6 +4,7 @@ import Image from "next/image";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import { Button } from "../ui/Button";
+import Flag from "../Flag";
 
 export default function Announcement() {
   const ref = useRef<HTMLElement>(null);
@@ -19,8 +20,9 @@ export default function Announcement() {
         </motion.div>
         <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/70 to-transparent" />
         <div className="relative px-7 py-20 sm:px-14 sm:py-28">
-          <span className="inline-flex items-center gap-2 rounded-full bg-sun px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-ink">
-            Update
+          <span className="inline-flex items-center gap-2 rounded-full bg-sun py-1 pl-1 pr-3 text-xs font-semibold uppercase tracking-[0.14em] text-ink">
+            <Flag country="Finland" round size={20} />
+            Finland update
           </span>
           <h2 className="mt-5 max-w-2xl text-4xl font-semibold leading-[1.05] text-paper sm:text-6xl">
             Application fee introduced in Finland

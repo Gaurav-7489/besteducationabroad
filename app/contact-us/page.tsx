@@ -25,7 +25,7 @@ export default function ContactUs() {
       <PageHero eyebrow="Contact us" title="Contact us" intro="Students, parents and universities can reach us by phone, WhatsApp or email." />
 
       <section className="container-x py-16">
-        <Stagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <Stagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1.45fr_1fr]">
           {cards.map(({ Icon, label, value, href }) => (
             <StaggerItem key={label}>
               <a
@@ -39,7 +39,7 @@ export default function ContactUs() {
                 </span>
                 <span>
                   <span className="block text-xs uppercase tracking-[0.18em] text-muted group-hover:text-ink/60">{label}</span>
-                  <span className="mt-1 block break-all font-display text-[17px] font-semibold leading-snug">{value}</span>
+                  <span className="mt-1 block font-display text-[17px] font-semibold leading-snug [overflow-wrap:anywhere]">{value}</span>
                 </span>
               </a>
             </StaggerItem>
