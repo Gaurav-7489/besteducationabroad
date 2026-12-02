@@ -2,7 +2,7 @@
 
 import { motion } from "motion/react";
 import { universityServiceIcons, studentServiceIcons } from "@/lib/icons";
-import Flag, { FlagStack } from "../Flag";
+import Flag from "../Flag";
 import { studentServices, universityServices, videos } from "@/lib/site";
 import { Button } from "../ui/Button";
 import { Reveal, SplitHeading } from "../ui/Reveal";
@@ -22,6 +22,33 @@ function IconBadge({ Icon, tone }: { Icon: React.ComponentType<{ className?: str
   );
 }
 
+/** Two flags side by side across the top of a card, blended in the middle, showing the direction of the service. */
+function FlagBackdrop({ from, to, overlay }: { from: string; to: string; overlay: string }) {
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-44 [mask-image:linear-gradient(to_bottom,black_50%,transparent)] sm:h-64">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={`/flags/${from}.svg`} alt="" className="absolute inset-y-0 left-0 h-full w-[58%] object-cover [mask-image:linear-gradient(to_right,black_70%,transparent)]" />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={`/flags/${to}.svg`} alt="" className="absolute inset-y-0 right-0 h-full w-[58%] object-cover [mask-image:linear-gradient(to_left,black_70%,transparent)]" />
+      <div className="absolute inset-0" style={{ background: overlay }} />
+    </div>
+  );
+}
+
+function RouteChip({ from, to, dark }: { from: string; to: string; dark?: boolean }) {
+  return (
+    <span
+      className={`inline-flex items-center gap-2 rounded-full py-1 pl-1 pr-1 text-xs font-medium ${dark ? "bg-white/10 text-white ring-1 ring-white/15" : "bg-white text-ink ring-1 ring-line"}`}
+    >
+      <Flag country={from} round size={22} />
+      {from}
+      <span aria-hidden>→</span>
+      {to}
+      <Flag country={to} round size={22} />
+    </span>
+  );
+}
+
 export default function AudienceSplit() {
   return (
     <section className="container-x py-24" id="services">
@@ -31,15 +58,14 @@ export default function AudienceSplit() {
 
       <div className="grid items-start gap-5 lg:grid-cols-12">
         <Reveal className="lg:col-span-7">
-          <div className="h-full rounded-[32px] bg-ink p-7 text-paper sm:p-10">
-            <div className="flex items-center justify-between">
+          <div className="relative isolate h-full overflow-hidden rounded-[32px] bg-ink p-7 text-paper sm:p-10">
+            <FlagBackdrop from="fi" to="in" overlay="rgba(13,13,15,0.58)" />
+            <div className="relative flex flex-wrap items-center justify-between gap-3">
               <p className="text-xs uppercase tracking-[0.2em] text-sun">For universities</p>
-              <span className="inline-flex items-center gap-2 text-xs text-white/60">
-                <Flag country="Finland" round size={22} /> → <Flag country="India" round size={22} />
-              </span>
+              <RouteChip from="Finland" to="India" dark />
             </div>
-            <h3 className="mt-3 text-3xl font-semibold sm:text-4xl">Build your India market</h3>
-            <ul className="mt-8 grid grid-cols-1 gap-x-6 gap-y-3.5 sm:grid-cols-2">
+            <h3 className="relative mt-3 text-3xl font-semibold [text-shadow:0_2px_14px_rgba(0,0,0,0.65)] sm:text-4xl">Build your India market</h3>
+            <ul className="relative mt-8 grid grid-cols-1 gap-x-6 gap-y-3.5 sm:grid-cols-2">
               {universityServices.map((s, i) => (
                 <motion.li
                   key={s}
@@ -64,13 +90,14 @@ export default function AudienceSplit() {
         </Reveal>
 
         <Reveal delay={0.1} className="relative lg:col-span-5 lg:mt-16">
-          <div className="h-full rounded-[32px] bg-paper-2 p-7 ring-1 ring-line sm:p-10">
-            <div className="flex items-center justify-between">
+          <div className="relative isolate h-full overflow-hidden rounded-[32px] bg-paper-2 p-7 ring-1 ring-line sm:p-10">
+            <FlagBackdrop from="in" to="fi" overlay="rgba(239,236,227,0.7)" />
+            <div className="relative flex flex-wrap items-center justify-between gap-3">
               <p className="text-xs uppercase tracking-[0.2em] text-leaf">For students & parents</p>
-              <FlagStack countries={["Finland", "Europe", "USA", "Japan"]} size={24} />
+              <RouteChip from="India" to="Finland" />
             </div>
-            <h3 className="mt-3 text-3xl font-semibold sm:text-4xl">Plan your Finland education</h3>
-            <ul className="mt-8 grid grid-cols-1 gap-x-6 gap-y-3.5 sm:grid-cols-2 lg:grid-cols-1">
+            <h3 className="relative mt-3 text-3xl font-semibold sm:text-4xl [text-shadow:0_1px_12px_rgba(239,236,227,1),0_0_2px_rgba(239,236,227,1)]">Plan your Finland education</h3>
+            <ul className="relative mt-8 grid grid-cols-1 gap-x-6 gap-y-3.5 sm:grid-cols-2 lg:grid-cols-1">
               {studentServices.map((s, i) => (
                 <motion.li
                   key={s}
