@@ -11,6 +11,7 @@ import clsx from "clsx";
 import { contact, nav, socials } from "@/lib/site";
 import { Button } from "./ui/Button";
 import LanguageSwitcher from "./LanguageSwitcher";
+import SoundToggle from "./SoundToggle";
 import { FacebookIcon, InstagramIcon, WhatsappIcon, YoutubeIcon } from "./icons";
 
 export function Socials({ className, size = "size-4" }: { className?: string; size?: string }) {
@@ -123,6 +124,7 @@ export default function Header() {
           </nav>
 
           <div className="flex items-center gap-1">
+            <SoundToggle />
             <LanguageSwitcher />
             <span className="hidden md:block">
               <Button href="/contact-us">Free assessment</Button>

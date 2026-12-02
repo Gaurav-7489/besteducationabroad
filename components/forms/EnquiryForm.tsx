@@ -3,11 +3,12 @@
 import { AnimatePresence, motion } from "motion/react";
 import { Loader2, Send } from "lucide-react";
 import CountryPicker from "./CountryPicker";
+import ProgrammePicker from "./ProgrammePicker";
+import { play } from "@/lib/sound";
 import { useRef, useState } from "react";
-import { programmes } from "@/lib/site";
 import { requestOtp, verifyOtpAndSubmit } from "@/lib/forms";
 import { Button } from "../ui/Button";
-import { Input, Select, Textarea } from "./Field";
+import { Input, Textarea } from "./Field";
 
 type Step = "details" | "otp" | "done";
 
@@ -36,6 +37,7 @@ export default function EnquiryForm({ source = "enquiry", cta = "Get free counse
     await verifyOtpAndSubmit({ ...data.current, otp, source });
     setBusy(false);
     setStep("done");
+    play("success");
   };
 
   return (
@@ -54,8 +56,8 @@ export default function EnquiryForm({ source = "enquiry", cta = "Get free counse
             <Input label="Full name" name="name" required autoComplete="name" className="sm:col-span-2" />
             <Input label="Email" name="email" type="email" required autoComplete="email" />
             <Input label="Mobile number" name="phone" type="tel" required autoComplete="tel" pattern="[0-9+\-\s]{7,}" />
-            <CountryPicker />
-            <Select label="Degree programme" name="programme" options={[...programmes.map((p) => p.title), "Other / not sure"]} className="sm:col-span-2" />
+            <CountryPicker className="" />
+            <ProgrammePicker />
             <Textarea label="Your message" name="message" className="sm:col-span-2" />
             <div className="flex flex-wrap items-center justify-between gap-4 pt-2 sm:col-span-2">
               <p className="max-w-xs text-xs text-muted">We verify your number with a one-time code.</p>

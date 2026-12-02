@@ -5,6 +5,7 @@ import { ArrowRight, Check, Loader2 } from "lucide-react";
 import { useState } from "react";
 import clsx from "clsx";
 import { requestOtp, verifyOtpAndSubmit } from "@/lib/forms";
+import { play } from "@/lib/sound";
 
 /** Compact email + OTP capture, used in the footer and the welcome popup. */
 export default function EmailOtpForm({ source, dark }: { source: string; dark?: boolean }) {
@@ -24,6 +25,7 @@ export default function EmailOtpForm({ source, dark }: { source: string; dark?: 
     } else {
       await verifyOtpAndSubmit({ email, otp: String(fd.get("otp")), source });
       setStep("done");
+      play("success");
     }
     setBusy(false);
   };
