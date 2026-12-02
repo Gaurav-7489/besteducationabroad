@@ -21,11 +21,11 @@ export default function EnquirySection({ title = "Take the first step to study a
             <Image src="/images/students-group.webp" alt="Students studying together" fill sizes="(min-width:1024px) 500px, 100vw" className="object-cover" />
           </motion.div>
           <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 space-y-2 p-7 text-paper">
-            <a href={contact.phoneHref} className="flex items-center gap-2 text-sm hover:text-sun">
+          <div className="absolute inset-x-0 bottom-0 p-7 text-paper">
+            <a href={contact.phoneHref} className="flex min-h-10 items-center gap-2 text-sm hover:text-sun">
               <Phone className="size-4" /> {contact.phoneDisplay}
             </a>
-            <a href={`mailto:${contact.email}`} className="flex items-center gap-2 text-sm hover:text-sun">
+            <a href={`mailto:${contact.email}`} className="flex min-h-10 items-center gap-2 text-sm hover:text-sun">
               <Mail className="size-4" /> {contact.email}
             </a>
           </div>

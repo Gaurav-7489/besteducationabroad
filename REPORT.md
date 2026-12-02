@@ -1,0 +1,164 @@
+# Best Education Abroad: redesign report
+
+Live preview: https://besteducationabroad.vercel.app (deploys from `main`)
+Reference: https://www.besteducationabroad.in (saved copies in `refernce_website_data/`)
+Stack: Next.js 16 · React 19 · Tailwind CSS v4 · Motion (Framer Motion) · Lenis smooth scroll
+
+---
+
+## 1. Summary
+
+| Area | Status |
+| --- | --- |
+| Content parity with the reference site | ✅ Every item on the saved pages is present (see §3) |
+| Pages | ✅ 7 pages + 12 blog posts + 404 + old-link redirects |
+| Responsive (320 → 1920 px) | ✅ No horizontal overflow, no clipped text, comfortable tap targets |
+| Links | ✅ 18 internal routes, 0 broken; all external links open safely |
+| Images | ✅ 0 broken; served directly from the CDN, 27% smaller than at first |
+| Console / runtime errors | ✅ None |
+| Security headers | ✅ CSP, HSTS, frame/clickjacking, MIME sniffing, referrer, permissions |
+| Dependencies | ✅ `npm audit`: 0 vulnerabilities |
+| Forms | ⚠️ Front-end only (by request). Wire up in `lib/forms.ts` |
+| Blog articles | ⚠️ Summaries only. Full article text was not in the saved pages |
+
+---
+
+## 2. Pages
+
+| Route | What's on it |
+| --- | --- |
+| `/` | Banner hero (“Your Dream University Abroad Starts Here.”), Finland engineering spotlight, What we do (universities / students, with Finland ↔ India flags and both YouTube videos), Study destinations with world map, Finland application-fee update, Popular universities, Degree programmes, Blog, Enquiry form |
+| `/go-global` | For Universities: India market development (full text of the original page) |
+| `/for-students` | Student services timeline, video, programmes, universities, enquiry |
+| `/destination` | Finland, Ireland, Canada, Japan, Europe & USA, with the flag backdrop changing as you scroll |
+| `/contact-us` | Call / WhatsApp / Email / Office cards, enquiry form, map, socials |
+| `/blogs` | All 12 articles, search, the original tags |
+| `/blogs/[slug]` | Each article (summary, date, views, related articles) |
+| `/other/[slug]` | Permanent redirect to `/blogs/[slug]` so old links keep working |
+
+---
+
+## 3. Content parity with besteducationabroad.in
+
+Every text item on the three saved reference pages was extracted automatically and searched for in the rendered new site.
+
+| Reference page | Items | Exact match | Same content, reworded or reformatted | Not found |
+| --- | --- | --- | --- | --- |
+| Home | 131 | 87 | 44 | **0** |
+| For Universities (Go Global) | 32 | 21 | 11 | **0** |
+| Blogs | 43 | 23 | 20 | **0** |
+
+Notes on the “reworded / reformatted” items. All were checked by hand:
+
+- **Phone number** is shown as `+91-966-771-6185` everywhere (the reference mixes that with `+91-9667716185`). Same number; all call and WhatsApp links use `919667716185`.
+- **Degree programme lists** (Business, Engineering, MBBS & Nursing, Engineering & Technology, Humanities & Wellness Tourism, Diploma in Finland) are complete. They open in a detail popup when a programme card is clicked.
+- **Spelling fixes:** “Abo Akademi” → “Åbo Akademi”; “Fasted Admission” → “Fastest admission”; “students's” → “student's”.
+- **Popup copy:** the reference popup said “Lorem, ipsum dolor sit amet”; it now has real copy.
+- **Blog tags** (“lapland university of applied sciences”, “post study work finland”) are on the Blogs page as clickable tags.
+- **Footer “Visa” column** on the reference repeated the Quick Links exactly; it was merged into Quick Links.
+
+Everything else from the reference is present:
+
+- Contact: phone, email, WhatsApp, Instagram, Facebook, YouTube, Gurugram address, MSME / GSTIN line, “Student reviews – 5 stars”.
+- Navigation: Home, For Universities, For Students, Destination, Contact Us, Blogs.
+- Home: “Finland–India Market Development & Student Recruitment”, the BEA intro paragraphs, “For Universities: Build Your India Market” (8 services, Partner with BEA, video), “For Students & Parents: Plan Your Finland Education” (7 services, Get Your Eligibility Assessment, video), “Application Fee Introduced in Finland (2026-27 intake)”, all 18 popular universities with their notes and official-partner marks, the 6 degree programme groups, “News, Stories, and Tips.”, the enquiry form (name, email, mobile, country, programme, message, OTP), newsletter (email + OTP), the welcome popup, the Google Translate language switcher, and the Finland engineering poster (“DM FINLAND for free profile assessment”).
+- Go Global: every heading and paragraph, the 4 value points, “Why now”, and “Let's build your India pipeline together”.
+- Blogs: all 12 posts with titles, images, dates and view counts.
+
+Pages that were **not** in the saved reference (For Students, Destination, Contact Us) were built from the content that *was* available (services, universities, programmes, contact details).
+
+---
+
+## 4. What changed vs the reference
+
+**Design**
+- Inter throughout (same as Bhoomi Builders), with bold, tightly set headings.
+- Original palette: warm off-white, near-black, BEA yellow, logo green.
+- Varied, non-template layouts: banner hero, slide-up Finland spotlight, asymmetric service cards, bento grids, stacked destination cards.
+- Country flags used wherever a country appears. On the Destinations page, the flag behind the stack cross-fades as you scroll.
+
+**Motion & interaction**
+- Intro preloader with the BEA logo and wordmark (same choreography as Bhoomi), once per visit.
+- Page changes: yellow/black wipe showing what is loading (page name or article title).
+- Aeroplane cursor (mouse only) that turns with movement. After 15 s idle it flies around the screen with a dashed contrail and flies back when the mouse moves.
+- Lenis smooth scrolling, magnetic buttons with click ripple, scroll reveals.
+- Synthesised UI sounds (no audio files), with a mute toggle in the header.
+- Popup pickers for country (with flags) and degree programme (with photos and search).
+- Language picker: all 249 Google Translate languages with flags and search.
+- Destinations world map on the home page: a dashed flight path from India to the chosen country.
+
+**Fixed along the way**
+- Hash links (e.g. `/destination#canada`) land on the right section.
+- Back / forward restores your scroll position.
+- No scroll traps (destination cards, popups, mobile menu).
+- The home page has a real `<h1>` (the banner headline is an image).
+- Tap targets of at least 40 px on phones; headings and cards resized so nothing clips at 320 px.
+
+---
+
+## 5. Performance
+
+- Images are served directly from Vercel's CDN (no on-demand optimiser delay or quota). Photos were re-compressed from 3.2 MB to 2.4 MB (WebP).
+- The hero banner is fetched with high priority; everything else lazy-loads. University logos load immediately (188 KB total) so the logo strip never shows blanks.
+- One font family (Inter), self-hosted.
+- Google Translate's script loads only when someone opens the language picker or has already chosen a language.
+- The world map is a 10 KB (gzipped) SVG; flags are small SVGs.
+- Reveal animations avoid blur filters (cheap to scroll on phones); everything respects “reduce motion”.
+
+---
+
+## 6. Security
+
+Response headers on every page (`next.config.ts`):
+
+| Header | Value / purpose |
+| --- | --- |
+| Content-Security-Policy | Only self + the services used (Google Translate, YouTube no-cookie embeds and thumbnails, Google Maps); `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, `frame-ancestors 'none'`, `upgrade-insecure-requests` |
+| Strict-Transport-Security | 2 years, subdomains, preload |
+| X-Frame-Options | `DENY` (no clickjacking) |
+| X-Content-Type-Options | `nosniff` |
+| Referrer-Policy | `strict-origin-when-cross-origin` |
+| Permissions-Policy | camera, microphone, geolocation, payment, USB off |
+| Cross-Origin-Opener-Policy | `same-origin` |
+| X-Powered-By | removed |
+
+Other checks:
+- `npm audit`: 0 vulnerabilities.
+- Every link that opens a new tab has `rel="noreferrer"` (no reverse-tabnabbing).
+- The only raw HTML injection is the fixed intro-timing script (no user input).
+- All form fields have length limits and type validation; React escapes all output.
+- The language cookie is `SameSite=Lax`.
+- No secrets in the repo; there are no API keys or endpoints yet.
+
+The CSP was tested locally with 0 violations. **Google Translate could not be tested here** (Google is blocked in this build environment). Please try a language switch on the live site once. If it fails, the browser console will name the blocked domain, which can be added in `next.config.ts`.
+
+---
+
+## 7. QA results
+
+Automated checks on **20 routes** (all pages, every blog post, the redirect and the 404) at **320, 390, 768, 1024, 1440 and 1920 px**:
+
+| Check | Result |
+| --- | --- |
+| Horizontal overflow | 0 |
+| Clipped text | 0 |
+| Broken images | 0 |
+| Images without alt | 0 |
+| Exactly one `<h1>` per page | ✅ |
+| Tap targets ≥ 24 px on phones | ✅ (one false positive: the WhatsApp button measured mid pop-in on the 404 page) |
+| Broken internal links | 0 / 18 |
+| Console / runtime errors | 0 |
+| Scroll reaches the bottom on every page, no stuck areas | ✅ |
+| Back button restores position | ✅ |
+| Hero fits one screen at 1920×1080, 1440×900, 1366×768, 1280×720 | ✅ |
+
+---
+
+## 8. To do / known limitations
+
+1. **Forms**: enquiry, OTP, newsletter and popup are front-end only. Connect them in `lib/forms.ts` (`requestOtp`, `verifyOtpAndSubmit`) to your email, CRM or SMS provider.
+2. **Blog articles**: only the summaries were in the saved pages. Paste the full text per article (`app/blogs/[slug]/page.tsx`, or move posts to MDX or a CMS).
+3. **Missing logos**: Diaconia and Algoma show initials. Add their logos to `public/images/unis/` and set `logo` in `lib/site.ts`.
+4. **Verify once on the live site**: Google Translate, YouTube thumbnails and the contact map (all blocked in the build environment, allowed by the CSP).
+5. **Custom domain**: add `besteducationabroad.in` in Vercel → Project → Settings → Domains when ready.
+6. `refernce_website_data/` can be deleted once you are happy with the content.

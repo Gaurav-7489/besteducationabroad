@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 
 const INTERACTIVE = "a, button, [role='option'], [role='tab'], summary, label:has(input[type='radio'])";
 const TEXT = "input:not([type='radio']):not([type='checkbox']):not([type='submit']), textarea, select, [contenteditable='true']";
-const IDLE_MS = 5000;
+const IDLE_MS = 15000;
 const TRAIL_MAX = 6000; // the whole flight stays drawn until the mouse moves
 
 type Mode = "follow" | "fly" | "return";
@@ -13,7 +13,7 @@ type Mode = "follow" | "fly" | "return";
 /**
  * Mouse-only aeroplane cursor.
  *  - Follows the pointer, points the way you move, inverts what's under it.
- *  - Leave the mouse alone for 5 seconds and the plane takes off: it loops
+ *  - Leave the mouse alone for 15 seconds and the plane takes off: it loops
  *    around the whole screen leaving a dashed contrail.
  *  - Move the mouse and it flies back to where the pointer is, then follows again.
  * Touch devices keep their default behaviour.

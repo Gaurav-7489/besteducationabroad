@@ -62,8 +62,8 @@ export default function LanguageSwitcher({ dark }: { dark?: boolean }) {
     const host = location.hostname;
     const val = code === "en" ? "" : `/en/${code}`;
     const exp = code === "en" ? "; expires=Thu, 01 Jan 1970 00:00:00 GMT" : "";
-    document.cookie = `googtrans=${val}; path=/${exp}`;
-    document.cookie = `googtrans=${val}; path=/; domain=.${host}${exp}`;
+    document.cookie = `googtrans=${val}; path=/; SameSite=Lax${exp}`;
+    document.cookie = `googtrans=${val}; path=/; domain=.${host}; SameSite=Lax${exp}`;
     location.reload();
   };
 

@@ -53,9 +53,9 @@ export default function EnquiryForm({ source = "enquiry", cta = "Get free counse
             transition={{ duration: 0.4, ease }}
             className="grid gap-3 sm:grid-cols-2"
           >
-            <Input label="Full name" name="name" required autoComplete="name" className="sm:col-span-2" />
-            <Input label="Email" name="email" type="email" required autoComplete="email" />
-            <Input label="Mobile number" name="phone" type="tel" required autoComplete="tel" pattern="[0-9+\-\s]{7,}" />
+            <Input label="Full name" name="name" required maxLength={100} autoComplete="name" className="sm:col-span-2" />
+            <Input label="Email" name="email" type="email" required maxLength={254} autoComplete="email" />
+            <Input label="Mobile number" name="phone" type="tel" required maxLength={20} autoComplete="tel" pattern="[0-9+\-\s]{7,}" />
             <CountryPicker className="" />
             <ProgrammePicker />
             <Textarea label="Your message" name="message" className="sm:col-span-2" />
@@ -98,7 +98,7 @@ export default function EnquiryForm({ source = "enquiry", cta = "Get free counse
                 Change
               </button>
             </p>
-            <Input label="Enter OTP" name="otp" inputMode="numeric" autoComplete="one-time-code" required autoFocus />
+            <Input label="Enter OTP" name="otp" inputMode="numeric" pattern="[0-9]{4,8}" maxLength={8} autoComplete="one-time-code" required autoFocus />
             <Button type="submit" variant="dark" size="lg" disabled={busy} icon={busy ? <Loader2 className="size-4 animate-spin" /> : undefined}>
               {busy ? "Verifying" : "Verify & submit"}
             </Button>

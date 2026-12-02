@@ -28,7 +28,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
   return (
     <>
       <article className="container-x pt-14">
-        <Link href="/blogs" className="group inline-flex items-center gap-2 text-sm text-muted hover:text-ink">
+        <Link href="/blogs" className="group inline-flex min-h-10 items-center gap-2 text-sm text-muted hover:text-ink">
           <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-1" /> All articles
         </Link>
         <Reveal>

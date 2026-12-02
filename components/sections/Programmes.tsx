@@ -39,7 +39,7 @@ export default function Programmes() {
       <div className="mb-12 grid gap-6 md:grid-cols-12 md:items-end">
         <div className="md:col-span-7">
           <Reveal className="text-xs font-semibold uppercase tracking-[0.2em] text-ink/70">Finland & Europe</Reveal>
-          <SplitHeading text="Degree programmes" className="mt-3 text-5xl font-bold sm:text-7xl" />
+          <SplitHeading text="Degree programmes" className="mt-3 text-4xl font-bold min-[380px]:text-5xl sm:text-6xl lg:text-7xl" />
         </div>
         <Reveal className="text-lg text-ink/80 md:col-span-4 md:col-start-9">Choose the degree that suits your educational background and career goals.</Reveal>
       </div>

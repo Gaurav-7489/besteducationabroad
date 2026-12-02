@@ -95,7 +95,7 @@ export default function PickerSheet({
             {searchable && (
               <label className="mx-5 mb-3 flex h-12 items-center gap-2 rounded-full bg-white px-4 ring-1 ring-line focus-within:ring-2 focus-within:ring-ink">
                 <Search className="size-4 text-muted" />
-                <input ref={input} value={q} onChange={(e) => setQ(e.target.value)} placeholder={searchPlaceholder} className="w-full bg-transparent text-[15px] outline-none" />
+                <input ref={input} maxLength={60} value={q} onChange={(e) => setQ(e.target.value)} placeholder={searchPlaceholder} className="w-full bg-transparent text-[15px] outline-none" />
                 {q && (
                   <button onClick={() => setQ("")} aria-label="Clear search" className="text-muted hover:text-ink">
                     <X className="size-4" />

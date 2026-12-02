@@ -61,10 +61,10 @@ export default function Footer() {
             <ul className="space-y-2.5 text-white/80">
               <li>{contact.address}</li>
               <li>
-                <a href={contact.phoneHref} className="hover:text-sun">{contact.phoneDisplay}</a>
+                <a href={contact.phoneHref} className="inline-flex min-h-10 items-center hover:text-sun">{contact.phoneDisplay}</a>
               </li>
               <li>
-                <a href={`mailto:${contact.email}`} className="break-all hover:text-sun">{contact.email}</a>
+                <a href={`mailto:${contact.email}`} className="inline-flex min-h-10 items-center break-all hover:text-sun">{contact.email}</a>
               </li>
             </ul>
             <div className="mt-6 inline-flex items-center gap-2 rounded-full bg-white/5 px-4 py-2 text-sm ring-1 ring-white/10">
@@ -89,7 +89,7 @@ export default function Footer() {
 
 
       <div className="relative z-10 border-t border-white/10">
-        <div className="container-x flex flex-col gap-2 py-6 text-xs text-white/40 sm:flex-row sm:justify-between">
+        <div className="container-x flex flex-col gap-2 pb-28 pt-6 sm:pb-6 text-xs text-white/40 sm:flex-row sm:justify-between">
           <span>© {new Date().getFullYear()} Best Education Abroad. MSME Certified · GSTIN Compliant Enterprise.</span>
           <span>Gurugram, Haryana, India</span>
         </div>

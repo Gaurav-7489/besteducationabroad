@@ -53,6 +53,7 @@ export default function EmailOtpForm({ source, dark }: { source: string; dark?: 
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             name={step}
+            maxLength={step === "email" ? 254 : 8}
             type={step === "email" ? "email" : "text"}
             inputMode={step === "otp" ? "numeric" : undefined}
             required

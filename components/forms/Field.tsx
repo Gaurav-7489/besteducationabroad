@@ -20,10 +20,10 @@ export function Input({ label, name, type = "text", required, className, ...rest
   );
 }
 
-export function Textarea({ label, name, required, className }: Common) {
+export function Textarea({ label, name, required, className, maxLength = 2000 }: Common & { maxLength?: number }) {
   return (
     <label className={clsx("relative block", className)}>
-      <textarea name={name} required={required} placeholder={label} rows={4} className={clsx(base, "resize-none")} />
+      <textarea name={name} required={required} maxLength={maxLength} placeholder={label} rows={4} className={clsx(base, "resize-none")} />
       <span className={labelCls}>{label}</span>
     </label>
   );

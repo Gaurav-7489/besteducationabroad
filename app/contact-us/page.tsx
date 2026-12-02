@@ -80,7 +80,7 @@ export default function ContactUs() {
                   <span className={`text-xs font-medium uppercase tracking-[0.16em] ${sub}`}>{label}</span>
                 </span>
                 <span className="relative">
-                  <span className="block font-display text-[19px] font-bold leading-snug [overflow-wrap:anywhere]">{value}</span>
+                  <span className="block font-display text-base font-bold leading-snug [overflow-wrap:anywhere] min-[380px]:text-[17px] sm:text-[19px]">{value}</span>
                   <span className={`mt-2 inline-flex items-center gap-1 text-sm ${sub}`}>
                     {action}
                     <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

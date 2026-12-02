@@ -8,6 +8,8 @@ import { useMemo, useState } from "react";
 import { posts } from "@/lib/site";
 import BlogCard from "@/components/BlogCard";
 
+const TAGS = ["lapland university of applied sciences", "post study work finland"];
+
 export default function BlogIndex() {
   const [q, setQ] = useState("");
   const list = useMemo(() => posts.filter((p) => (p.title + p.excerpt).toLowerCase().includes(q.toLowerCase())), [q]);
@@ -39,9 +41,34 @@ export default function BlogIndex() {
         <h2 className="text-3xl font-bold">{q ? `${list.length} result${list.length === 1 ? "" : "s"}` : "All articles"}</h2>
         <label className="flex h-12 w-full items-center gap-2 rounded-full bg-white px-5 ring-1 ring-line transition focus-within:ring-2 focus-within:ring-ink sm:w-80">
           <Search className="size-4 text-muted" />
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search articles" className="w-full bg-transparent outline-none" aria-label="Search articles" />
+          <input maxLength={80} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search articles" className="w-full bg-transparent outline-none" aria-label="Search articles" />
         </label>
       </div>
+
+      {/* Tags from the original blog page */}
+      <div className="mt-5 flex flex-wrap items-center gap-2 text-sm">
+        <span className="mr-1 text-xs font-bold uppercase tracking-[0.14em] text-muted">Tags</span>
+        {TAGS.map((t) => (
+          <button
+            key={t}
+            type="button"
+            onClick={() => setQ(q === t ? "" : t)}
+            aria-pressed={q === t}
+            className={`min-h-10 rounded-full px-4 ring-1 transition-colors ${q === t ? "bg-ink text-paper ring-ink" : "bg-white text-ink ring-line hover:ring-ink/40"}`}
+          >
+            #{t}
+          </button>
+        ))}
+      </div>
+
+      {q && list.length === 0 && (
+        <p className="mt-10 rounded-3xl bg-white p-8 text-center text-muted ring-1 ring-line">
+          No articles match &ldquo;{q}&rdquo; yet.{" "}
+          <button type="button" onClick={() => setQ("")} className="font-medium text-ink underline underline-offset-4">
+            Show all articles
+          </button>
+        </p>
+      )}
 
       <motion.div layout className="mt-8 gap-6 sm:columns-2 lg:columns-3">
         <AnimatePresence mode="popLayout">
