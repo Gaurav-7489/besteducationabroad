@@ -29,7 +29,7 @@ export default function PageHero({
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
           <Eyebrow>{eyebrow}</Eyebrow>
         </motion.div>
-        <SplitHeading as="h1" text={title} className="mt-6 max-w-5xl text-[2.6rem] font-semibold leading-[1.02] sm:text-6xl lg:text-7xl" />
+        <SplitHeading as="h1" text={title} className="mt-6 max-w-5xl text-[2.6rem] font-bold leading-[1.02] sm:text-6xl lg:text-7xl" />
         {intro && (
           <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4, duration: 0.8 }} className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
             {intro}

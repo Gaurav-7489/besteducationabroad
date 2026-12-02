@@ -32,7 +32,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
           <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-1" /> All articles
         </Link>
         <Reveal>
-          <h1 className="mt-6 max-w-4xl text-4xl font-semibold leading-[1.05] sm:text-6xl">{post.title}</h1>
+          <h1 className="mt-6 max-w-4xl text-4xl font-bold leading-[1.05] sm:text-6xl">{post.title}</h1>
           <div className="mt-5 flex items-center gap-3 text-sm text-muted">
             {post.date && <span>{post.date}</span>}
             <span className="inline-flex items-center gap-1">
@@ -51,7 +51,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
       </article>
 
       <section className="container-x py-24">
-        <h2 className="mb-10 text-3xl font-semibold sm:text-4xl">Keep reading</h2>
+        <h2 className="mb-10 text-3xl font-bold sm:text-4xl">Keep reading</h2>
         <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {related.map((p) => (
             <BlogCard key={p.slug} post={p} />

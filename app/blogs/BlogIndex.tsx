@@ -24,7 +24,7 @@ export default function BlogIndex() {
             <div className="flex flex-col justify-between gap-8 p-8 sm:p-12">
               <span className="w-fit rounded-full bg-sun px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-ink">Latest</span>
               <div>
-                <h2 className="text-3xl font-semibold leading-tight sm:text-4xl">{featured.title}</h2>
+                <h2 className="text-3xl font-bold leading-tight sm:text-4xl">{featured.title}</h2>
                 <p className="mt-4 line-clamp-3 text-white/65">{featured.excerpt}</p>
               </div>
               <span className="inline-flex items-center gap-2 font-medium text-sun">
@@ -36,7 +36,7 @@ export default function BlogIndex() {
       )}
 
       <div className="mt-14 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-        <h2 className="text-3xl font-semibold">{q ? `${list.length} result${list.length === 1 ? "" : "s"}` : "All articles"}</h2>
+        <h2 className="text-3xl font-bold">{q ? `${list.length} result${list.length === 1 ? "" : "s"}` : "All articles"}</h2>
         <label className="flex h-12 w-full items-center gap-2 rounded-full bg-white px-5 ring-1 ring-line transition focus-within:ring-2 focus-within:ring-ink sm:w-80">
           <Search className="size-4 text-muted" />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search articles" className="w-full bg-transparent outline-none" aria-label="Search articles" />

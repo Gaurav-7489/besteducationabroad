@@ -30,7 +30,7 @@ export default function BlogCard({ post, priority, aspect = "aspect-[4/3]" }: { 
             <Eye className="size-3.5" /> {post.views.toLocaleString("en-IN")} views
           </span>
         </div>
-        <h3 className="mt-2 font-display text-xl font-semibold leading-snug transition-colors group-hover:text-ink/70">{post.title}</h3>
+        <h3 className="mt-2 font-display text-xl font-bold leading-snug transition-colors group-hover:text-ink/70">{post.title}</h3>
         <p className="mt-2 line-clamp-2 text-sm text-muted">{post.excerpt}</p>
       </Link>
     </motion.article>

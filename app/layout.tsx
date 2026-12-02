@@ -10,12 +10,6 @@ import PageTransition from "@/components/PageTransition";
 import SoundEffects from "@/components/SoundEffects";
 import Cursor from "@/components/Cursor";
 
-const bricolage = localFont({
-  src: "../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2",
-  variable: "--font-bricolage",
-  weight: "200 800",
-  display: "swap",
-});
 const inter = localFont({
   src: "../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
   variable: "--font-inter",
@@ -34,13 +28,48 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#f7f5ef" };
 
+/**
+ * Runs before paint: the intro plays once per browser session. Once it has
+ * finished (or on later pages), data-intro="done" lets hero animations start
+ * straight away.
+ */
+const introScript = `(function(){try{var d=document.documentElement;if(sessionStorage.getItem('bea-intro')||matchMedia('(prefers-reduced-motion: reduce)').matches){d.dataset.intro='done';return}sessionStorage.setItem('bea-intro','1');setTimeout(function(){d.dataset.intro='done'},2300)}catch(e){document.documentElement.dataset.intro='done'}})();`;
+
+const WORDMARK = "Best Education Abroad";
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${inter.variable}`}>
+    <html lang="en" className={inter.variable} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
+        <noscript>
+          <style>{`.preloader{display:none}`}</style>
+        </noscript>
         <link rel="preconnect" href="https://i.ytimg.com" />
       </head>
       <body className="min-h-dvh">
+        {/* Intro (pure CSS, same choreography as Bhoomi Builders): logo pops in, the
+            wordmark's letters rise, then the cream panel lifts away. */}
+        <div className="preloader" aria-hidden="true">
+          <div className="preloader__inner">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/logo-sm.png" alt="" className="preloader__logo" width={96} height={96} />
+            <span className="preloader__word">
+              {WORDMARK.split(" ").map((word, w, words) => {
+                const start = words.slice(0, w).join(" ").length + (w ? 1 : 0);
+                return (
+                  <span key={w} className="preloader__w">
+                    {[...word].map((ch, i) => (
+                      <span key={i} style={{ "--i": start + i } as React.CSSProperties}>
+                        {ch}
+                      </span>
+                    ))}
+                  </span>
+                );
+              })}
+            </span>
+          </div>
+        </div>
         <SmoothScroll>
           <Header />
           <main>{children}</main>

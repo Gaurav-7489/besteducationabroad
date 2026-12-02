@@ -60,7 +60,7 @@ export default function JourneyPopup() {
                 <X className="size-5" />
               </button>
               <span className="text-xs uppercase tracking-[0.18em] text-muted">Free profile assessment</span>
-              <h2 id="popup-title" className="mt-3 text-3xl font-semibold leading-tight">
+              <h2 id="popup-title" className="mt-3 text-3xl font-bold leading-tight">
                 Start your study abroad journey
               </h2>
               <p className="mt-3 text-sm text-muted">Leave your email and a BEA counsellor will help you shortlist programmes that match your profile.</p>

@@ -29,7 +29,7 @@ function Logo({ u, size }: { u: University; size: number }) {
   return u.logo ? (
     <Image src={`/images/unis/${u.logo}.webp`} alt="" width={size} height={size} className="max-h-full w-auto object-contain transition duration-500 group-hover:scale-110" />
   ) : (
-    <span className="font-display text-lg font-semibold text-muted">{u.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}</span>
+    <span className="font-display text-lg font-bold text-muted">{u.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}</span>
   );
 }
 
@@ -50,7 +50,7 @@ function PartnerCard({ u, i }: { u: University; i: number }) {
         <Logo u={u} size={110} />
       </div>
       <div>
-        <h4 className="font-display text-xl font-semibold leading-snug">{u.name}</h4>
+        <h4 className="font-display text-xl font-bold leading-snug">{u.name}</h4>
         {u.note && <p className="mt-1 text-sm text-muted">{u.note}</p>}
       </div>
     </motion.li>
@@ -71,7 +71,7 @@ function Chip({ u, i }: { u: University; i: number }) {
         <Logo u={u} size={44} />
       </span>
       <span className="min-w-0">
-        <span className="block truncate font-display font-semibold">{u.name}</span>
+        <span className="block truncate font-display font-bold">{u.name}</span>
         {u.note && <span className="block truncate text-xs text-muted">{u.note}</span>}
       </span>
     </motion.li>
@@ -83,7 +83,7 @@ export default function Universities() {
     <section className="py-24" id="universities">
       <div className="container-x">
         <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-          <SplitHeading text="Popular universities" className="text-5xl font-semibold sm:text-7xl" />
+          <SplitHeading text="Popular universities" className="text-5xl font-bold sm:text-7xl" />
           <Reveal className="text-sm text-muted md:text-right">
             {universities.length} universities across {order.length} countries
           </Reveal>
@@ -109,7 +109,7 @@ export default function Universities() {
                   <motion.div className="inline-block overflow-hidden rounded-xl shadow-lg ring-4 ring-white">
                     <Flag country={country} size={72} className="!rounded-none !shadow-none" />
                   </motion.div>
-                  <h3 className="mt-5 text-4xl font-semibold sm:text-5xl">{country}</h3>
+                  <h3 className="mt-5 text-4xl font-bold sm:text-5xl">{country}</h3>
                   <p className="mt-1 text-muted">
                     {list.length} universit{list.length === 1 ? "y" : "ies"}
                     {partners.length > 0 && ` · ${partners.length} official partner${partners.length === 1 ? "" : "s"}`}

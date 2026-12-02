@@ -31,7 +31,7 @@ function Card({ d, i, total, progress }: { d: (typeof destinations)[number]; i: 
           </div>
         </div>
         <div className="flex flex-col overflow-auto p-7 sm:p-10">
-          <h2 className="flex items-center gap-3 text-4xl font-semibold sm:text-5xl">{d.country}</h2>
+          <h2 className="flex items-center gap-3 text-4xl font-bold sm:text-5xl">{d.country}</h2>
           <p className="mt-3 text-lg text-muted">{d.tagline}</p>
           <ul className="mt-6 space-y-2">
             {d.highlights.map((h) => (

@@ -68,7 +68,7 @@ export default function DestinationsStrip() {
 
       <section className="container-x relative py-24">
         <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <SplitHeading text="Study destinations" className="text-4xl font-semibold sm:text-6xl" />
+          <SplitHeading text="Study destinations" className="text-4xl font-bold sm:text-6xl" />
           <Reveal>
             <Link href="/destination" className="group inline-flex items-center gap-1 rounded-full bg-white/80 px-4 py-2 text-sm font-medium backdrop-blur">
               All destinations <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -104,7 +104,7 @@ export default function DestinationsStrip() {
                     ))}
                   </div>
                   <div className="absolute inset-x-0 bottom-0 p-4 text-paper">
-                    <h3 className={i === 0 ? "font-display text-4xl font-semibold sm:text-5xl" : "font-display text-xl font-semibold"}>{d.country}</h3>
+                    <h3 className={i === 0 ? "font-display text-4xl font-bold sm:text-5xl" : "font-display text-xl font-bold"}>{d.country}</h3>
                     {count > 0 && <p className="text-xs text-white/70">{count} universit{count === 1 ? "y" : "ies"}</p>}
                   </div>
                   <span className="absolute bottom-4 right-4 inline-flex size-9 translate-y-2 items-center justify-center rounded-full bg-sun text-ink opacity-0 transition-all duration-500 ease-out-expo group-hover:translate-y-0 group-hover:opacity-100">

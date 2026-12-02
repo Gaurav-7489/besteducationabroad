@@ -31,7 +31,7 @@ export default function ForStudents() {
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
             <Reveal className="text-xs uppercase tracking-[0.2em] text-muted">How we help</Reveal>
-            <SplitHeading text="How we help" className="mt-3 text-4xl font-semibold leading-[1.05] sm:text-5xl" />
+            <SplitHeading text="How we help" className="mt-3 text-4xl font-bold leading-[1.05] sm:text-5xl" />
             <Reveal className="mt-8">
               <YouTube id={videos.students} title="Study abroad with BEA" />
             </Reveal>

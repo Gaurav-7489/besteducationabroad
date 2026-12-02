@@ -80,7 +80,7 @@ export default function ContactUs() {
                   <span className={`text-xs font-medium uppercase tracking-[0.16em] ${sub}`}>{label}</span>
                 </span>
                 <span className="relative">
-                  <span className="block font-display text-[19px] font-semibold leading-snug [overflow-wrap:anywhere]">{value}</span>
+                  <span className="block font-display text-[19px] font-bold leading-snug [overflow-wrap:anywhere]">{value}</span>
                   <span className={`mt-2 inline-flex items-center gap-1 text-sm ${sub}`}>
                     {action}
                     <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -94,7 +94,7 @@ export default function ContactUs() {
 
       <section className="container-x grid gap-6 pb-24 lg:grid-cols-5">
         <Reveal className="rounded-[36px] bg-white p-7 ring-1 ring-line sm:p-12 lg:col-span-3">
-          <h2 className="mb-8 text-3xl font-semibold sm:text-4xl">Send us an enquiry</h2>
+          <h2 className="mb-8 text-3xl font-bold sm:text-4xl">Send us an enquiry</h2>
           <EnquiryForm source="contact" cta="Send enquiry" />
         </Reveal>
         <Reveal delay={0.1} className="flex flex-col gap-6 lg:col-span-2">

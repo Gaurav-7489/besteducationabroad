@@ -49,7 +49,7 @@ export default function GoGlobal() {
       </section>
 
       <section className="container-x pb-24">
-        <SplitHeading text="What BEA brings to your institution" className="max-w-3xl text-4xl font-semibold sm:text-5xl" />
+        <SplitHeading text="What BEA brings to your institution" className="max-w-3xl text-4xl font-bold sm:text-5xl" />
         <Stagger className="mt-12 grid gap-4 md:grid-cols-2 md:pb-16">
           {pillars.map(({ Icon, title, text }, i) => (
             <StaggerItem key={title} className={i % 2 ? "md:translate-y-16" : ""}>
@@ -59,7 +59,7 @@ export default function GoGlobal() {
                     <Icon className="size-5" />
                   </span>
                 </div>
-                <h3 className="mt-8 text-2xl font-semibold">{title}</h3>
+                <h3 className="mt-8 text-2xl font-bold">{title}</h3>
                 <p className="mt-3 leading-relaxed text-muted transition-colors group-hover:text-white/70">{text}</p>
               </div>
             </StaggerItem>
@@ -71,7 +71,7 @@ export default function GoGlobal() {
         <div className="container-x relative z-10 grid gap-12 lg:grid-cols-2">
           <div>
             <p className="text-xs uppercase tracking-[0.2em] text-sun">Why now</p>
-            <h2 className="mt-4 text-4xl font-semibold leading-[1.05] sm:text-5xl">The universities that build early will be the ones remembered.</h2>
+            <h2 className="mt-4 text-4xl font-bold leading-[1.05] sm:text-5xl">The universities that build early will be the ones remembered.</h2>
           </div>
           <div className="space-y-6 text-lg leading-relaxed text-white/70">
             <p>
@@ -97,7 +97,7 @@ export default function GoGlobal() {
       </section>
 
       <div className="container-x text-center">
-        <SplitHeading text="Let's build your India pipeline together" className="mx-auto max-w-3xl text-4xl font-semibold sm:text-5xl" />
+        <SplitHeading text="Let's build your India pipeline together" className="mx-auto max-w-3xl text-4xl font-bold sm:text-5xl" />
         <Reveal className="mx-auto mt-5 max-w-xl text-muted">
           If your institution is ready to develop the Indian market, we would welcome a conversation about a structured partnership. Get in touch: WhatsApp {contact.phoneDisplay} or {contact.email}.
         </Reveal>

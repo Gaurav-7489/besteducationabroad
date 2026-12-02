@@ -22,7 +22,7 @@ export default function StepsTimeline({ steps }: { steps: string[] }) {
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="group relative rounded-[24px] bg-white p-6 ring-1 ring-line transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_40px_-24px_rgba(13,13,15,0.35)]"
         >
-          <span className="absolute -left-10 top-6 inline-flex size-8 items-center justify-center rounded-full bg-paper font-display text-xs font-semibold ring-2 ring-sun-deep transition-colors duration-300 group-hover:bg-sun">
+          <span className="absolute -left-10 top-6 inline-flex size-8 items-center justify-center rounded-full bg-paper font-display text-xs font-bold ring-2 ring-sun-deep transition-colors duration-300 group-hover:bg-sun">
             {i + 1}
           </span>
           <div className="flex items-center gap-4">
@@ -34,7 +34,7 @@ export default function StepsTimeline({ steps }: { steps: string[] }) {
                 </span>
               );
             })()}
-            <h3 className="text-xl font-semibold">{s}</h3>
+            <h3 className="text-xl font-bold">{s}</h3>
           </div>
         </motion.li>
       ))}

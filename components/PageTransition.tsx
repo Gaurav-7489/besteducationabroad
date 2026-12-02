@@ -110,7 +110,7 @@ export default function PageTransition() {
               <motion.span
                 initial={{ y: "105%" }}
                 animate={{ y: "0%", transition: { delay: 0.2, duration: 0.45, ease: [0.16, 1, 0.3, 1] } }}
-                className="block max-w-4xl font-display text-4xl font-semibold leading-tight text-sun sm:text-6xl"
+                className="block max-w-4xl font-display text-4xl font-bold leading-tight text-sun sm:text-6xl"
               >
                 {cover.title}
               </motion.span>

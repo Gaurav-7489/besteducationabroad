@@ -39,7 +39,7 @@ export default function Programmes() {
       <div className="mb-12 grid gap-6 md:grid-cols-12 md:items-end">
         <div className="md:col-span-7">
           <Reveal className="text-xs font-semibold uppercase tracking-[0.2em] text-ink/70">Finland & Europe</Reveal>
-          <SplitHeading text="Degree programmes" className="mt-3 text-5xl font-semibold sm:text-7xl" />
+          <SplitHeading text="Degree programmes" className="mt-3 text-5xl font-bold sm:text-7xl" />
         </div>
         <Reveal className="text-lg text-ink/80 md:col-span-4 md:col-start-9">Choose the degree that suits your educational background and career goals.</Reveal>
       </div>
@@ -58,7 +58,7 @@ export default function Programmes() {
               </motion.div>
               <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-6 text-paper">
-                <motion.h3 layoutId={`prog-title-${i}`} className={`mt-1 font-display font-semibold leading-tight ${i === 0 ? "text-3xl sm:text-5xl" : "text-2xl"}`}>
+                <motion.h3 layoutId={`prog-title-${i}`} className={`mt-1 font-display font-bold leading-tight ${i === 0 ? "text-3xl sm:text-5xl" : "text-2xl"}`}>
                   {prog.title}
                 </motion.h3>
                 <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-sun">
@@ -97,7 +97,7 @@ export default function Programmes() {
                 <button onClick={() => setActive(null)} aria-label="Close" className="absolute right-4 top-4 z-10 inline-flex size-10 items-center justify-center rounded-full bg-paper/90 transition hover:rotate-90">
                   <X className="size-5" />
                 </button>
-                <motion.h3 layoutId={`prog-title-${active}`} className="font-display text-3xl font-semibold leading-tight">
+                <motion.h3 layoutId={`prog-title-${active}`} className="font-display text-3xl font-bold leading-tight">
                   {p.title}
                 </motion.h3>
                 <motion.ul initial="h" animate="s" variants={{ s: { transition: { staggerChildren: 0.04, delayChildren: 0.2 } } }} className="mt-6 space-y-2.5">

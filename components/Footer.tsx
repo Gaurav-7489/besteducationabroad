@@ -15,7 +15,7 @@ export default function Footer() {
       <div className="container-x relative z-10 pt-20">
         {/* Big CTA */}
         <div className="flex flex-col items-start justify-between gap-10 border-b border-white/10 pb-16 lg:flex-row lg:items-end">
-          <h2 className="max-w-3xl text-4xl font-semibold leading-[1.02] sm:text-6xl">
+          <h2 className="max-w-3xl text-4xl font-bold leading-[1.02] sm:text-6xl">
             Building futures through informed educational choices.
           </h2>
           <div className="flex flex-wrap gap-3">
@@ -34,7 +34,7 @@ export default function Footer() {
               <span className="relative block size-14 overflow-hidden rounded-full">
                 <Image src="/images/logo-sm.png" alt="Best Education Abroad logo" fill unoptimized className="object-cover" />
               </span>
-              <span className="font-display text-lg font-semibold">Best Education Abroad</span>
+              <span className="font-display text-lg font-bold">Best Education Abroad</span>
             </div>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/60">
               At BEA, we go beyond helping students study abroad. We empower them to make informed decisions that unlock career success, personal growth, and global opportunities.

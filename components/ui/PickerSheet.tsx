@@ -87,7 +87,7 @@ export default function PickerSheet({
           >
             <div className="mx-auto mt-2.5 h-1.5 w-10 rounded-full bg-ink/15 sm:hidden" />
             <div className="flex items-center justify-between px-5 pb-3 pt-4">
-              <h2 className="text-xl font-semibold">{title}</h2>
+              <h2 className="text-xl font-bold">{title}</h2>
               <button onClick={close} aria-label="Close" className="inline-flex size-10 items-center justify-center rounded-full transition hover:rotate-90 hover:bg-ink/5">
                 <X className="size-5" />
               </button>

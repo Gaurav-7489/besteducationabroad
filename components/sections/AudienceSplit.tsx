@@ -53,7 +53,7 @@ export default function AudienceSplit() {
   return (
     <section className="container-x py-24" id="services">
       <div className="mb-12 flex items-end justify-between gap-6">
-        <SplitHeading text="What we do" className="text-5xl font-semibold sm:text-7xl" />
+        <SplitHeading text="What we do" className="text-5xl font-bold sm:text-7xl" />
       </div>
 
       <div className="grid items-start gap-5 lg:grid-cols-12">
@@ -64,7 +64,7 @@ export default function AudienceSplit() {
               <p className="text-xs uppercase tracking-[0.2em] text-sun">For universities</p>
               <RouteChip from="Finland" to="India" dark />
             </div>
-            <h3 className="relative mt-3 text-3xl font-semibold [text-shadow:0_2px_14px_rgba(0,0,0,0.65)] sm:text-4xl">Build your India market</h3>
+            <h3 className="relative mt-3 text-3xl font-bold [text-shadow:0_2px_14px_rgba(0,0,0,0.65)] sm:text-4xl">Build your India market</h3>
             <ul className="relative mt-8 grid grid-cols-1 gap-x-6 gap-y-3.5 sm:grid-cols-2">
               {universityServices.map((s, i) => (
                 <motion.li
@@ -96,7 +96,7 @@ export default function AudienceSplit() {
               <p className="text-xs uppercase tracking-[0.2em] text-leaf">For students & parents</p>
               <RouteChip from="India" to="Finland" />
             </div>
-            <h3 className="relative mt-3 text-3xl font-semibold sm:text-4xl [text-shadow:0_1px_12px_rgba(239,236,227,1),0_0_2px_rgba(239,236,227,1)]">Plan your Finland education</h3>
+            <h3 className="relative mt-3 text-3xl font-bold sm:text-4xl [text-shadow:0_1px_12px_rgba(239,236,227,1),0_0_2px_rgba(239,236,227,1)]">Plan your Finland education</h3>
             <ul className="relative mt-8 grid grid-cols-1 gap-x-6 gap-y-3.5 sm:grid-cols-2 lg:grid-cols-1">
               {studentServices.map((s, i) => (
                 <motion.li

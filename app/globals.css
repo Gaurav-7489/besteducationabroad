@@ -11,7 +11,8 @@
   --color-muted: #66645e;
   --color-line: rgb(13 13 15 / 0.1);
 
-  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  /* Inter throughout (same as Bhoomi Builders): bold, tightly tracked headings. */
+  --font-display: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -33,7 +34,7 @@
   body { font-family: var(--font-sans); }
   ::selection { background: var(--color-sun); color: var(--color-ink); }
   :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; border-radius: 6px; }
-  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.03em; line-height: 0.98; }
 }
 
 /* Custom cursor (mouse only): hide the system arrow, keep the text cursor in fields */
@@ -53,6 +54,74 @@ html.has-custom-cursor iframe { cursor: auto !important; }
     linear-gradient(90deg, rgb(13 13 15 / 0.05) 1px, transparent 1px);
   background-size: auto, auto, auto, auto, 22px 22px, 22px 22px;
 }
+
+/* ---------------------------------------------------------------------------
+   Intro preloader (pure CSS so it runs before hydration and never blocks).
+   Same choreography as Bhoomi Builders, with the BEA logo.
+   --------------------------------------------------------------------------- */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: var(--color-ink);
+  pointer-events: none;
+  animation: preloader-gone 0s linear 2.3s forwards;
+}
+.preloader::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-paper);
+  transform-origin: top;
+  animation: preloader-panel 1s cubic-bezier(0.96, -0.04, 0.38, 1) 1.25s forwards;
+}
+.preloader__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(14px, 2vw, 22px);
+  padding-inline: 20px;
+  animation:
+    preloader-word-in 1s cubic-bezier(0.96, -0.02, 0.38, 1.01) both,
+    preloader-word-out 1s cubic-bezier(0.96, -0.04, 0.38, 1) 1.25s forwards;
+}
+.preloader__logo {
+  width: clamp(64px, 7vw, 96px);
+  height: auto;
+  border-radius: 9999px;
+  animation: preloader-logo 0.7s cubic-bezier(0.34, 1.45, 0.64, 1) both;
+}
+.preloader__word {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 5.2vw, 4.75rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  column-gap: 0.28em;
+}
+.preloader__w { display: inline-flex; white-space: nowrap; }
+.preloader__w span {
+  display: inline-block;
+  opacity: 0.001;
+  transform: translateY(14px);
+  animation: preloader-letter 0.45s cubic-bezier(0.34, 1.35, 0.64, 1) forwards;
+  animation-delay: calc(0.15s + var(--i) * 0.04s);
+}
+@keyframes preloader-letter { to { opacity: 1; transform: none; } }
+@keyframes preloader-logo { from { opacity: 0; transform: scale(0.3) rotate(-25deg); } to { opacity: 1; transform: none; } }
+@keyframes preloader-word-in { from { transform: translateY(24px) scale(1.6); } to { transform: none; } }
+@keyframes preloader-word-out { to { transform: translateY(-200px) scale(2.2); opacity: 0; } }
+@keyframes preloader-panel { to { transform: scaleY(0); } }
+@keyframes preloader-gone { to { visibility: hidden; } }
+html[data-intro="done"] .preloader { display: none; }
 
 /* Lenis */
 html.lenis, html.lenis body { height: auto; }
@@ -75,5 +144,6 @@ body { top: 0 !important; }
 #google_translate_element { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
 @media (prefers-reduced-motion: reduce) {
+  .preloader { display: none; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }

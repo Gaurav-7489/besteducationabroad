@@ -17,7 +17,7 @@ export default function BlogRail() {
       <div className="container-x mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div>
           <Reveal className="text-xs uppercase tracking-[0.2em] text-muted">From the blog</Reveal>
-          <SplitHeading text="News, stories and tips." className="mt-3 text-4xl font-semibold sm:text-6xl" />
+          <SplitHeading text="News, stories and tips." className="mt-3 text-4xl font-bold sm:text-6xl" />
         </div>
         <div className="flex items-center gap-2">
           {[-1, 1].map((d) => (

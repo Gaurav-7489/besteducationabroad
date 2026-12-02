@@ -31,7 +31,7 @@ export default function EnquirySection({ title = "Take the first step to study a
           </div>
         </div>
         <div className="rounded-[36px] bg-white p-7 ring-1 ring-line sm:p-12 lg:col-span-7 lg:pl-28">
-                    <SplitHeading text={title} className="mb-8 mt-3 text-3xl font-semibold leading-tight sm:text-5xl" />
+                    <SplitHeading text={title} className="mb-8 mt-3 text-3xl font-bold leading-tight sm:text-5xl" />
           <EnquiryForm />
         </div>
       </div>

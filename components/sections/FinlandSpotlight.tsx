@@ -48,7 +48,7 @@ export default function FinlandSpotlight() {
             <Flag country="Finland" round size={22} />
             Featured · Study in Finland
           </span>
-          <h2 id="finland-spotlight" className="mt-6 text-4xl font-semibold leading-[1.04] sm:text-6xl">
+          <h2 id="finland-spotlight" className="mt-6 text-4xl font-bold leading-[1.04] sm:text-6xl">
             Don&apos;t just study engineering.
             <span className="mt-2 block text-sun">Build your future in Finland.</span>
           </h2>

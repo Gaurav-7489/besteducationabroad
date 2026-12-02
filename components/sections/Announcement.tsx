@@ -24,7 +24,7 @@ export default function Announcement() {
             <Flag country="Finland" round size={20} />
             Finland update
           </span>
-          <h2 className="mt-5 max-w-2xl text-4xl font-semibold leading-[1.05] text-paper sm:text-6xl">
+          <h2 className="mt-5 max-w-2xl text-4xl font-bold leading-[1.05] text-paper sm:text-6xl">
             Application fee introduced in Finland
           </h2>
           <p className="mt-4 text-lg text-white/70">For the 2026-27 intake.</p>

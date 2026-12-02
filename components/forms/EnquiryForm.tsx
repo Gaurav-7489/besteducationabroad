@@ -118,7 +118,7 @@ export default function EnquiryForm({ source = "enquiry", cta = "Get free counse
                 <motion.path d="M5 12.5l4.5 4.5L19 7.5" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }} />
               </svg>
             </span>
-            <h3 className="text-2xl font-semibold">Thank you. We&apos;ve received your enquiry.</h3>
+            <h3 className="text-2xl font-bold">Thank you. We&apos;ve received your enquiry.</h3>
             <p className="text-muted">A BEA counsellor will contact you.</p>
             <button onClick={() => setStep("details")} className="text-sm underline underline-offset-4">
               Send another enquiry

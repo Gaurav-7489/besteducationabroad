@@ -100,7 +100,7 @@ export default function Header() {
               <Image src="/images/logo-sm.png" alt="" fill unoptimized priority className="object-cover" />
             </motion.span>
             <span className="hidden leading-tight sm:block">
-              <span className="block font-display text-[15px] font-semibold">Best Education Abroad</span>
+              <span className="block font-display text-[15px] font-bold">Best Education Abroad</span>
             </span>
           </Link>
 
