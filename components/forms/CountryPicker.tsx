@@ -19,6 +19,7 @@ const options = [
 /** Visual country selector: real flags as tappable cards (a radio group under the hood). */
 export default function CountryPicker({ name = "country" }: { name?: string }) {
   const [value, setValue] = useState("");
+  const [missing, setMissing] = useState(false);
   return (
     <fieldset className="sm:col-span-2">
       <legend className="mb-2 text-sm text-muted">Where do you want to study? *</legend>
@@ -27,7 +28,7 @@ export default function CountryPicker({ name = "country" }: { name?: string }) {
           const active = value === o.value;
           return (
             <label key={o.value} className="relative cursor-pointer">
-              <input type="radio" name={name} value={o.value} required className="peer sr-only" onChange={() => setValue(o.value)} />
+              <input type="radio" name={name} value={o.value} required className="peer sr-only" onChange={() => { setValue(o.value); setMissing(false); }} onInvalid={() => setMissing(true)} />
               <motion.span
                 whileHover={{ y: -3 }}
                 whileTap={{ scale: 0.92 }}
@@ -60,6 +61,11 @@ export default function CountryPicker({ name = "country" }: { name?: string }) {
           );
         })}
       </div>
+      {missing && (
+        <motion.p initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0, x: [0, -6, 6, -4, 4, 0] }} className="mt-2 text-sm font-medium text-[#b4441f]" role="alert">
+          Please choose where you&apos;d like to study.
+        </motion.p>
+      )}
     </fieldset>
   );
 }

@@ -6,11 +6,11 @@ import { motion } from "motion/react";
 import { ArrowUpRight, Eye } from "lucide-react";
 import type { Post } from "@/lib/site";
 
-export default function BlogCard({ post, priority }: { post: Post; priority?: boolean }) {
+export default function BlogCard({ post, priority, aspect = "aspect-[4/3]" }: { post: Post; priority?: boolean; aspect?: string }) {
   return (
     <motion.article whileHover="hover" className="group h-full">
       <Link href={`/blogs/${post.slug}`} draggable={false} className="flex h-full flex-col">
-        <div className="relative aspect-[4/3] overflow-hidden rounded-[24px] bg-paper-2">
+        <div className={`relative overflow-hidden rounded-[24px] bg-paper-2 ${aspect}`}>
           <motion.div variants={{ hover: { scale: 1.06 } }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }} className="absolute inset-0">
             <Image src={post.image} alt="" fill priority={priority} draggable={false} sizes="(min-width:1024px) 400px, 80vw" className="object-cover" />
           </motion.div>

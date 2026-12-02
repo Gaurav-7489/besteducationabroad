@@ -1,21 +1,21 @@
 @import "tailwindcss";
 
 @theme {
-  /* Palette (colour psychology):
-     navy  = trust & competence (primary text, dark surfaces; echoes the Finnish flag blue)
-     sun   = optimism & action (BEA logo yellow; complementary to navy, so CTAs pop)
-     leaf  = growth & "go" (BEA logo green; success and confirmations)
-     paper = warm, calm neutral for long reading */
-  --color-ink: #0b1d3a;
-  --color-ink-2: #13284d;
-  --color-paper: #f7f5ef;
-  --color-paper-2: #eef0f4;
-  --color-sun: #f5c536;
-  --color-sun-deep: #d9a514;
-  --color-leaf: #1f9d6a;
-  --color-sky: #2f6fde;
-  --color-muted: #5a6478;
-  --color-line: rgb(11 29 58 / 0.1);
+  /* Palette: cream, yellow, chocolate brown.
+     chocolate = warmth, reliability, groundedness (text + dark surfaces)
+     yellow    = optimism & action (BEA logo yellow; CTAs and highlights)
+     cream     = soft, welcoming, easy on the eyes for long reading
+     leaf      = BEA logo green, used only for success / confirmation */
+  --color-ink: #3b2416;
+  --color-ink-2: #4e3122;
+  --color-paper: #faf3e3;
+  --color-paper-2: #f3e6cc;
+  --color-sun: #f4c02e;
+  --color-sun-deep: #d99a0b;
+  --color-caramel: #c27a3e;
+  --color-leaf: #4f9b4f;
+  --color-muted: #7a5f4c;
+  --color-line: rgb(59 36 22 / 0.12);
 
   --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;

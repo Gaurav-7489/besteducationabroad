@@ -43,11 +43,11 @@ export default function BlogIndex() {
         </label>
       </div>
 
-      <motion.div layout className="mt-8 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+      <motion.div layout className="mt-8 gap-6 sm:columns-2 lg:columns-3">
         <AnimatePresence mode="popLayout">
-          {(q ? list : rest).map((p) => (
-            <motion.div key={p.slug} layout initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.95 }} transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}>
-              <BlogCard post={p} />
+          {(q ? list : rest).map((p, i) => (
+            <motion.div key={p.slug} className="mb-12 break-inside-avoid" layout initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.95 }} transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}>
+              <BlogCard post={p} aspect={["aspect-[4/5]", "aspect-[4/3]", "aspect-square", "aspect-[3/4]", "aspect-[16/10]"][i % 5]} />
             </motion.div>
           ))}
         </AnimatePresence>

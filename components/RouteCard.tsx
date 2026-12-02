@@ -8,7 +8,7 @@ import Flag from "./Flag";
 export default function RouteCard({ to = "Finland", label = "Delhi NCR → Helsinki" }: { to?: string; label?: string }) {
   const d = "M 20 70 Q 150 -10 280 70";
   return (
-    <div className="w-[300px] rounded-3xl bg-white/95 p-4 shadow-[0_24px_50px_-20px_rgba(11,29,58,0.45)] ring-1 ring-line backdrop-blur">
+    <div className="w-[300px] rounded-3xl bg-white/95 p-4 shadow-[0_24px_50px_-20px_rgba(59,36,22,0.45)] ring-1 ring-line backdrop-blur">
       <div className="flex items-center justify-between text-xs font-medium">
         <span className="flex items-center gap-2">
           <Flag country="India" round size={24} /> India
@@ -18,7 +18,7 @@ export default function RouteCard({ to = "Finland", label = "Delhi NCR → Helsi
         </span>
       </div>
       <svg viewBox="0 0 300 80" className="mt-1 h-16 w-full overflow-visible" aria-hidden>
-        <path d={d} fill="none" stroke="rgb(11 29 58 / 0.15)" strokeWidth="2" strokeDasharray="4 6" />
+        <path d={d} fill="none" stroke="rgb(59 36 22 / 0.15)" strokeWidth="2" strokeDasharray="4 6" />
         <motion.path
           d={d}
           fill="none"

@@ -14,11 +14,10 @@ function Card({ d, i, total, progress }: { d: (typeof destinations)[number]; i: 
   const unis = universities.filter((u) => u.country === d.country);
 
   return (
-    <div className="sticky top-24 flex h-[calc(100dvh-7rem)] min-h-[560px] items-start" style={{ paddingTop: i * 18 }}>
+    <div id={d.slug} className="sticky top-24 flex h-[calc(100dvh-7rem)] min-h-[560px] items-start" style={{ paddingTop: i * 18 }}>
       <motion.article
         style={{ scale }}
-        className="relative grid h-full w-full origin-top overflow-hidden rounded-[36px] bg-white shadow-[0_-20px_60px_-30px_rgba(11,29,58,0.35)] ring-1 ring-line md:grid-cols-2"
-        id={d.slug}
+        className="relative grid h-full w-full origin-top overflow-hidden rounded-[36px] bg-white shadow-[0_-20px_60px_-30px_rgba(59,36,22,0.35)] ring-1 ring-line md:grid-cols-2"
       >
         <div className="relative min-h-48 overflow-hidden">
           <Image src={d.image} alt="" fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />

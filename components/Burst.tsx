@@ -2,7 +2,7 @@
 
 import { motion } from "motion/react";
 
-const colors = ["var(--color-sun)", "var(--color-leaf)", "var(--color-sky)", "var(--color-ink)"];
+const colors = ["var(--color-sun)", "var(--color-leaf)", "var(--color-caramel)", "var(--color-ink)"];
 
 /** Small celebratory burst in brand colours, centred on its parent. */
 export default function Burst({ count = 22 }: { count?: number }) {

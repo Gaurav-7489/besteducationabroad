@@ -4,11 +4,18 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { X } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useLenis } from "lenis/react";
 import EmailOtpForm from "./forms/EmailOtpForm";
 
 /** The current site's "Start your study abroad journey" popup, shown once per session after a delay. */
 export default function JourneyPopup() {
   const [open, setOpen] = useState(false);
+  const lenis = useLenis();
+
+  useEffect(() => {
+    if (open) lenis?.stop();
+    else lenis?.start();
+  }, [open, lenis]);
 
   useEffect(() => {
     if (sessionStorage.getItem("bea-popup")) return;

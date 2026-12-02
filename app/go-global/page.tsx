@@ -50,12 +50,12 @@ export default function GoGlobal() {
 
       <section className="container-x pb-24">
         <SplitHeading text="What BEA brings to your institution" className="max-w-3xl text-4xl font-semibold sm:text-5xl" />
-        <Stagger className="mt-12 grid gap-4 md:grid-cols-2">
-          {pillars.map(({ Icon, title, text }) => (
-            <StaggerItem key={title}>
+        <Stagger className="mt-12 grid gap-4 md:grid-cols-2 md:pb-16">
+          {pillars.map(({ Icon, title, text }, i) => (
+            <StaggerItem key={title} className={i % 2 ? "md:translate-y-16" : ""}>
               <div className="group h-full rounded-[28px] bg-white p-8 ring-1 ring-line transition-all duration-500 ease-out-expo hover:-translate-y-1 hover:bg-ink hover:text-paper hover:shadow-2xl">
                 <div className="flex items-center justify-between">
-                  <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-sun/30 text-ink transition-colors duration-500 group-hover:bg-sun">
+                  <span className="inline-flex size-14 items-center justify-center rounded-2xl bg-sun text-ink transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110">
                     <Icon className="size-5" />
                   </span>
                 </div>

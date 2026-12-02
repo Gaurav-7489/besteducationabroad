@@ -9,6 +9,24 @@ import { programmes } from "@/lib/site";
 import { Button } from "../ui/Button";
 import { Reveal, SplitHeading } from "../ui/Reveal";
 
+// Bento: a big feature tile, mixed sizes, and a wide banner to finish.
+const bento = [
+  "sm:col-span-2 sm:row-span-2 lg:col-span-3 lg:row-span-2",
+  "lg:col-span-3",
+  "lg:col-span-3",
+  "lg:col-span-2",
+  "lg:col-span-4",
+  "sm:col-span-2 lg:col-span-6",
+];
+const corners = [
+  "rounded-[30px] rounded-tl-[110px]",
+  "rounded-[28px]",
+  "rounded-[28px] rounded-br-[80px]",
+  "rounded-[28px]",
+  "rounded-[28px] rounded-tr-[80px]",
+  "rounded-[28px]",
+];
+
 export default function Programmes() {
   const [active, setActive] = useState<number | null>(null);
   const lenis = useLenis();
@@ -23,30 +41,31 @@ export default function Programmes() {
   }, [active, lenis]);
 
   return (
-    <section className="container-x py-24" id="programmes">
-      <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-        <div>
-          <Reveal className="text-xs uppercase tracking-[0.2em] text-muted">Finland & Europe</Reveal>
-          <SplitHeading text="Degree programmes" className="mt-3 text-4xl font-semibold sm:text-6xl" />
+    <section className="mx-3 rounded-[40px] bg-sun py-20 sm:py-24" id="programmes">
+      <div className="container-x">
+      <div className="mb-12 grid gap-6 md:grid-cols-12 md:items-end">
+        <div className="md:col-span-7">
+          <Reveal className="text-xs font-semibold uppercase tracking-[0.2em] text-ink/70">Finland & Europe</Reveal>
+          <SplitHeading text="Degree programmes" className="mt-3 text-5xl font-semibold sm:text-7xl" />
         </div>
-        <Reveal className="max-w-sm text-muted">Choose the degree that suits your educational background and career goals.</Reveal>
+        <Reveal className="text-lg text-ink/80 md:col-span-4 md:col-start-9">Choose the degree that suits your educational background and career goals.</Reveal>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid auto-rows-[240px] gap-4 sm:grid-cols-2 lg:auto-rows-[230px] lg:grid-cols-6">
         {programmes.map((prog, i) => (
-          <Reveal key={prog.title} delay={(i % 3) * 0.08}>
+          <Reveal key={prog.title} delay={(i % 3) * 0.08} className={bento[i]}>
             <motion.button
               layoutId={`prog-${i}`}
               onClick={() => setActive(i)}
               whileTap={{ scale: 0.98 }}
-              className="group relative block aspect-[4/5] w-full overflow-hidden rounded-[28px] bg-ink text-left"
+              className={`group relative block h-full w-full overflow-hidden bg-ink text-left ${corners[i]}`}
             >
               <motion.div layoutId={`prog-img-${i}`} className="absolute inset-0">
                 <Image src={prog.image} alt="" fill sizes="(min-width:1024px) 400px, (min-width:640px) 50vw, 100vw" className="object-cover transition duration-[1.2s] ease-out-expo group-hover:scale-110" />
               </motion.div>
               <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-6 text-paper">
-                <motion.h3 layoutId={`prog-title-${i}`} className="mt-1 font-display text-2xl font-semibold leading-tight">
+                <motion.h3 layoutId={`prog-title-${i}`} className={`mt-1 font-display font-semibold leading-tight ${i === 0 ? "text-3xl sm:text-5xl" : "text-2xl"}`}>
                   {prog.title}
                 </motion.h3>
                 <div className="mt-3 grid grid-rows-[0fr] transition-all duration-500 ease-out-expo group-hover:grid-rows-[1fr]">
@@ -59,6 +78,7 @@ export default function Programmes() {
             </motion.button>
           </Reveal>
         ))}
+      </div>
       </div>
 
       <AnimatePresence>

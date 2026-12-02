@@ -20,7 +20,7 @@ export default function StepsTimeline({ steps }: { steps: string[] }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="group relative rounded-[24px] bg-white p-6 ring-1 ring-line transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_40px_-24px_rgba(11,29,58,0.35)]"
+          className="group relative rounded-[24px] bg-white p-6 ring-1 ring-line transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_40px_-24px_rgba(59,36,22,0.35)]"
         >
           <span className="absolute -left-10 top-6 inline-flex size-8 items-center justify-center rounded-full bg-paper font-display text-xs font-semibold ring-2 ring-sun-deep transition-colors duration-300 group-hover:bg-sun">
             {i + 1}
