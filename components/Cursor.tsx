@@ -99,7 +99,7 @@ export default function Cursor() {
       <motion.span className="absolute left-0 top-0 block" style={{ rotate: rot, translateX: "-50%", translateY: "-50%" }}>
         <motion.svg
           viewBox="0 0 24 24"
-          className="block size-7"
+          className="block size-9"
           fill="currentColor"
           animate={{ scale: down ? 0.8 : state === "hover" ? 1.1 : 1, rotateX: down ? 35 : 0 }}
           transition={{ type: "spring", stiffness: 500, damping: 24 }}
