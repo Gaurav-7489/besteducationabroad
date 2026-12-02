@@ -16,7 +16,7 @@ const spans = [
   "col-span-1 row-span-1",
   "col-span-2 row-span-1 md:col-span-4",
 ];
-const shapes = ["rounded-[28px] rounded-tl-[90px]", "rounded-[24px]", "rounded-[24px] rounded-br-[70px]", "rounded-[24px] rounded-tr-[70px]", "rounded-[28px]"];
+const shapes = Array(5).fill("rounded-[24px]");
 
 export default function DestinationsStrip() {
   return (
@@ -39,7 +39,7 @@ export default function DestinationsStrip() {
                 <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent" />
                 <div className="absolute left-4 top-4 flex gap-1.5">
                   {d.flags.map((f) => (
-                    <motion.span key={f} whileHover={{ scale: 1.15, rotate: -8 }} className="block">
+                    <motion.span key={f} className="block">
                       <Flag country={f} round size={36} className="ring-2 ring-white" />
                     </motion.span>
                   ))}

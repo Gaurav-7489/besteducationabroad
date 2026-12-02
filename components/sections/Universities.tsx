@@ -16,7 +16,7 @@ export function LogoMarquee() {
     <div className="group relative overflow-hidden py-6 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
       <div className="flex w-max animate-marquee gap-6 [--marquee-duration:55s] group-hover:[animation-play-state:paused]">
         {row.map((u, i) => (
-          <div key={i} className={`flex h-20 w-44 shrink-0 items-center justify-center rounded-2xl bg-white px-5 ring-1 ring-line ${i % 2 ? "rotate-1" : "-rotate-1"}`}>
+          <div key={i} className={`flex h-20 w-44 shrink-0 items-center justify-center rounded-2xl bg-white px-5 ring-1 ring-line`}>
             <Image src={`/images/unis/${u.logo}.webp`} alt={u.name} width={140} height={56} className="max-h-12 w-auto object-contain" />
           </div>
         ))}
@@ -36,11 +36,11 @@ function Logo({ u, size }: { u: University; size: number }) {
 function PartnerCard({ u, i }: { u: University; i: number }) {
   return (
     <motion.li
-      initial={{ opacity: 0, y: 24, rotate: i % 2 ? 2 : -2 }}
-      whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.6, delay: (i % 4) * 0.06, ease: [0.16, 1, 0.3, 1] }}
-      whileHover={{ y: -6, rotate: i % 2 ? 1 : -1 }}
+      whileHover={{ y: -4 }}
       className="group relative flex w-full flex-col justify-between gap-6 rounded-[26px] bg-white p-5 ring-1 ring-line sm:w-[calc(50%-0.5rem)]"
     >
       <span className="absolute right-4 top-4 inline-flex items-center gap-1 rounded-full bg-sun px-2.5 py-1 text-[11px] font-semibold text-ink">
@@ -85,8 +85,7 @@ export default function Universities() {
         <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <SplitHeading text="Popular universities" className="text-5xl font-semibold sm:text-7xl" />
           <Reveal className="text-sm text-muted md:text-right">
-            {universities.length} universities across {order.length} countries.
-            <br className="hidden md:block" /> Yellow badge = official BEA partner.
+            {universities.length} universities across {order.length} countries
           </Reveal>
         </div>
       </div>
@@ -107,7 +106,7 @@ export default function Universities() {
             >
               <div className="min-w-0 lg:col-span-4">
                 <div className="lg:sticky lg:top-28">
-                  <motion.div whileHover={{ rotate: -4, scale: 1.04 }} className="inline-block overflow-hidden rounded-xl shadow-lg ring-4 ring-white">
+                  <motion.div className="inline-block overflow-hidden rounded-xl shadow-lg ring-4 ring-white">
                     <Flag country={country} size={72} className="!rounded-none !shadow-none" />
                   </motion.div>
                   <h3 className="mt-5 text-4xl font-semibold sm:text-5xl">{country}</h3>

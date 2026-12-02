@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   openGraph: { siteName: "Best Education Abroad", type: "website", locale: "en_IN" },
 };
 
-export const viewport: Viewport = { themeColor: "#faf3e3" };
+export const viewport: Viewport = { themeColor: "#f7f5ef" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

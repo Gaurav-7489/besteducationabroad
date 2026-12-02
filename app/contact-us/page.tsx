@@ -34,7 +34,7 @@ export default function ContactUs() {
                 rel="noreferrer"
                 className="group flex h-full flex-col justify-between gap-10 rounded-[28px] bg-white p-6 ring-1 ring-line transition-all duration-500 ease-out-expo hover:-translate-y-1 hover:bg-sun"
               >
-                <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-paper transition-transform duration-500 group-hover:rotate-[-8deg] group-hover:scale-110">
+                <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-paper">
                   <Icon className="size-5" />
                 </span>
                 <span>

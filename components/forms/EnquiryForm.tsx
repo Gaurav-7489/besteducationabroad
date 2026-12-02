@@ -2,7 +2,6 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { Loader2, Send } from "lucide-react";
-import Burst from "../Burst";
 import CountryPicker from "./CountryPicker";
 import { useRef, useState } from "react";
 import { programmes } from "@/lib/site";
@@ -113,7 +112,6 @@ export default function EnquiryForm({ source = "enquiry", cta = "Get free counse
             className="relative flex flex-col items-center gap-4 overflow-visible rounded-3xl bg-leaf/10 p-10 text-center"
           >
             <span className="relative inline-flex size-20 items-center justify-center rounded-full bg-leaf text-white shadow-[0_12px_30px_-10px_var(--color-leaf)]">
-              <Burst />
               <svg viewBox="0 0 24 24" className="size-10" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
                 <motion.path d="M5 12.5l4.5 4.5L19 7.5" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }} />
               </svg>

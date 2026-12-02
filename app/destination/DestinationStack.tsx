@@ -17,14 +17,14 @@ function Card({ d, i, total, progress }: { d: (typeof destinations)[number]; i: 
     <div id={d.slug} className="sticky top-24 flex h-[calc(100dvh-7rem)] min-h-[560px] items-start" style={{ paddingTop: i * 18 }}>
       <motion.article
         style={{ scale }}
-        className="relative grid h-full w-full origin-top overflow-hidden rounded-[36px] bg-white shadow-[0_-20px_60px_-30px_rgba(59,36,22,0.35)] ring-1 ring-line md:grid-cols-2"
+        className="relative grid h-full w-full origin-top overflow-hidden rounded-[36px] bg-white shadow-[0_-20px_60px_-30px_rgba(13,13,15,0.35)] ring-1 ring-line md:grid-cols-2"
       >
         <div className="relative min-h-48 overflow-hidden">
           <Image src={d.image} alt="" fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-ink/60 to-transparent" />
           <div className="absolute bottom-6 left-6 flex gap-3">
             {d.flags.map((f) => (
-              <motion.span key={f} whileHover={{ rotate: -6, scale: 1.06 }} className="block overflow-hidden rounded-lg shadow-xl ring-2 ring-white/80">
+              <motion.span key={f} className="block overflow-hidden rounded-lg shadow-xl ring-2 ring-white/80">
                 <Flag country={f} size={54} className="!rounded-none !shadow-none" />
               </motion.span>
             ))}

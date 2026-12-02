@@ -18,14 +18,7 @@ const bento = [
   "lg:col-span-4",
   "sm:col-span-2 lg:col-span-6",
 ];
-const corners = [
-  "rounded-[30px] rounded-tl-[110px]",
-  "rounded-[28px]",
-  "rounded-[28px] rounded-br-[80px]",
-  "rounded-[28px]",
-  "rounded-[28px] rounded-tr-[80px]",
-  "rounded-[28px]",
-];
+const corners = Array(6).fill("rounded-[28px]");
 
 export default function Programmes() {
   const [active, setActive] = useState<number | null>(null);

@@ -1,32 +1,20 @@
 @import "tailwindcss";
 
 @theme {
-  /* Palette: cream, yellow, chocolate brown.
-     chocolate = warmth, reliability, groundedness (text + dark surfaces)
-     yellow    = optimism & action (BEA logo yellow; CTAs and highlights)
-     cream     = soft, welcoming, easy on the eyes for long reading
-     leaf      = BEA logo green, used only for success / confirmation */
-  --color-ink: #3b2416;
-  --color-ink-2: #4e3122;
-  --color-paper: #faf3e3;
-  --color-paper-2: #f3e6cc;
-  --color-sun: #f4c02e;
-  --color-sun-deep: #d99a0b;
-  --color-caramel: #c27a3e;
-  --color-leaf: #4f9b4f;
-  --color-muted: #7a5f4c;
-  --color-line: rgb(59 36 22 / 0.12);
+  --color-ink: #0d0d0f;
+  --color-ink-2: #1b1b1f;
+  --color-paper: #f7f5ef;
+  --color-paper-2: #efece3;
+  --color-sun: #f2cf5b;
+  --color-sun-deep: #e0b52c;
+  --color-leaf: #5fb46a;
+  --color-muted: #66645e;
+  --color-line: rgb(13 13 15 / 0.1);
 
   --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-
-  --animate-float: float 6s ease-in-out infinite;
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); }
-  }
 
   --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
   @keyframes marquee {

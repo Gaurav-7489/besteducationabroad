@@ -95,7 +95,7 @@ export default function Header() {
           )}
         >
           <Link href="/" className="flex items-center gap-3 rounded-full pr-3" aria-label="Best Education Abroad home">
-            <motion.span whileHover={{ rotate: -8, scale: 1.05 }} className="relative block size-12 overflow-hidden rounded-full bg-ink">
+            <motion.span className="relative block size-12 overflow-hidden rounded-full bg-ink">
               <Image src="/images/logo-sm.png" alt="" fill unoptimized priority className="object-cover" />
             </motion.span>
             <span className="hidden leading-tight sm:block">
@@ -124,7 +124,9 @@ export default function Header() {
 
           <div className="flex items-center gap-1">
             <LanguageSwitcher />
-            <Button href="/contact-us" className="hidden md:inline-block">Free assessment</Button>
+            <span className="hidden md:block">
+              <Button href="/contact-us">Free assessment</Button>
+            </span>
             <button
               onClick={() => setOpen((o) => !o)}
               aria-label={open ? "Close menu" : "Open menu"}

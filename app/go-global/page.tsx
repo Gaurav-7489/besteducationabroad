@@ -55,7 +55,7 @@ export default function GoGlobal() {
             <StaggerItem key={title} className={i % 2 ? "md:translate-y-16" : ""}>
               <div className="group h-full rounded-[28px] bg-white p-8 ring-1 ring-line transition-all duration-500 ease-out-expo hover:-translate-y-1 hover:bg-ink hover:text-paper hover:shadow-2xl">
                 <div className="flex items-center justify-between">
-                  <span className="inline-flex size-14 items-center justify-center rounded-2xl bg-sun text-ink transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110">
+                  <span className="inline-flex size-14 items-center justify-center rounded-2xl bg-sun text-ink">
                     <Icon className="size-5" />
                   </span>
                 </div>

@@ -22,7 +22,7 @@ export default function Flag({ country, round, className, size = 20 }: { country
       width={round ? size : Math.round(size * 1.333)}
       height={size}
       unoptimized
-      className={clsx("inline-block shrink-0 object-cover shadow-[0_0_0_1px_rgba(59,36,22,0.12)]", round ? "rounded-full" : "rounded-[3px]", className)}
+      className={clsx("inline-block shrink-0 object-cover shadow-[0_0_0_1px_rgba(13,13,15,0.12)]", round ? "rounded-full" : "rounded-[3px]", className)}
     />
   );
 }

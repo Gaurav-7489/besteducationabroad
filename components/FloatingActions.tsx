@@ -34,7 +34,7 @@ export default function FloatingActions() {
       <motion.a
         href={contact.phoneHref}
         aria-label="Call us"
-        whileHover={{ y: -3, rotate: -10 }}
+        whileHover={{ y: -3 }}
         whileTap={{ scale: 0.9 }}
         className="inline-flex size-12 items-center justify-center rounded-full bg-ink text-paper shadow-lg md:hidden"
       >
