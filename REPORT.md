@@ -11,7 +11,7 @@ Stack: Next.js 16 · React 19 · Tailwind CSS v4 · Motion (Framer Motion) · Le
 | Area | Status |
 | --- | --- |
 | Content parity with the reference site | ✅ Every item on the saved pages is present (see §3) |
-| Pages | ✅ 7 pages + 12 blog posts + 404 + old-link redirects |
+| Pages | ✅ 7 pages + 18 blog posts + 404 + old-link redirects |
 | Responsive (320 → 1920 px) | ✅ No horizontal overflow, no clipped text, comfortable tap targets |
 | Links | ✅ 18 internal routes, 0 broken; all external links open safely |
 | Images | ✅ 0 broken; served directly from the CDN, 27% smaller than at first |
@@ -29,10 +29,10 @@ Stack: Next.js 16 · React 19 · Tailwind CSS v4 · Motion (Framer Motion) · Le
 | --- | --- |
 | `/` | Banner hero (“Your Dream University Abroad Starts Here.”), Finland engineering spotlight, What we do (universities / students, with Finland ↔ India flags and both YouTube videos), Study destinations with world map, Finland application-fee update, Popular universities, Degree programmes, Blog, Enquiry form |
 | `/go-global` | For Universities: India market development (full text of the original page) |
-| `/for-students` | Student services timeline, video, programmes, universities, enquiry |
-| `/destination` | Finland, Ireland, Canada, Japan, Europe & USA, with the flag backdrop changing as you scroll |
-| `/contact-us` | Call / WhatsApp / Email / Office cards, enquiry form, map, socials |
-| `/blogs` | All 12 articles, search, the original tags |
+| `/for-students` | Student’s Zone: How BEA Works, services timeline, video, programmes, universities, Success Stories (11 students), Finland spotlight, consultation, trusted by, enquiry |
+| `/destination` | Finland, Ireland, Canada, Japan, Europe & USA (flag backdrop changes as you scroll), Profile Assessment & Guidance (12 services), journey banner, consultation, trusted by |
+| `/contact-us` | Book a Career Strategy Consultation (2026 & 2027 intakes), Call / WhatsApp / Email / Office cards, Our Experts (4), enquiry form, map, socials |
+| `/blogs` | All 18 articles (both pages of the original), search, the original tags |
 | `/blogs/[slug]` | Each article (summary, date, views, related articles) |
 | `/other/[slug]` | Permanent redirect to `/blogs/[slug]` so old links keep working |
 
@@ -65,7 +65,13 @@ Everything else from the reference is present:
 - Go Global: every heading and paragraph, the 4 value points, “Why now”, and “Let's build your India pipeline together”.
 - Blogs: all 12 posts with titles, images, dates and view counts.
 
-Pages that were **not** in the saved reference (For Students, Destination, Contact Us) were built from the content that *was* available (services, universities, programmes, contact details).
+**Second pass (from live-site screenshots of every page):**
+
+- **For Students:** “Student's Zone”, How BEA Works (Transparent. Student-Centred. University Connected.; Our University Relationships; Our Student Services), the 6-point support list, all 11 success stories (Rishpa, Sabnam Rai, Preety, Ranbir, Avleen, Mukesh Kumar, Deepika, Neetu Kaur, Gagandeep Kaur with the Malcolm X quote, Divanshu Verma, Satpal Singh), Finland poster, “Book your consultation now / Start Your Global Education Journey Today”, and “Trusted by Students & Universities”.
+- **Destination:** “For Profile Assessment & Guidance”, “Book a Consultation for complete guidance”, all 12 services (Finnish Online Training … English IELTS Online), “Your Study Abroad Journey, Our Expertise, Your Success Story”, and the consultation and trusted-by blocks. The placeholder card “deer” on the live site was left out.
+- **Contact:** “Book a Career Strategy Consultation”, “Admission Open for 2026 & 2027 in-takes”, “Our Experts” with the quote and all four people (Dhiraj, Heikki Varis, Hillevi Ylitorvi, Arto), “Admissions to Universities are OPEN NOW / Book Your Appointment”, and the phone, email and address.
+- **Blogs:** page 2 added (Why Should You Study Abroad?, Study in the Magical Lapland, Haaga-Helia UAS Helsinki, Study in Finland, Why Study in Finland, Common Visa Mistakes); view counts updated to the live numbers.
+- **Not copied on purpose:** the success-story photos on the live site are residence-permit documents. They show personal ID details, so the new site shows name, programme and country only.
 
 ---
 
@@ -158,7 +164,7 @@ Automated checks on **20 routes** (all pages, every blog post, the redirect and 
 
 1. **Forms**: enquiry, OTP, newsletter and popup are front-end only. Connect them in `lib/forms.ts` (`requestOtp`, `verifyOtpAndSubmit`) to your email, CRM or SMS provider.
 2. **Blog articles**: only the summaries were in the saved pages. Paste the full text per article (`app/blogs/[slug]/page.tsx`, or move posts to MDX or a CMS).
-3. **Missing logos**: Diaconia and Algoma show initials. Add their logos to `public/images/unis/` and set `logo` in `lib/site.ts`.
+3. **Missing images**: Diaconia and Algoma logos (add to `public/images/unis/`, set `logo` in `lib/site.ts`). Team photos: drop `dhiraj.webp`, `heikki-varis.webp`, `hillevi-ylitorvi.webp` and `arto.webp` into `public/images/team/` and they appear automatically. The 6 page-2 blog posts reuse existing photos until their own images are added.
 4. **Verify once on the live site**: Google Translate, YouTube thumbnails and the contact map (all blocked in the build environment, allowed by the CSP).
 5. **Custom domain**: add `besteducationabroad.in` in Vercel → Project → Settings → Domains when ready.
 6. `refernce_website_data/` can be deleted once you are happy with the content.

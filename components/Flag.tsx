@@ -9,6 +9,7 @@ export const flagCode: Record<string, string> = {
   Europe: "eu",
   USA: "us",
   India: "in",
+  Italy: "it",
 };
 
 /** Real country flag (SVG). `round` gives a circular badge. */

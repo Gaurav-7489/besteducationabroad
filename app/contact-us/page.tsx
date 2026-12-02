@@ -6,6 +6,7 @@ import EnquiryForm from "@/components/forms/EnquiryForm";
 import { Socials } from "@/components/Header";
 import { WhatsappIcon } from "@/components/icons";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
+import Team from "./Team";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -59,7 +60,7 @@ const cards = [
 export default function ContactUs() {
   return (
     <>
-      <PageHero eyebrow="Contact us" title="Contact us" intro="Students, parents and universities can reach us by phone, WhatsApp or email." />
+      <PageHero eyebrow="Contact us" title="Book a Career Strategy Consultation" intro="Admission open for 2026 & 2027 intakes. Students, parents and universities can reach us by phone, WhatsApp or email." />
 
       <section className="container-x py-16">
         <Stagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1.35fr_1fr]">
@@ -92,9 +93,12 @@ export default function ContactUs() {
         </Stagger>
       </section>
 
+      <Team />
+
       <section className="container-x grid gap-6 pb-24 lg:grid-cols-5">
         <Reveal className="rounded-[36px] bg-white p-7 ring-1 ring-line sm:p-12 lg:col-span-3">
-          <h2 className="mb-8 text-3xl font-bold sm:text-4xl">Send us an enquiry</h2>
+          <h2 className="text-3xl font-bold sm:text-4xl">Contact us</h2>
+          <p className="mb-8 mt-2 text-muted">Admissions to universities are <span className="font-bold text-leaf">OPEN NOW</span>. Book your appointment.</p>
           <EnquiryForm source="contact" cta="Send enquiry" />
         </Reveal>
         <Reveal delay={0.1} className="flex flex-col gap-6 lg:col-span-2">

@@ -151,7 +151,7 @@ export const posts: Post[] = [
     title: "Beyond Tuition Revenue: The Economic Contribution of International Students to Finland's Higher Education System (2024–2025)",
     image: "/images/blog/economic-contribution.webp",
     date: "02 Jul",
-    views: 297,
+    views: 299,
     excerpt:
       "International Education: An Investment in National Growth. The internationalisation of higher education has evolved far beyond academic exchange and cultural diplomacy. Today, it is a strategic driver of economic growth, innovation, workforce development, and global competitiveness.",
   },
@@ -160,7 +160,7 @@ export const posts: Post[] = [
     title: "India's 40% Quality Gap in Dairy: A USD 50+ Billion Opportunity for International Dairy Companies (2026)",
     image: "/images/blog/dairy-quality-gap.webp",
     date: "17 Jun",
-    views: 388,
+    views: 390,
     excerpt:
       "Executive Summary. The infographic correctly identifies one of the largest untapped opportunities in the global dairy industry: India does not have a milk production gap; it has a quality dairy gap. India produced 247.87 million tonnes of milk in FY 2024-25, making it the world's largest milk producer.",
   },
@@ -169,7 +169,7 @@ export const posts: Post[] = [
     title: "India Dairy Opportunity 2026",
     image: "/images/blog/india-dairy-2026.webp",
     date: "16 Jun",
-    views: 322,
+    views: 324,
     excerpt:
       "A Market-Entry and Growth Proposal for International Milk Production Companies. Prepared by Restart Global Consulting for international dairy investors, including Valio and other global milk and dairy producers. India in 2026 should not be viewed only as a raw milk market.",
   },
@@ -178,7 +178,7 @@ export const posts: Post[] = [
     title: "Impact of International Universities Campus in India",
     image: "/images/blog/intl-campus-india.webp",
     date: "15 Jun",
-    views: 459,
+    views: 460,
     excerpt:
       "Impact of the Entry of International Universities in India on the Study Abroad Ecosystem. India's higher education sector is witnessing one of the most significant transformations since liberalization under the National Education Policy (NEP) 2020.",
   },
@@ -187,7 +187,7 @@ export const posts: Post[] = [
     title: "Country Branding: Why Destination Branding Matters",
     image: "/images/blog/destination-branding.webp",
     date: "09 Jun",
-    views: 379,
+    views: 381,
     excerpt:
       "How National Promotion Helps Recruitment Agents Attract More International Students. In today's highly competitive international education market, universities no longer compete only against other universities - they compete against entire countries.",
   },
@@ -196,7 +196,7 @@ export const posts: Post[] = [
     title: "The Magic of Studying in Finland",
     image: "/images/blog/magic-finland-2.webp",
     date: "03 Jun",
-    views: 305,
+    views: 306,
     excerpt:
       "Why Indian Students Are Increasingly Choosing Finland Over Traditional European Destinations. A strategic investment in education, employability, and quality of life. For decades, Indian students have traditionally looked towards the United Kingdom, Germany…",
   },
@@ -214,7 +214,7 @@ export const posts: Post[] = [
     title: "Why Ambitious Indian Students Are Choosing Seinäjoki University of Applied Sciences (SeAMK), Finland",
     image: "/images/blog/seamk.webp",
     date: "03 Jun",
-    views: 283,
+    views: 284,
     excerpt:
       "Choosing a university is one of the most consequential decisions a student will make. The right institution does more than award a degree - it shapes professional competence and expands international networks.",
   },
@@ -223,7 +223,7 @@ export const posts: Post[] = [
     title: "The Future of Higher Education Partnerships in India",
     image: "/images/blog/future-partnerships.webp",
     date: "23 Jan",
-    views: 787,
+    views: 788,
     excerpt:
       "India's higher education landscape, serving 40 million students in a $225 billion market poised to hit $300 billion by 2030, faces a defining moment for global integration. NEP 2020 enables top-500 foreign universities to establish campuses and launch dual degrees.",
   },
@@ -231,7 +231,7 @@ export const posts: Post[] = [
     slug: "establish-your-university-representative-office-in-india-for-just-450-month",
     title: "Establish Your University Representative Office in India for Just €450/Month",
     image: "/images/blog/rep-office.webp",
-    views: 804,
+    views: 805,
     excerpt:
       "Build presence. Boost admissions. Expand your university's reach by launching a dedicated university representative office in India, specifically targeting Delhi NCR students eager to pursue global education opportunities.",
   },
@@ -239,7 +239,7 @@ export const posts: Post[] = [
     slug: "the-magic-of-studying-in-finland",
     title: "Best Study Destination in 2026",
     image: "/images/blog/magic-finland.webp",
-    views: 1241,
+    views: 1242,
     excerpt:
       "Discover the Magic of Studying in Finland: Study Abroad Admission 2026 for Indian Students. Consider study in Europe from India by choosing Finland - a country renowned for its innovation, natural beauty, and high quality of life.",
   },
@@ -247,9 +247,56 @@ export const posts: Post[] = [
     slug: "study-in-tokyo-japan",
     title: "Study in Tokyo - Japan",
     image: "/images/blog/tokyo.webp",
-    views: 1472,
+    views: 1473,
     excerpt:
       "Tokyo International University (TIU) is home to over 1,700 international students, with a combined student body of over 7,000 students across 4 TIU campuses in the Tokyo Metropolitan area. TIU's E-Track Program offers degrees taught entirely in English.",
+  },
+  {
+    slug: "why-should-you-study-abroad",
+    title: "Why Should You Study Abroad?",
+    image: "/images/students-group.webp",
+    views: 1314,
+    excerpt:
+      "Why Studying Abroad Is One of the Best Decisions You Can Make. Studying abroad is more than just an academic choice: it's a life-changing experience.",
+  },
+  {
+    slug: "study-in-the-magical-lapland-finland",
+    title: "Study in the Magical Lapland, Finland",
+    image: "/images/blog/magic-finland-2.webp",
+    views: 1043,
+    excerpt:
+      "Join one of our five international, high-quality Bachelor's degree programmes, designed with a focus on Arctic competence at Lapland University of Applied Sciences.",
+  },
+  {
+    slug: "study-at-haaga-helia-uas-helsinki-finland",
+    title: "Study at Haaga-Helia UAS, Helsinki, Finland",
+    image: "/images/blog/haaga-helia.webp",
+    views: 1120,
+    excerpt:
+      "At Haaga-Helia you can study to become an expert in business, tourism, hotel and restaurant management, journalism, information technology and more.",
+  },
+  {
+    slug: "study-in-finland",
+    title: "Study in Finland",
+    image: "/images/blog/seamk.webp",
+    views: 834,
+    excerpt: "Get to know us better!",
+  },
+  {
+    slug: "why-study-in-finland",
+    title: "Why Study in Finland",
+    image: "/images/finland-campus.webp",
+    views: 825,
+    excerpt:
+      "The Finnish education system is highly regarded worldwide, and degrees from Finnish institutions are well-respected in the global job market.",
+  },
+  {
+    slug: "common-visa-mistakes-and-how-to-avoid-them",
+    title: "Common Visa Mistakes (and How to Avoid Them)",
+    image: "/images/counselling.webp",
+    views: 1729,
+    excerpt:
+      "Common Visa Mistakes to Avoid for Study Abroad Admission: Essential Tips for Indian Students. Are you an Indian student preparing for study abroad?",
   },
 ];
 
@@ -294,4 +341,75 @@ export const destinations = [
     tagline: "Programme selection and application support beyond Finland.",
     highlights: ["Programme selection", "Eligibility assessment and application support", "Scholarship information"],
   },
+];
+
+// ---- For Students page (from besteducationabroad.in/for-students) ----
+export const howBeaWorks = {
+  title: "How BEA Works",
+  tagline: "Transparent. Student-Centred. University Connected.",
+  intro:
+    "Best Education Abroad (BEA) works with selected international universities as an India-based recruitment and market-development partner, while also providing professional advisory and application-support services to students.",
+  blocks: [
+    {
+      title: "Our University Relationships",
+      text: "Where BEA represents a university for recruitment or market development, this relationship is clearly communicated.",
+    },
+    {
+      title: "Our Student Services",
+      text: "Students may choose paid services covering counselling, programme selection, application planning, document guidance and related support. Our fees are for professional services provided.",
+    },
+  ],
+};
+
+export const journeySupport = [
+  "Choosing Your Ideal Course and University",
+  "Personalised, Expert Guidance for Your Applications",
+  "Targeted English Test Preparation for Europe",
+  "Mastering Admission Interviews and Student Visa Process",
+  "Scholarships, Funding Options, and Education Loans",
+  "Support with Housing, Well-Being, and Settling in Europe",
+];
+
+export const successStories = [
+  { name: "Rishpa", outcome: "Masters in Data Science", country: "Italy" },
+  { name: "Sabnam Rai", outcome: "Post Graduate Diploma", country: "Finland" },
+  { name: "Preety", outcome: "Post Graduate Diploma", country: "Finland" },
+  { name: "Ranbir", outcome: "Spouse Residence Permit", country: "Finland" },
+  { name: "Avleen", outcome: "Family Residence Permit", country: "Finland" },
+  { name: "Mukesh Kumar", outcome: "B.Sc. Engineering", country: "Finland" },
+  { name: "Deepika", outcome: "B.Sc. Engineering", country: "Finland" },
+  { name: "Neetu Kaur", outcome: "MBA & PG Diploma", country: "Finland" },
+  {
+    name: "Gagandeep Kaur",
+    outcome: "MBA & PG Diploma",
+    country: "Finland",
+    quote: "Education is the passport to the future, for tomorrow belongs to those who prepare for it today.",
+    quoteBy: "Malcolm X",
+  },
+  { name: "Divanshu Verma", outcome: "BBA", country: "Finland" },
+  { name: "Satpal Singh", outcome: "MBA & PG Diploma", country: "Finland" },
+];
+
+// ---- Destination page ----
+export const destinationServices = [
+  "Finnish Online Training",
+  "Study Option Support",
+  "Destination Country Support",
+  "University Options Support",
+  "University Application Processing Support",
+  "Fee Payments / Banking",
+  "Visa Application Processing",
+  "Visa Approval",
+  "Pre-Travel Support",
+  "Post Landing Support",
+  "Accommodation Assistance",
+  "English IELTS Online",
+];
+
+// ---- Contact page ----
+export const team = [
+  { name: "Dhiraj", role: "Founder & Principal Consultant" },
+  { name: "Heikki Varis", role: "Advisor, Immigration Finland" },
+  { name: "Hillevi Ylitorvi", role: "Advisor, Healthcare & Industry Expert" },
+  { name: "Arto", role: "Finland Expert" },
 ];

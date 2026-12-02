@@ -3,6 +3,8 @@ import PageHero from "@/components/sections/PageHero";
 import EnquirySection from "@/components/sections/EnquirySection";
 import { Button } from "@/components/ui/Button";
 import DestinationStack from "./DestinationStack";
+import Services from "./Services";
+import ConsultationCTA, { TrustedBy } from "@/components/sections/ConsultationCTA";
 
 export const metadata: Metadata = {
   title: "Destinations: Finland, Ireland, Canada, Japan, Europe & USA",
@@ -20,6 +22,9 @@ export default function Destination() {
         <Button href="#enquire" size="lg">Help me choose</Button>
       </PageHero>
       <DestinationStack />
+      <Services />
+      <ConsultationCTA />
+      <TrustedBy />
       <EnquirySection />
     </>
   );
