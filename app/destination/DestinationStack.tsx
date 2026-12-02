@@ -60,46 +60,57 @@ function Card({ d, i, total, progress }: { d: (typeof destinations)[number]; i: 
   );
 }
 
-// Flag colour for each destination, used as the section background while its card is in view.
-const flagColour: Record<string, { bg: string; glow: string }> = {
-  finland: { bg: "#003580", glow: "#ffffff" },
-  ireland: { bg: "#169b62", glow: "#ff883e" },
-  canada: { bg: "#d80621", glow: "#ffffff" },
-  japan: { bg: "#8f0022", glow: "#ffffff" },
-  "europe-usa": { bg: "#003399", glow: "#ffcc00" },
-};
+/**
+ * Flags behind the stack: the flag of the country whose card is on top fills
+ * the screen and cross-fades into the next as you scroll. The backdrop fades in
+ * and out softly at the top and bottom of the section, so there's no hard edge.
+ */
+function FlagLayer({ d, i, n, progress }: { d: (typeof destinations)[number]; i: number; n: number; progress: MotionValue<number> }) {
+  const a = (i - 0.35) / n;
+  const b = (i + 0.35) / n;
+  const c = (i + 0.65) / n;
+  const e = (i + 1.35) / n;
+  const opacity = useTransform(
+    progress,
+    i === 0 ? [0, c, e] : i === n - 1 ? [a, b, 1] : [a, b, c, e],
+    i === 0 ? [1, 1, 0] : i === n - 1 ? [0, 1, 1] : [0, 1, 1, 0],
+  );
+  const scale = useTransform(progress, [Math.max(0, a), Math.min(1, e)], [1.12, 1]);
+  return (
+    <motion.div className="absolute inset-0 flex" style={{ opacity, scale }}>
+      {d.flags.map((f) => (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img key={f} src={`/flags/${flagFile[f]}.svg`} alt="" className="h-full min-w-0 flex-1 object-cover" />
+      ))}
+    </motion.div>
+  );
+}
+
+const flagFile: Record<string, string> = { Finland: "fi", Ireland: "ie", Canada: "ca", Japan: "jp", Europe: "eu", USA: "us" };
 
 export default function DestinationStack() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-
-  // Colour follows the scroll continuously: each country's colour holds while its
-  // card is on top, then blends gradually into the next one.
   const n = destinations.length;
-  const stops: number[] = [];
-  const colours: string[] = [];
-  destinations.forEach((d, i) => {
-    const c = flagColour[d.slug]?.bg ?? "#0d0d0f";
-    stops.push((i + 0.3) / n, (i + 0.7) / n);
-    colours.push(c, c);
-  });
-  const bg = useTransform(scrollYProgress, [0, ...stops, 1], [colours[0], ...colours, colours[colours.length - 1]]);
-  const glows = destinations.map((d) => flagColour[d.slug]?.glow ?? "#ffffff");
-  const glow = useTransform(scrollYProgress, [0, ...stops, 1], [glows[0], ...glows.flatMap((g) => [g, g]), glows[glows.length - 1]]);
-  const glowBg = useTransform(glow, (g) => `radial-gradient(60% 40% at 80% 10%, ${g}33, transparent 70%)`);
-
-  // Fade the colour in as the section arrives and back out as it leaves.
-  const { scrollYProgress: enter } = useScroll({ target: ref, offset: ["start end", "start 30%"] });
-  const { scrollYProgress: leave } = useScroll({ target: ref, offset: ["end end", "end 20%"] });
-  const opacity = useTransform([enter, leave], ([a, b]: number[]) => Math.min(a, 1 - b));
 
   return (
-    <div className="relative overflow-clip">
-      <motion.div aria-hidden className="pointer-events-none absolute inset-0" style={{ backgroundColor: bg, opacity }} />
-      <motion.div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: glowBg, opacity }} />
-      <section ref={ref} className="container-x relative py-20">
+    <div className="relative">
+      {/* flag backdrop: sticks to the viewport while the cards scroll */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent,black_260px,black_calc(100%-260px),transparent)]"
+      >
+        <div className="sticky top-0 h-[100svh] overflow-hidden">
+          {destinations.map((d, i) => (
+            <FlagLayer key={d.slug} d={d} i={i} n={n} progress={scrollYProgress} />
+          ))}
+          {/* gentle wash so the flags stay vivid but calm behind the white cards */}
+          <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/20" />
+        </div>
+      </div>
+      <section ref={ref} className="container-x relative py-24">
         {destinations.map((d, i) => (
-          <Card key={d.slug} d={d} i={i} total={destinations.length} progress={scrollYProgress} />
+          <Card key={d.slug} d={d} i={i} total={n} progress={scrollYProgress} />
         ))}
       </section>
     </div>
