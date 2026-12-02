@@ -91,7 +91,7 @@ export default function Header() {
       >
         <div
           className={clsx(
-            "mx-auto flex h-[72px] max-w-[1240px] items-center justify-between rounded-full pl-2 pr-2 transition-all duration-500 ease-out-expo",
+            "mx-auto flex h-[72px] max-w-[1320px] items-center justify-between rounded-full pl-2 pr-2 transition-all duration-500 ease-out-expo",
             scrolled || open ? "bg-paper/80 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.18)] ring-1 ring-line backdrop-blur-xl" : "bg-transparent",
           )}
         >
@@ -104,13 +104,13 @@ export default function Header() {
             </span>
           </Link>
 
-          <nav className="hidden items-center lg:flex" onMouseLeave={() => setHovered(null)}>
+          <nav className="hidden items-center gap-0.5 lg:flex" onMouseLeave={() => setHovered(null)}>
             {nav.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onMouseEnter={() => setHovered(item.href)}
-                className={clsx("relative whitespace-nowrap px-3 py-2 text-base font-medium transition-colors xl:px-4", isActive(item.href) ? "text-ink" : "text-ink/65 hover:text-ink")}
+                className={clsx("relative whitespace-nowrap px-3 py-2 text-base font-medium transition-colors xl:px-3.5 min-[1360px]:px-4", isActive(item.href) ? "text-ink" : "text-ink/65 hover:text-ink")}
               >
                 {hovered === item.href && (
                   <motion.span layoutId="nav-hover" className="absolute inset-0 rounded-full bg-ink/[0.06]" transition={{ type: "spring", stiffness: 380, damping: 30 }} />
