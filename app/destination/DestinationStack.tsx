@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
+import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "motion/react";
 import { BadgeCheck, Check } from "lucide-react";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { destinations, universities } from "@/lib/site";
 import { Button } from "@/components/ui/Button";
 import Flag from "@/components/Flag";
@@ -60,14 +60,42 @@ function Card({ d, i, total, progress }: { d: (typeof destinations)[number]; i: 
   );
 }
 
+// Flag colour for each destination, used as the section background while its card is in view.
+const flagColour: Record<string, { bg: string; glow: string }> = {
+  finland: { bg: "#003580", glow: "#ffffff" },
+  ireland: { bg: "#169b62", glow: "#ff883e" },
+  canada: { bg: "#d80621", glow: "#ffffff" },
+  japan: { bg: "#8f0022", glow: "#ffffff" },
+  "europe-usa": { bg: "#003399", glow: "#ffcc00" },
+};
+
 export default function DestinationStack() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const [active, setActive] = useState(0);
+  useMotionValueEvent(scrollYProgress, "change", (p) => {
+    setActive(Math.min(destinations.length - 1, Math.max(0, Math.floor(p * destinations.length))));
+  });
+  const c = flagColour[destinations[active].slug] ?? { bg: "#0d0d0f", glow: "#ffffff" };
+
   return (
-    <section ref={ref} className="container-x relative py-20">
-      {destinations.map((d, i) => (
-        <Card key={d.slug} d={d} i={i} total={destinations.length} progress={scrollYProgress} />
-      ))}
-    </section>
+    <motion.div
+      className="relative overflow-clip"
+      animate={{ backgroundColor: c.bg }}
+      transition={{ duration: 0.7, ease: [0.65, 0, 0.35, 1] }}
+    >
+      {/* soft light in the flag's second colour */}
+      <motion.div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        animate={{ background: `radial-gradient(60% 40% at 80% 10%, ${c.glow}33, transparent 70%)` }}
+        transition={{ duration: 0.7 }}
+      />
+      <section ref={ref} className="container-x relative py-20">
+        {destinations.map((d, i) => (
+          <Card key={d.slug} d={d} i={i} total={destinations.length} progress={scrollYProgress} />
+        ))}
+      </section>
+    </motion.div>
   );
 }
