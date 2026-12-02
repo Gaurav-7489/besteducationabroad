@@ -86,7 +86,7 @@ Everything else from the reference is present:
 **Motion & interaction**
 - Intro preloader with the BEA logo and wordmark (same choreography as Bhoomi), once per visit.
 - Page changes: yellow/black wipe showing what is loading (page name or article title).
-- Aeroplane cursor (mouse only) that turns with movement. After 15 s idle it flies around the screen with a dashed contrail and flies back when the mouse moves.
+- Aeroplane cursor (mouse only) that turns to face the direction you move and inverts what is under it. It stays with the pointer; there is no idle flight.
 - Lenis smooth scrolling, magnetic buttons with click ripple, scroll reveals.
 - Synthesised UI sounds (no audio files), with a mute toggle in the header.
 - Popup pickers for country (with flags) and degree programme (with photos and search).
