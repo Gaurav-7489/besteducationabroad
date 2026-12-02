@@ -9,6 +9,7 @@ import JourneyPopup from "@/components/JourneyPopup";
 import PageTransition from "@/components/PageTransition";
 import SoundEffects from "@/components/SoundEffects";
 import Cursor from "@/components/Cursor";
+import Assistant from "@/components/Assistant";
 
 const inter = localFont({
   src: "../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
@@ -84,6 +85,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <PageTransition />
           <SoundEffects />
           <Cursor />
+          <Assistant />
         </SmoothScroll>
       </body>
     </html>
