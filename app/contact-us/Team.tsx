@@ -1,16 +1,15 @@
-import Image from "next/image";
 import fs from "node:fs";
 import path from "node:path";
 import { team } from "@/lib/site";
 import { Reveal, SplitHeading } from "@/components/ui/Reveal";
+import ExpertCard from "./ExpertCard";
 
 const initials = (n: string) => n.split(" ").map((w) => w[0]).slice(0, 2).join("");
 const slug = (n: string) => n.toLowerCase().replace(/[^a-z]+/g, "-").replace(/-$/, "");
 
 /**
  * "Our Experts" from the original contact page. Photos are picked up
- * automatically from public/images/team/<name>.webp (e.g. dhiraj.webp,
- * heikki-varis.webp); until then a monogram is shown.
+ * automatically from public/images/team/<name>.webp; until then a monogram is shown.
  */
 export default function Team() {
   return (
@@ -25,21 +24,7 @@ export default function Team() {
         {team.map((m) => {
           const file = `/images/team/${slug(m.name)}.webp`;
           const hasPhoto = fs.existsSync(path.join(process.cwd(), "public", file));
-          return (
-            <li key={m.name} className="overflow-hidden rounded-[24px] bg-white ring-1 ring-line">
-              <div className="relative flex aspect-[6/5] items-center justify-center bg-paper-2">
-                {hasPhoto ? (
-                  <Image src={file} alt={m.name} fill sizes="(min-width:1024px) 25vw, 50vw" className="object-cover" />
-                ) : (
-                  <span className="text-6xl font-bold text-ink/20">{initials(m.name)}</span>
-                )}
-              </div>
-              <div className="p-5">
-                <p className="text-lg font-bold">{m.name}</p>
-                <p className="text-sm text-muted">{m.role}</p>
-              </div>
-            </li>
-          );
+          return <ExpertCard key={m.name} name={m.name} role={m.role} photo={hasPhoto ? file : undefined} initials={initials(m.name)} />;
         })}
       </ul>
     </section>
