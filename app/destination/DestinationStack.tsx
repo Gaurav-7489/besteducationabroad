@@ -14,10 +14,12 @@ function Card({ d, i, total, progress }: { d: (typeof destinations)[number]; i: 
   const unis = universities.filter((u) => u.country === d.country);
 
   return (
-    <div id={d.slug} className="sticky top-24 flex h-[calc(100dvh-7rem)] min-h-[560px] items-start" style={{ paddingTop: i * 18 }}>
+    // Phones: each card is a normal block that scrolls with the page (no inner scrollbar,
+    // so the button is always reachable). From md up the cards stack and stick as before.
+    <div id={d.slug} className="flex items-start md:sticky md:top-24 md:h-[calc(100dvh-7rem)] md:min-h-[560px]" style={{ paddingTop: i * 18 }}>
       <motion.article
         style={{ scale }}
-        className="relative grid h-full w-full origin-top overflow-hidden will-change-transform rounded-[36px] bg-white shadow-[0_-20px_60px_-30px_rgba(13,13,15,0.35)] ring-1 ring-line md:grid-cols-2"
+        className="relative grid w-full origin-top overflow-hidden will-change-transform rounded-[36px] bg-white shadow-[0_-20px_60px_-30px_rgba(13,13,15,0.35)] ring-1 ring-line md:h-full md:grid-cols-2"
       >
         <div className="relative min-h-48 overflow-hidden">
           <Image src={d.image} alt="" fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />
@@ -30,7 +32,7 @@ function Card({ d, i, total, progress }: { d: (typeof destinations)[number]; i: 
             ))}
           </div>
         </div>
-        <div className="flex flex-col overflow-auto p-7 sm:p-10">
+        <div className="flex flex-col p-7 sm:p-10 md:overflow-auto">
           <h2 className="flex items-center gap-3 text-4xl font-bold sm:text-5xl">{d.country}</h2>
           <p className="mt-3 text-lg text-muted">{d.tagline}</p>
           <ul className="mt-6 space-y-2">
