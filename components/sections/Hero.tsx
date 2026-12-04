@@ -43,7 +43,7 @@ export default function Hero() {
               priority
               fetchPriority="high"
               sizes="(min-width:1520px) 1520px, 100vw"
-              className="mx-auto h-auto w-full object-contain [mask-image:linear-gradient(to_left,transparent,black_7%)] md:max-h-[calc(100svh-270px)] md:w-auto md:max-w-full"
+              className="mx-auto h-auto w-full object-contain [mask-image:linear-gradient(to_left,transparent,black_7%)] md:max-h-[calc(100svh-340px)] md:w-auto md:max-w-full"
             />
           </motion.div>
         </motion.div>
