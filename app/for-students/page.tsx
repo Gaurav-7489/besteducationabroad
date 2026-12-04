@@ -52,8 +52,8 @@ export default function ForStudents() {
       </section>
 
       <section className="container-x py-16 md:py-24">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+          <div className="min-w-0 lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
             <SplitHeading text="How we help" className="mt-3 text-4xl font-bold leading-[1.05] sm:text-5xl" />
             {/* Phones: edge to edge across the screen */}
             <Reveal className="-mx-5 mt-8 sm:mx-0">

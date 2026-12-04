@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
-import { Mail, Phone } from "lucide-react";
+import { ArrowUpRight, Mail, Phone } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useLenis } from "lenis/react";
 import clsx from "clsx";
@@ -150,38 +150,48 @@ export default function Header() {
 
         <AnimatePresence>
           {open && (
+            // Full-width sheet filling the rest of the screen. Sizes scale with the screen
+            // height (dvh) so everything fits without scrolling, even on short phones.
             <motion.div
-              initial={{ clipPath: "inset(0 0 100% 0 round 32px)" }}
-              animate={{ clipPath: "inset(0 0 0% 0 round 32px)" }}
-              exit={{ clipPath: "inset(0 0 100% 0 round 32px)" }}
+              initial={{ clipPath: "inset(0 0 100% 0 round 28px)" }}
+              animate={{ clipPath: "inset(0 0 0% 0 round 28px)" }}
+              exit={{ clipPath: "inset(0 0 100% 0 round 28px)" }}
               transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
               data-lenis-prevent
-              className="mx-auto mt-2 max-h-[calc(100dvh-6.5rem)] max-w-[1240px] overflow-y-auto overscroll-contain rounded-[32px] bg-ink text-paper lg:hidden"
+              className="-mx-3 mt-2 flex h-[calc(100dvh-5.75rem)] flex-col overflow-y-auto overscroll-contain rounded-t-[28px] bg-ink text-paper lg:hidden"
             >
-              <nav className="flex flex-col p-6">
-                {nav.map((item, i) => (
-                  <motion.div
-                    key={item.href}
-                    initial={{ opacity: 0, y: 24 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.15 + i * 0.05, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                  >
-                    <Link
-                      href={item.href}
-                      className={clsx(
-                        "flex items-center justify-between border-b border-white/10 py-3.5 font-display text-[1.7rem] sm:py-4 sm:text-3xl",
-                        isActive(item.href) ? "text-sun" : "text-paper",
-                      )}
+              <nav className="flex flex-1 flex-col justify-between px-6 pb-[max(1rem,env(safe-area-inset-bottom))] pt-[clamp(0.5rem,2dvh,1.5rem)] sm:px-10">
+                <div>
+                  {nav.map((item, i) => (
+                    <motion.div
+                      key={item.href}
+                      initial={{ opacity: 0, y: 24 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.15 + i * 0.05, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
                     >
-                      {item.label}
-                    </Link>
-                  </motion.div>
-                ))}
-                <div className="mt-5 flex flex-col gap-1 text-base text-white/70">
-                  <a href={contact.phoneHref} className="inline-flex min-h-11 items-center">{contact.phoneDisplay}</a>
-                  <a href={`mailto:${contact.email}`} className="inline-flex min-h-11 items-center break-all">{contact.email}</a>
-                  <Socials className="-ml-2 text-paper" />
+                      <Link
+                        href={item.href}
+                        className={clsx(
+                          "flex items-center justify-between border-b border-white/10 py-[clamp(0.55rem,1.9dvh,1.1rem)] font-display text-[clamp(1.35rem,4.1dvh,2.1rem)] leading-tight",
+                          isActive(item.href) ? "text-sun" : "text-paper",
+                        )}
+                      >
+                        {item.label}
+                        <ArrowUpRight className="size-5 opacity-40" />
+                      </Link>
+                    </motion.div>
+                  ))}
                 </div>
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.5, duration: 0.5 }}
+                  className="mt-4 flex flex-col text-[15px] text-white/70"
+                >
+                  <a href={contact.phoneHref} className="inline-flex min-h-10 items-center">{contact.phoneDisplay}</a>
+                  <a href={`mailto:${contact.email}`} className="inline-flex min-h-10 items-center break-all">{contact.email}</a>
+                  <Socials className="-ml-2 text-paper" />
+                </motion.div>
               </nav>
             </motion.div>
           )}

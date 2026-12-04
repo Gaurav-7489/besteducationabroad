@@ -141,7 +141,10 @@ html[data-intro="done"] .preloader { display: none; }
 .rise, .word-mask > span, .hero-settle, .hero-pop, .plane-fly { --intro-wait: 0s; }
 html[data-intro-play] :is(.rise, .word-mask > span, .hero-settle, .hero-pop, .plane-fly) { --intro-wait: 1.9s; }
 
-.page-in { animation: page-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+/* "backwards", not "both": an animation that keeps holding transform after it ends
+   makes the page the containing block for position: fixed, so popups opened
+   inside the page would be placed against the whole page instead of the screen. */
+.page-in { animation: page-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
 @keyframes page-in { from { opacity: 0; transform: translate3d(0, 16px, 0); } }
 
 .rise {
