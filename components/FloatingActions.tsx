@@ -3,7 +3,7 @@
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { ArrowUp, Phone } from "lucide-react";
 import { useLenis } from "lenis/react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { contact } from "@/lib/site";
 import { WhatsappIcon } from "./icons";
 
@@ -11,7 +11,24 @@ export default function FloatingActions() {
   const { scrollY } = useScroll();
   const [show, setShow] = useState(false);
   const lenis = useLenis();
-  useMotionValueEvent(scrollY, "change", (v) => setShow(v > 600));
+  // Phones: the floating buttons (and the assistant launcher) slip away while
+  // you scroll down so they don't cover what you're reading, and come back as
+  // soon as you scroll up. A class on <html>, so scrolling never re-renders React.
+  const turn = useRef({ y: 0, away: false });
+  useMotionValueEvent(scrollY, "change", (v) => {
+    setShow(v > 600);
+    const t = turn.current;
+    const away = v > 120 && (t.away ? v >= t.y - 12 : v > t.y + 12);
+    if (away === t.away) {
+      // keep the reference point at the turning point of each direction
+      if (away ? v > t.y : v < t.y) t.y = v;
+      return;
+    }
+    t.away = away;
+    t.y = v;
+    document.documentElement.classList.toggle("floating-away", away);
+  });
+  useEffect(() => () => document.documentElement.classList.remove("floating-away"), []);
 
   return (
     <div data-floating className="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-2.5 md:bottom-5 md:right-5 md:gap-3">
