@@ -14,8 +14,8 @@ export default function Announcement() {
 
   return (
     <section ref={ref} className="px-3">
-      <motion.div style={{ scale }} className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[36px] bg-ink">
-        <motion.div style={{ y }} className="absolute inset-[-12%_0]">
+      <motion.div style={{ scale }} className="relative mx-auto will-change-transform max-w-[1400px] overflow-hidden rounded-[36px] bg-ink">
+        <motion.div style={{ y }} className="absolute inset-[-12%_0] will-change-transform">
           <Image src="/images/blog/magic-finland.webp" alt="" fill sizes="100vw" className="object-cover opacity-55" />
         </motion.div>
         <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/70 to-transparent" />

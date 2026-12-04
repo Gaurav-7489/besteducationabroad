@@ -29,7 +29,6 @@
     background: var(--color-paper);
     color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
   }
   body { font-family: var(--font-sans); }
   ::selection { background: var(--color-sun); color: var(--color-ink); }

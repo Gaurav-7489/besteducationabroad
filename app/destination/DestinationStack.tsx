@@ -17,7 +17,7 @@ function Card({ d, i, total, progress }: { d: (typeof destinations)[number]; i: 
     <div id={d.slug} className="sticky top-24 flex h-[calc(100dvh-7rem)] min-h-[560px] items-start" style={{ paddingTop: i * 18 }}>
       <motion.article
         style={{ scale }}
-        className="relative grid h-full w-full origin-top overflow-hidden rounded-[36px] bg-white shadow-[0_-20px_60px_-30px_rgba(13,13,15,0.35)] ring-1 ring-line md:grid-cols-2"
+        className="relative grid h-full w-full origin-top overflow-hidden will-change-transform rounded-[36px] bg-white shadow-[0_-20px_60px_-30px_rgba(13,13,15,0.35)] ring-1 ring-line md:grid-cols-2"
       >
         <div className="relative min-h-48 overflow-hidden">
           <Image src={d.image} alt="" fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />
@@ -77,7 +77,7 @@ function FlagLayer({ d, i, n, progress }: { d: (typeof destinations)[number]; i:
   );
   const scale = useTransform(progress, [Math.max(0, a), Math.min(1, e)], [1.12, 1]);
   return (
-    <motion.div className="absolute inset-0 flex" style={{ opacity, scale }}>
+    <motion.div className="absolute inset-0 flex will-change-transform" style={{ opacity, scale }}>
       {d.flags.map((f) => (
         // eslint-disable-next-line @next/next/no-img-element
         <img key={f} src={`/flags/${flagFile[f]}.svg`} alt="" className="h-full min-w-0 flex-1 object-cover" />
@@ -96,10 +96,7 @@ export default function DestinationStack() {
   return (
     <div className="relative">
       {/* flag backdrop: sticks to the viewport while the cards scroll */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent,black_260px,black_calc(100%-260px),transparent)]"
-      >
+      <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="sticky top-0 h-[100svh] overflow-hidden">
           {destinations.map((d, i) => (
             <FlagLayer key={d.slug} d={d} i={i} n={n} progress={scrollYProgress} />
@@ -107,6 +104,9 @@ export default function DestinationStack() {
           {/* gentle wash so the flags stay vivid but calm behind the white cards */}
           <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/20" />
         </div>
+        {/* soft fade into the page at the top and bottom (cheaper than masking the animated flags) */}
+        <div className="absolute inset-x-0 top-0 h-[260px] bg-gradient-to-b from-paper to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-[260px] bg-gradient-to-t from-paper to-transparent" />
       </div>
       <section ref={ref} className="container-x relative py-24">
         {destinations.map((d, i) => (

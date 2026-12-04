@@ -29,7 +29,7 @@ export default function Hero() {
 
       {/* Banner */}
       <div className="relative mx-auto flex w-full max-w-[1520px] items-center justify-center px-4 pt-4 md:flex-1 md:px-6 md:pt-2">
-        <motion.div style={{ y: bannerY }} className="relative w-full">
+        <motion.div style={{ y: bannerY }} className="relative w-full will-change-transform">
           <motion.div
             initial={{ clipPath: "inset(8% 6% 8% 6% round 28px)", scale: 1.12, opacity: 0 }}
             animate={{ clipPath: "inset(0% 0% 0% 0% round 0px)", scale: 1, opacity: 1 }}
@@ -77,7 +77,7 @@ export default function Hero() {
       </div>
 
       {/* darkens slightly as the Finland panel slides over */}
-      <motion.div aria-hidden className="pointer-events-none absolute inset-0 bg-black" style={{ opacity: shade }} />
+      <motion.div aria-hidden className="pointer-events-none absolute inset-0 bg-black will-change-[opacity]" style={{ opacity: shade }} />
     </section>
   );
 }

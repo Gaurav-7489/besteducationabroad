@@ -43,7 +43,7 @@ export default function FinlandSpotlight() {
       </div>
 
       <div className="container-x relative grid min-h-[100svh] items-center gap-12 py-20 lg:grid-cols-12 lg:gap-8">
-        <motion.div style={{ x: textX, opacity: textOpacity }} className="lg:col-span-7">
+        <motion.div style={{ x: textX, opacity: textOpacity }} className="will-change-transform lg:col-span-7">
           <span className="inline-flex items-center gap-2 rounded-full bg-white/10 py-1 pl-1 pr-3 text-xs font-medium uppercase tracking-[0.16em] ring-1 ring-white/20">
             <Flag country="Finland" round size={22} />
             Featured · Study in Finland
@@ -63,7 +63,7 @@ export default function FinlandSpotlight() {
                 viewport={{ once: true }}
                 transition={{ delay: 0.06 * i, duration: 0.5 }}
                 whileHover={{ y: -4 }}
-                className="flex items-center gap-3 rounded-2xl bg-white/[0.08] p-3 ring-1 ring-white/15 backdrop-blur-sm"
+                className="flex items-center gap-3 rounded-2xl bg-white/[0.08] p-3 ring-1 ring-white/15"
               >
                 <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#003580]">
                   <Icon className="size-5" />
@@ -94,7 +94,7 @@ export default function FinlandSpotlight() {
         <div className="relative flex justify-center lg:col-span-5">
           <motion.div
             style={{ y: posterY, rotate: posterRotate, scale: posterScale }}
-            className="relative aspect-[2/3] w-full max-w-[380px] overflow-hidden rounded-[28px] shadow-[0_50px_100px_-30px_rgba(0,0,0,0.7)] ring-4 ring-white/90"
+            className="relative aspect-[2/3] w-full max-w-[380px] overflow-hidden will-change-transform rounded-[28px] shadow-[0_50px_100px_-30px_rgba(0,0,0,0.7)] ring-4 ring-white/90"
           >
             <Image
               src="/images/finland-engineering-poster.webp"

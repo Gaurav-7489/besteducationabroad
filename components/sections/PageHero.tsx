@@ -49,7 +49,7 @@ export default function PageHero({
             transition={{ duration: 1.3, ease: [0.76, 0, 0.24, 1], delay: 0.2 }}
             className="relative mx-auto h-[46vh] max-w-[1400px] overflow-hidden rounded-[36px] sm:h-[62vh]"
           >
-            <motion.div style={{ y, scale }} className="absolute inset-0">
+            <motion.div style={{ y, scale }} className="absolute inset-0 will-change-transform">
               <Image src={image} alt="" fill priority sizes="100vw" className="object-cover" />
             </motion.div>
           </motion.div>

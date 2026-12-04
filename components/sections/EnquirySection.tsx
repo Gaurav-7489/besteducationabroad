@@ -17,7 +17,7 @@ export default function EnquirySection({ title = "Take the first step to study a
     <section ref={ref} id={id} className="container-x py-24">
       <div className="relative grid items-center gap-6 lg:grid-cols-12 lg:gap-0">
         <div className="relative z-10 min-h-80 overflow-hidden rounded-[32px] lg:col-span-5 lg:-mr-16 lg:h-[560px]">
-          <motion.div style={{ y }} className="absolute inset-[-8%_0]">
+          <motion.div style={{ y }} className="absolute inset-[-8%_0] will-change-transform">
             <Image src="/images/students-group.webp" alt="Students studying together" fill sizes="(min-width:1024px) 500px, 100vw" className="object-cover" />
           </motion.div>
           <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent" />

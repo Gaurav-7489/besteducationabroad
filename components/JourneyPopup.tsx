@@ -41,7 +41,7 @@ export default function JourneyPopup() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
         >
-          <motion.button aria-label="Close" onClick={() => setOpen(false)} className="absolute inset-0 bg-ink/50 backdrop-blur-sm" />
+          <motion.button aria-label="Close" onClick={() => setOpen(false)} className="absolute inset-0 bg-ink/60" />
           <motion.div
             role="dialog"
             aria-modal

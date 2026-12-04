@@ -79,18 +79,19 @@ export default function PageTransition() {
       {cover && (
         <motion.div key={cover.id} role="status" aria-live="polite" className="pointer-events-auto fixed inset-0 z-[100]" exit={{ opacity: 1, transition: { duration: 0.5 } }}>
           {/* leading colour */}
+          {/* Solid panels wipe with scaleY (GPU-composited) rather than clip-path, which repaints the full screen every frame. */}
           <motion.div
-            className="absolute inset-0 bg-sun"
-            initial={{ clipPath: "inset(0 0 100% 0)" }}
-            animate={{ clipPath: "inset(0 0 0% 0)", transition: { duration: 0.3, ease: sweep } }}
-            exit={{ clipPath: "inset(100% 0 0 0)", transition: { duration: 0.4, ease: sweep, delay: 0.05 } }}
+            className="absolute inset-0 bg-sun will-change-transform"
+            initial={{ scaleY: 0, originY: 0 }}
+            animate={{ scaleY: 1, originY: 0, transition: { duration: 0.3, ease: sweep } }}
+            exit={{ scaleY: 0, originY: 1, transition: { scaleY: { duration: 0.4, ease: sweep, delay: 0.05 }, originY: { duration: 0 } } }}
           />
           {/* the "hand": follows the colour down, then leads the reveal */}
           <motion.div
-            className="absolute inset-0 bg-ink"
-            initial={{ clipPath: "inset(0 0 100% 0)" }}
-            animate={{ clipPath: "inset(0 0 0% 0)", transition: { duration: 0.3, ease: sweep, delay: 0.04 } }}
-            exit={{ clipPath: "inset(100% 0 0 0)", transition: { duration: 0.4, ease: sweep } }}
+            className="absolute inset-0 bg-ink will-change-transform"
+            initial={{ scaleY: 0, originY: 0 }}
+            animate={{ scaleY: 1, originY: 0, transition: { duration: 0.3, ease: sweep, delay: 0.04 } }}
+            exit={{ scaleY: 0, originY: 1, transition: { scaleY: { duration: 0.4, ease: sweep }, originY: { duration: 0 } } }}
           />
           {/* what is loading: swept in and out by the same wipe */}
           <motion.div

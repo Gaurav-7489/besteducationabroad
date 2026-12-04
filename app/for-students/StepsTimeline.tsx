@@ -12,7 +12,7 @@ export default function StepsTimeline({ steps }: { steps: string[] }) {
   return (
     <ol ref={ref} className="relative space-y-4 pl-10">
       <span className="absolute left-[15px] top-2 h-[calc(100%-1rem)] w-0.5 bg-line" />
-      <motion.span style={{ scaleY }} className="absolute left-[15px] top-2 h-[calc(100%-1rem)] w-0.5 origin-top bg-sun-deep" />
+      <motion.span style={{ scaleY }} className="absolute left-[15px] top-2 h-[calc(100%-1rem)] w-0.5 origin-top bg-sun-deep will-change-transform" />
       {steps.map((s, i) => (
         <motion.li
           key={s}
@@ -20,7 +20,7 @@ export default function StepsTimeline({ steps }: { steps: string[] }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="group relative rounded-[24px] bg-white p-6 ring-1 ring-line transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_40px_-24px_rgba(13,13,15,0.35)]"
+          className="group relative rounded-[24px] bg-white p-6 ring-1 ring-line transition-[transform,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-[0_20px_40px_-24px_rgba(13,13,15,0.35)]"
         >
           <span className="absolute -left-10 top-6 inline-flex size-8 items-center justify-center rounded-full bg-paper font-display text-xs font-bold ring-2 ring-sun-deep transition-colors duration-300 group-hover:bg-sun">
             {i + 1}

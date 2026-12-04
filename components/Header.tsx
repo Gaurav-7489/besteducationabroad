@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { Mail, Phone } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLenis } from "lenis/react";
 import clsx from "clsx";
 import { contact, nav, socials } from "@/lib/site";
@@ -48,11 +48,16 @@ export default function Header() {
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
+  const scrolledRef = useRef(false);
+  const hiddenRef = useRef(false);
 
   useMotionValueEvent(scrollY, "change", (v) => {
     const prev = scrollY.getPrevious() ?? 0;
-    setScrolled(v > 40);
-    setHidden(v > 400 && v > prev && !open);
+    const nextScrolled = v > 40;
+    const nextHidden = v > 400 && v > prev && !open;
+    // Only touch React state when something actually flips, not on every scroll frame.
+    if (nextScrolled !== scrolledRef.current) setScrolled((scrolledRef.current = nextScrolled));
+    if (nextHidden !== hiddenRef.current) setHidden((hiddenRef.current = nextHidden));
   });
 
   useEffect(() => setOpen(false), [pathname]);
@@ -87,12 +92,12 @@ export default function Header() {
       <motion.header
         animate={{ y: hidden ? -110 : 0 }}
         transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-        className="sticky top-0 z-40 px-3 pt-3"
+        className="sticky top-0 z-40 px-3 pt-3 will-change-transform"
       >
         <div
           className={clsx(
-            "mx-auto flex h-[72px] max-w-[1320px] items-center justify-between rounded-full pl-2 pr-2 transition-all duration-500 ease-out-expo",
-            scrolled || open ? "bg-paper/80 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.18)] ring-1 ring-line backdrop-blur-xl" : "bg-transparent",
+            "mx-auto flex h-[72px] max-w-[1320px] items-center justify-between rounded-full pl-2 pr-2 transition-[background-color,box-shadow] duration-500 ease-out-expo",
+            scrolled || open ? "bg-paper/95 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.18)] ring-1 ring-line" : "bg-transparent",
           )}
         >
           <Link href="/" className="flex items-center gap-3 rounded-full pr-3" aria-label="Best Education Abroad home">

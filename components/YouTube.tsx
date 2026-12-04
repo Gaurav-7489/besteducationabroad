@@ -44,7 +44,7 @@ export default function YouTube({ id, title }: { id: string; title: string }) {
         href={`${socials.youtube}?sub_confirmation=1`}
         target="_blank"
         rel="noreferrer"
-        className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1.5 text-xs font-medium text-ink backdrop-blur transition hover:bg-white"
+        className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-xs font-medium text-ink transition hover:bg-white"
       >
         <YoutubeLogo className="size-4" /> Subscribe
       </a>

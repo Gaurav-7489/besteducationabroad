@@ -74,7 +74,7 @@ export default function PickerSheet({
     <AnimatePresence>
       {open && (
         <motion.div className="fixed inset-0 z-[90] flex items-end justify-center sm:items-center sm:p-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-          <motion.button aria-label="Close" onClick={close} className="absolute inset-0 bg-ink/45 backdrop-blur-sm" />
+          <motion.button aria-label="Close" onClick={close} className="absolute inset-0 bg-ink/55" />
           <motion.div
             role="dialog"
             aria-modal

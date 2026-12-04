@@ -80,7 +80,7 @@ export default function Programmes() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="absolute inset-0 bg-ink/60 backdrop-blur-sm"
+              className="absolute inset-0 bg-ink/70"
             />
             <motion.div
               layoutId={`prog-${active}`}

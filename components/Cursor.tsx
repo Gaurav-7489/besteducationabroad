@@ -1,14 +1,15 @@
 "use client";
 
 import { motion, useMotionValue, useSpring } from "motion/react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const INTERACTIVE = "a, button, [role='option'], [role='tab'], summary, label:has(input[type='radio'])";
 const TEXT = "input:not([type='radio']):not([type='checkbox']):not([type='submit']), textarea, select, [contenteditable='true']";
 
 /**
- * Mouse-only aeroplane cursor. The plane points the way you move and inverts
- * whatever is under it (mix-blend-mode: difference) so it always contrasts.
+ * Mouse-only aeroplane cursor. The plane points the way you move; it is drawn
+ * dark with a light outline so it reads on any background (a blend mode would
+ * force the browser to re-composite the whole page on every frame).
  * Over links and buttons it gets a ring; on press it tilts. Over text fields
  * it hides so the normal text cursor shows. Touch devices keep their default.
  */
@@ -17,6 +18,8 @@ export default function Cursor() {
   const [state, setState] = useState<"default" | "hover" | "text">("default");
   const [down, setDown] = useState(false);
   const [visible, setVisible] = useState(false);
+  // Mirrors of the state above so pointer events only re-render React when something changes.
+  const live = useRef({ state: "default" as "default" | "hover" | "text", visible: false });
 
   const x = useMotionValue(-100);
   const y = useMotionValue(-100);
@@ -32,12 +35,13 @@ export default function Cursor() {
 
     let angle = -45;
     let last = { x: -100, y: -100 };
+    let lastTarget: HTMLElement | null = null;
 
     const move = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
       x.set(e.clientX);
       y.set(e.clientY);
-      setVisible(true);
+      if (!live.current.visible) setVisible((live.current.visible = true));
 
       // Turn towards the direction of travel, the shorter way round.
       const dx = e.clientX - last.x;
@@ -51,15 +55,23 @@ export default function Cursor() {
         last = { x: e.clientX, y: e.clientY };
       }
 
+      // Only re-check what's under the pointer when the target element changes.
       const t = e.target as HTMLElement;
-      setState(t.closest?.(TEXT) ? "text" : t.closest?.(INTERACTIVE) ? "hover" : "default");
+      if (t !== lastTarget) {
+        lastTarget = t;
+        const next = t.closest?.(TEXT) ? "text" : t.closest?.(INTERACTIVE) ? "hover" : "default";
+        if (next !== live.current.state) setState((live.current.state = next));
+      }
+    };
+    const hide = () => {
+      if (live.current.visible) setVisible((live.current.visible = false));
     };
     const leave = (e: MouseEvent) => {
-      if (!e.relatedTarget) setVisible(false); // left the window or entered an iframe
+      if (!e.relatedTarget) hide(); // left the window or entered an iframe
     };
     const press = () => setDown(true);
     const release = () => setDown(false);
-    const blur = () => setVisible(false);
+    const blur = hide;
 
     window.addEventListener("pointermove", move, { passive: true });
     document.addEventListener("mouseout", leave);
@@ -83,14 +95,14 @@ export default function Cursor() {
   return (
     <motion.div
       aria-hidden
-      className="pointer-events-none fixed left-0 top-0 z-[200] text-white mix-blend-difference"
+      className="pointer-events-none fixed left-0 top-0 z-[200] text-ink will-change-transform"
       style={{ x: sx, y: sy }}
       animate={{ opacity: show ? 1 : 0 }}
       transition={{ duration: 0.15 }}
     >
       {/* ring over interactive elements */}
       <motion.span
-        className="absolute left-0 top-0 block size-12 rounded-full border-2 border-current"
+        className="absolute left-0 top-0 block size-12 rounded-full border-2 border-current shadow-[0_0_0_1.5px_rgba(255,255,255,0.9),inset_0_0_0_1.5px_rgba(255,255,255,0.9)]"
         style={{ translateX: "-50%", translateY: "-50%" }}
         animate={{ scale: state === "hover" ? (down ? 0.85 : 1) : 0.3, opacity: state === "hover" ? 1 : 0 }}
         transition={{ type: "spring", stiffness: 420, damping: 26 }}
@@ -101,6 +113,11 @@ export default function Cursor() {
           viewBox="0 0 24 24"
           className="block size-9"
           fill="currentColor"
+          stroke="#fff"
+          strokeWidth={1.4}
+          strokeLinejoin="round"
+          paintOrder="stroke"
+          overflow="visible"
           animate={{ scale: down ? 0.8 : state === "hover" ? 1.1 : 1, rotateX: down ? 35 : 0 }}
           transition={{ type: "spring", stiffness: 500, damping: 24 }}
         >
