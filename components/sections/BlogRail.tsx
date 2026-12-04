@@ -32,7 +32,7 @@ export default function BlogRail() {
               {d < 0 ? <ArrowLeft className="size-5" /> : <ArrowRight className="size-5" />}
             </motion.button>
           ))}
-          <Button href="/blogs" variant="outline" className="ml-2">All articles</Button>
+          <Button href="/blogs" variant="outline" className="ml-2 shrink-0 whitespace-nowrap">All articles</Button>
         </div>
       </div>
       <div

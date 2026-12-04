@@ -15,8 +15,8 @@ export default function EnquirySection({ title = "Take the first step to study a
 
   return (
     <section ref={ref} id={id} className="container-x py-16 md:py-24">
-      <div className="relative grid items-center gap-6 lg:grid-cols-12 lg:gap-0">
-        <div className="relative z-10 min-h-80 overflow-hidden rounded-[32px] lg:col-span-5 lg:-mr-16 lg:h-[560px]">
+      <div className="relative grid items-center gap-6 xl:grid-cols-12 xl:gap-0">
+        <div className="relative z-10 min-h-80 overflow-hidden md:min-h-96 rounded-[32px] xl:col-span-5 xl:-mr-16 xl:h-[560px]">
           <motion.div style={{ y }} className="absolute inset-[-8%_0] will-change-transform">
             <Image src="/images/students-group.webp" alt="Students studying together" fill sizes="(min-width:1024px) 500px, 100vw" className="object-cover" />
           </motion.div>
@@ -30,7 +30,7 @@ export default function EnquirySection({ title = "Take the first step to study a
             </a>
           </div>
         </div>
-        <div className="rounded-[36px] bg-white p-7 ring-1 ring-line sm:p-12 lg:col-span-7 lg:pl-28">
+        <div className="rounded-[36px] bg-white p-7 ring-1 ring-line sm:p-12 xl:col-span-7 xl:pl-28">
                     <SplitHeading text={title} className="mb-8 mt-3 text-3xl font-bold leading-tight sm:text-5xl" />
           <EnquiryForm />
         </div>

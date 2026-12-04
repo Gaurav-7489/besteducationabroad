@@ -126,8 +126,8 @@ html[data-intro="done"] .preloader { display: none; }
 [data-floating] { transition: opacity 0.25s ease, visibility 0.25s, translate 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
 /* !important: the buttons' entrance animations set opacity inline */
 html.lenis-stopped [data-floating] { opacity: 0 !important; visibility: hidden; pointer-events: none; }
-/* Phones: out of the way while scrolling down, back on scroll up (see FloatingActions) */
-@media (width < 768px) {
+/* Phones and touch tablets: out of the way while scrolling down, back on scroll up (see FloatingActions) */
+@media (width < 1024px), (hover: none) {
   html.floating-away [data-floating] { opacity: 0 !important; visibility: hidden; pointer-events: none; translate: 0 24px; }
 }
 

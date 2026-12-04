@@ -23,7 +23,7 @@ export default function Hero() {
   const shade = useTransform(scrollYProgress, [0, 1], [0, 0.35]);
 
   return (
-    <section ref={ref} className="relative -mt-[84px] flex flex-col overflow-hidden pt-[84px] md:min-h-[100svh] lg:min-h-[calc(100svh-40px)]" style={{ backgroundColor: BANNER_BG }}>
+    <section ref={ref} className="relative -mt-[84px] flex flex-col overflow-hidden pt-[84px] md:landscape:min-h-[100svh] lg:landscape:min-h-[calc(100svh-40px)]" style={{ backgroundColor: BANNER_BG }}>
       {/* The banner's headline is part of the image, so give the page a real heading for search engines and screen readers. */}
       <h1 className="sr-only">Best Education Abroad, official university partner: your dream university abroad starts here</h1>
 
@@ -50,7 +50,7 @@ export default function Hero() {
       </div>
 
       {/* Intro + actions */}
-      <div className="container-x relative pb-8 pt-2">
+      <div className="container-x relative pb-8 pt-2 md:pb-24">
         <div className="grid items-end gap-6 border-t border-ink/10 pt-6 lg:grid-cols-12">
           <motion.p
             initial={{ opacity: 0, y: 30 }}

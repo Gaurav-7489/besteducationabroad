@@ -28,9 +28,9 @@ export default function Services() {
   return (
     <>
       <section className="container-x py-16 md:py-24">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
           <SplitHeading text="For Profile Assessment & Guidance" className="max-w-2xl text-4xl font-bold sm:text-5xl" />
-          <Button href="/contact-us" size="lg">Book a Consultation for complete guidance</Button>
+          <Button href="/contact-us" size="lg" className="lg:shrink-0 lg:whitespace-nowrap">Book a Consultation for complete guidance</Button>
         </div>
         <ol className="mt-12 grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
           {destinationServices.map((s, i) => {

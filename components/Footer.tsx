@@ -18,18 +18,18 @@ export default function Footer() {
           <h2 className="max-w-3xl text-4xl font-bold leading-[1.02] sm:text-6xl">
             Building futures through informed educational choices.
           </h2>
-          <div className="flex flex-wrap gap-3">
-            <Button href="/contact-us" variant="sun" size="lg">
+          <div className="flex shrink-0 flex-wrap gap-3">
+            <Button href="/contact-us" variant="sun" size="lg" className="whitespace-nowrap">
               Talk to a counsellor
             </Button>
-            <Button href={contact.whatsapp} variant="outline-light" size="lg">
+            <Button href={contact.whatsapp} variant="outline-light" size="lg" className="whitespace-nowrap">
               WhatsApp us
             </Button>
           </div>
         </div>
 
-        <div className="grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-12">
-          <div className="lg:col-span-4">
+        <div className="grid gap-12 py-16 md:grid-cols-2 xl:grid-cols-12">
+          <div className="xl:col-span-4">
             <div className="flex items-center gap-3">
               <span className="relative block size-14 overflow-hidden rounded-full">
                 <Image src="/images/logo-sm.png" alt="Best Education Abroad logo" fill unoptimized className="object-cover" />
@@ -42,7 +42,7 @@ export default function Footer() {
             <Socials className="-ml-2 mt-5 text-paper" />
           </div>
 
-          <div className="lg:col-span-2">
+          <div className="xl:col-span-2">
             <h3 className="mb-4 text-xs uppercase tracking-[0.18em] text-white/40">Quick links</h3>
             <ul className="space-y-0.5">
               {nav.map((n) => (
@@ -56,7 +56,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div className="lg:col-span-3">
+          <div className="xl:col-span-3">
             <h3 className="mb-4 text-xs uppercase tracking-[0.18em] text-white/40">Contact</h3>
             <ul className="space-y-2.5 text-white/80">
               <li>{contact.address}</li>
@@ -67,7 +67,7 @@ export default function Footer() {
                 <a href={`mailto:${contact.email}`} className="inline-flex min-h-10 items-center break-all hover:text-sun">{contact.email}</a>
               </li>
             </ul>
-            <div className="mt-6 inline-flex items-center gap-2 rounded-full bg-white/5 px-4 py-2 text-sm ring-1 ring-white/10">
+            <div className="mt-6 inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-white/5 px-4 py-2 text-sm ring-1 ring-white/10">
               <span className="flex">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <motion.span key={i} initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: i * 0.08, type: "spring", stiffness: 300 }}>
@@ -79,7 +79,7 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="lg:col-span-3">
+          <div className="xl:col-span-3">
             <h3 className="mb-4 text-xs uppercase tracking-[0.18em] text-white/40">Newsletter</h3>
             <p className="mb-4 text-sm text-white/60">Get intake and scholarship updates by email.</p>
             <EmailOtpForm source="footer" dark />
@@ -89,7 +89,7 @@ export default function Footer() {
 
 
       <div className="relative z-10 border-t border-white/10">
-        <div className="container-x flex flex-col gap-2 pb-28 pt-6 sm:pb-6 text-xs text-white/40 sm:flex-row sm:justify-between">
+        <div className="container-x flex flex-col gap-2 pb-24 pt-6 text-xs text-white/40 sm:flex-row sm:justify-between">
           <span>© {new Date().getFullYear()} Best Education Abroad. MSME Certified · GSTIN Compliant Enterprise.</span>
           <span>Gurugram, Haryana, India</span>
         </div>
