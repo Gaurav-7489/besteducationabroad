@@ -46,9 +46,15 @@ function PartnerCard({ u, i }: { u: University; i: number }) {
       <span className="absolute right-4 top-4 inline-flex items-center gap-1 rounded-full bg-sun px-2.5 py-1 text-[11px] font-semibold text-ink">
         <BadgeCheck className="size-3.5" /> Official partner
       </span>
-      <div className="flex h-20 w-28 items-center">
+      <motion.div
+        initial={{ opacity: 0, scale: 0.7 }}
+        whileInView={{ opacity: 1, scale: 1 }}
+        viewport={{ once: true }}
+        transition={{ type: "spring", stiffness: 220, damping: 18, delay: 0.15 + (i % 4) * 0.06 }}
+        className="flex h-20 w-28 origin-left items-center"
+      >
         <Logo u={u} size={110} />
-      </div>
+      </motion.div>
       <div>
         <h4 className="font-display text-xl font-bold leading-snug">{u.name}</h4>
         {u.note && <p className="mt-1 text-sm text-muted">{u.note}</p>}
@@ -60,19 +66,20 @@ function PartnerCard({ u, i }: { u: University; i: number }) {
 function Chip({ u, i }: { u: University; i: number }) {
   return (
     <motion.li
-      initial={{ opacity: 0, scale: 0.9 }}
-      whileInView={{ opacity: 1, scale: 1 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5, delay: (i % 5) * 0.05 }}
+      initial={{ opacity: 0, x: -24 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true, margin: "-30px" }}
+      transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1], delay: (i % 5) * 0.06 }}
       whileHover={{ y: -4 }}
-      className="group flex max-w-full items-center gap-3 rounded-full bg-white py-2 pl-2 pr-5 ring-1 ring-line"
+      // Phones: a full-width row with a bigger logo and the full name/course (no cut-off text).
+      className="group flex w-full items-center gap-3 rounded-[22px] bg-white py-2.5 pl-2.5 pr-4 ring-1 ring-line sm:w-auto sm:max-w-full sm:rounded-full sm:py-2 sm:pl-2 sm:pr-5"
     >
-      <span className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-paper p-1.5">
-        <Logo u={u} size={44} />
+      <span className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-paper p-1.5 sm:size-12 sm:rounded-full">
+        <Logo u={u} size={52} />
       </span>
       <span className="min-w-0">
-        <span className="block truncate font-display font-bold">{u.name}</span>
-        {u.note && <span className="block truncate text-xs text-muted">{u.note}</span>}
+        <span className="block font-display font-bold leading-snug sm:truncate">{u.name}</span>
+        {u.note && <span className="mt-0.5 block text-[13px] leading-snug text-muted sm:truncate sm:text-xs">{u.note}</span>}
       </span>
     </motion.li>
   );
@@ -106,7 +113,13 @@ export default function Universities() {
             >
               <div className="min-w-0 lg:col-span-4">
                 <div className="lg:sticky lg:top-28">
-                  <motion.div className="inline-block overflow-hidden rounded-xl shadow-lg ring-4 ring-white">
+                  <motion.div
+                    initial={{ opacity: 0, rotate: -10, scale: 0.6 }}
+                    whileInView={{ opacity: 1, rotate: 0, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ type: "spring", stiffness: 200, damping: 14 }}
+                    className="inline-block overflow-hidden rounded-xl shadow-lg ring-4 ring-white"
+                  >
                     <Flag country={country} size={72} className="!rounded-none !shadow-none" />
                   </motion.div>
                   <h3 className="mt-5 text-4xl font-bold sm:text-5xl">{country}</h3>

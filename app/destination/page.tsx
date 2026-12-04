@@ -22,7 +22,7 @@ export default function Destination() {
       >
         <Button href="#enquire" size="lg">Help me choose</Button>
       </PageHero>
-      <VideoBand src="/videos/student-university.mp4" poster="/videos/student-university-poster.jpg" label="A student studying at a university library" className="pt-16 md:pt-24" />
+      <VideoBand src="/videos/student-university.mp4" poster="/videos/student-university-poster.jpg" label="A student studying at a university library" tall className="pt-16 md:pt-24" />
       <DestinationStack />
       <Services />
       <ConsultationCTA />

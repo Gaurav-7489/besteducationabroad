@@ -31,7 +31,7 @@ export default function ForStudents() {
         <Button href="/destination" variant="outline" size="lg">Explore destinations</Button>
       </PageHero>
 
-      <VideoBand src="/videos/students-walking.mp4" poster="/videos/students-walking-poster.jpg" label="International students on a university campus" className="pt-16 md:pt-24" />
+      <VideoBand src="/videos/students-walking.mp4" poster="/videos/students-walking-poster.jpg" label="International students on a university campus" tall className="pt-16 md:pt-24" />
 
       <section className="container-x pt-16 md:pt-24">
         <div className="grid gap-10 rounded-[36px] bg-white p-8 ring-1 ring-line sm:p-12 lg:grid-cols-12">
@@ -55,8 +55,9 @@ export default function ForStudents() {
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
             <SplitHeading text="How we help" className="mt-3 text-4xl font-bold leading-[1.05] sm:text-5xl" />
-            <Reveal className="mt-8">
-              <YouTube id={videos.students} title="Study abroad with BEA" />
+            {/* Phones: edge to edge across the screen */}
+            <Reveal className="-mx-5 mt-8 sm:mx-0">
+              <YouTube id={videos.students} title="Study abroad with BEA" bleed />
             </Reveal>
           </div>
           <div className="lg:col-span-7">

@@ -1,11 +1,8 @@
-"use client";
-
-import { motion } from "motion/react";
-
+/**
+ * Each page fades up as it arrives. Plain CSS (see .page-in in globals.css) so
+ * it runs on the compositor and never waits for JavaScript: the page is
+ * visible as soon as the HTML is, even on a slow phone.
+ */
 export default function Template({ children }: { children: React.ReactNode }) {
-  return (
-    <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>
-      {children}
-    </motion.div>
-  );
+  return <div className="page-in">{children}</div>;
 }

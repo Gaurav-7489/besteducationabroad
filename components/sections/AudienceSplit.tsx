@@ -58,7 +58,7 @@ export default function AudienceSplit() {
 
       <div className="grid items-start gap-5 lg:grid-cols-12">
         <Reveal className="min-w-0 lg:col-span-7">
-          <div className="relative isolate h-full overflow-hidden rounded-[32px] bg-ink p-7 text-paper sm:p-10">
+          <div className="relative isolate h-full overflow-hidden rounded-[32px] bg-ink p-5 pt-7 text-paper sm:p-10">
             <FlagBackdrop from="fi" to="in" overlay="rgba(13,13,15,0.58)" />
             <div className="relative flex flex-wrap items-center justify-between gap-3">
               <p className="text-xs uppercase tracking-[0.2em] text-sun">For universities</p>
@@ -83,14 +83,15 @@ export default function AudienceSplit() {
             <div className="mt-9">
               <Button href="/go-global" variant="sun">Partner with BEA</Button>
             </div>
-            <div className="mt-10">
-              <YouTube id={videos.universities} title="BEA for universities" />
+            {/* Phones: the player runs to the card's edges, so it is as wide as it can be. */}
+            <div className="-mx-5 -mb-5 mt-8 sm:mx-0 sm:mb-0 sm:mt-10">
+              <YouTube id={videos.universities} title="BEA for universities" bleed />
             </div>
           </div>
         </Reveal>
 
         <Reveal delay={0.1} className="relative min-w-0 lg:col-span-5 lg:mt-16">
-          <div className="relative isolate h-full overflow-hidden rounded-[32px] bg-paper-2 p-7 ring-1 ring-line sm:p-10">
+          <div className="relative isolate h-full overflow-hidden rounded-[32px] bg-paper-2 p-5 pt-7 ring-1 ring-line sm:p-10">
             <FlagBackdrop from="in" to="fi" overlay="rgba(239,236,227,0.7)" />
             <div className="relative flex flex-wrap items-center justify-between gap-3">
               <p className="text-xs uppercase tracking-[0.2em] text-leaf">For students & parents</p>
@@ -115,8 +116,9 @@ export default function AudienceSplit() {
             <div className="mt-9">
               <Button href="/contact-us">Get your eligibility assessment</Button>
             </div>
-            <div className="mt-10">
-              <YouTube id={videos.students} title="BEA for students" />
+            {/* Phones: the player runs to the card's edges, so it is as wide as it can be. */}
+            <div className="-mx-5 -mb-5 mt-8 sm:mx-0 sm:mb-0 sm:mt-10">
+              <YouTube id={videos.students} title="BEA for students" bleed />
             </div>
           </div>
         </Reveal>

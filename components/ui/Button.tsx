@@ -27,13 +27,15 @@ type Props = {
   external?: boolean;
   size?: "md" | "lg";
   disabled?: boolean;
+  /** Stretch to the full width of its column on phones. */
+  mobileFull?: boolean;
 };
 
 /**
  * Magnetic pill button: drifts toward the cursor, fills from the entry point,
  * arrow slides through on hover, compresses on press.
  */
-export function Button({ children, href, onClick, variant = "dark", className, icon, type = "button", external, size = "md", disabled }: Props) {
+export function Button({ children, href, onClick, variant = "dark", className, icon, type = "button", external, size = "md", disabled, mobileFull }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -111,6 +113,7 @@ export function Button({ children, href, onClick, variant = "dark", className, i
     icon === false && (size === "lg" ? "pr-7" : "pr-5"),
     s.base,
     disabled && "pointer-events-none opacity-60",
+    mobileFull && "max-sm:w-full",
   );
 
   return (
@@ -123,7 +126,7 @@ export function Button({ children, href, onClick, variant = "dark", className, i
       onPointerDown={down}
       whileTap={{ scale: 0.95 }}
       transition={{ type: "spring", stiffness: 400, damping: 20 }}
-      className={clsx("inline-block", className)}
+      className={clsx("inline-block", mobileFull && "max-sm:block", className)}
     >
       {href ? (
         external || href.startsWith("http") || href.startsWith("tel:") || href.startsWith("mailto:") ? (

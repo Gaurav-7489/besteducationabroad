@@ -56,7 +56,7 @@ function WorldMap({ active }: { active: string }) {
                 d={arc(p)}
                 fill="none"
                 stroke="var(--color-sun-deep)"
-                strokeWidth={0.35}
+                strokeWidth={0.45}
                 strokeDasharray="1.2 1"
                 strokeLinecap="round"
                 initial={{ pathLength: 0, opacity: 0 }}
@@ -70,7 +70,7 @@ function WorldMap({ active }: { active: string }) {
         {/* India: starting point */}
         <span className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${(india.x / VB.w) * 100}%`, top: `${(india.y / VB.h) * 100}%` }}>
           <span className="absolute inset-0 -m-1 animate-ping rounded-full bg-sun/50 [animation-duration:2.4s] sm:-m-2" />
-          <Flag country="India" round size={22} className="relative size-3.5 ring-2 ring-sun sm:size-[22px]" />
+          <Flag country="India" round size={22} className="relative size-5 ring-2 ring-sun sm:size-[22px]" />
           <span className="absolute left-1/2 top-full mt-1 -translate-x-1/2 whitespace-nowrap rounded-full bg-ink px-2 py-0.5 text-[10px] font-bold text-paper">India</span>
         </span>
         {all.map((p) => {
@@ -83,7 +83,7 @@ function WorldMap({ active }: { active: string }) {
               animate={{ scale: on ? 1.25 : 0.85, opacity: on ? 1 : 0.55 }}
               transition={{ type: "spring", stiffness: 260, damping: 18 }}
             >
-              <Flag country={p.flag} round size={22} className="size-3.5 ring-1 ring-white sm:size-[22px] sm:ring-2" />
+              <Flag country={p.flag} round size={22} className="size-5 ring-1 ring-white sm:size-[22px] sm:ring-2" />
               <AnimatePresence>
                 {on && (
                   <motion.span
@@ -144,7 +144,14 @@ export default function DestinationsStrip() {
             const count = universities.filter((u) => u.country === d.country).length;
             const on = i === active;
             return (
-              <Reveal key={d.slug} delay={i * 0.06} className={spans[i]}>
+              <motion.div
+                key={d.slug}
+                initial={{ opacity: 0, scale: 0.86, y: 30 }}
+                whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: (i % 3) * 0.08 }}
+                className={spans[i]}
+              >
                 <Link
                   href={`/destination#${d.slug}`}
                   onMouseEnter={() => {
@@ -157,7 +164,7 @@ export default function DestinationsStrip() {
                     on ? "-translate-y-1 ring-4" : "ring-0",
                   )}
                 >
-                  <Image src={d.image} alt="" fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover opacity-80 transition duration-[1.2s] ease-out-expo group-hover:scale-110 group-hover:opacity-100" />
+                  <Image src={d.image} alt="" fill sizes="(min-width:768px) 50vw, 100vw" className={clsx("object-cover transition duration-[1.2s] ease-out-expo group-hover:scale-110 group-hover:opacity-100", on ? "scale-110 opacity-100" : "opacity-80")} />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent" />
                   <div className="absolute left-4 top-4 flex gap-1.5">
                     {d.flags.map((f) => (
@@ -168,11 +175,11 @@ export default function DestinationsStrip() {
                     <h3 className={i === 0 ? "font-display text-4xl font-bold sm:text-5xl" : "font-display text-xl font-bold"}>{d.country}</h3>
                     {count > 0 && <p className="text-xs text-white/70">{count} universit{count === 1 ? "y" : "ies"}</p>}
                   </div>
-                  <span className="absolute bottom-4 right-4 inline-flex size-9 translate-y-2 items-center justify-center rounded-full bg-sun text-ink opacity-0 transition-all duration-500 ease-out-expo group-hover:translate-y-0 group-hover:opacity-100">
+                  <span className={`absolute bottom-4 right-4 inline-flex size-9 translate-y-2 items-center justify-center rounded-full bg-sun text-ink transition-all duration-500 ease-out-expo group-hover:translate-y-0 group-hover:opacity-100 ${on ? "translate-y-0 opacity-100" : "opacity-0"}`}>
                     <ArrowUpRight className="size-4" />
                   </span>
                 </Link>
-              </Reveal>
+              </motion.div>
             );
           })}
         </div>

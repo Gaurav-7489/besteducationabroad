@@ -8,55 +8,92 @@ import { destinations, universities } from "@/lib/site";
 import { Button } from "@/components/ui/Button";
 import Flag from "@/components/Flag";
 
+const ease = [0.16, 1, 0.3, 1] as const;
+
 function Card({ d, i, total, progress }: { d: (typeof destinations)[number]; i: number; total: number; progress: MotionValue<number> }) {
   const start = i / total;
   const scale = useTransform(progress, [start, 1], [1, 1 - (total - i) * 0.035]);
+  // Cards that have been covered dim a little, so the stack reads as a pile.
+  const dim = useTransform(progress, [Math.min(1, (i + 1) / total), 1], [0, i === total - 1 ? 0 : 0.18]);
+  const imgScale = useTransform(progress, [Math.max(0, (i - 1) / total), start], [1.18, 1]);
   const unis = universities.filter((u) => u.country === d.country);
 
   return (
-    // Phones: each card is a normal block that scrolls with the page (no inner scrollbar,
-    // so the button is always reachable). From md up the cards stack and stick as before.
-    <div id={d.slug} className="flex items-start md:sticky md:top-24 md:h-[calc(100dvh-7rem)] md:min-h-[560px]" style={{ paddingTop: i * 18 }}>
+    // A stacked card collection on every screen: each card sticks below the header
+    // and the next one slides up over it. On phones the card is compact so all of it
+    // (including the button) fits on screen; on very short screens (landscape phones)
+    // the cards simply scroll, so nothing is ever cut off.
+    <div
+      id={d.slug}
+      className="flex scroll-mt-24 items-start pb-4 [@media(min-height:600px)]:sticky [@media(min-height:600px)]:top-[76px] md:pb-0 md:[@media(min-height:600px)]:top-24 md:h-[calc(100dvh-7rem)] md:min-h-[560px]"
+      style={{ paddingTop: `calc(${i} * var(--stack-step))` }}
+    >
       <motion.article
         style={{ scale }}
-        className="relative grid w-full origin-top overflow-hidden will-change-transform rounded-[36px] bg-white shadow-[0_-20px_60px_-30px_rgba(13,13,15,0.35)] ring-1 ring-line md:h-full md:grid-cols-2"
+        initial={{ opacity: 0, y: 60 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.8, ease }}
+        className="relative grid w-full grid-cols-1 origin-top overflow-hidden rounded-[28px] bg-white shadow-[0_-20px_60px_-30px_rgba(13,13,15,0.35)] ring-1 ring-line md:h-full md:grid-cols-2 md:rounded-[36px]"
       >
-        <div className="relative min-h-48 overflow-hidden">
-          <Image src={d.image} alt="" fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />
+        <div className="relative h-[clamp(130px,21svh,190px)] overflow-hidden md:h-auto md:min-h-48">
+          <motion.div style={{ scale: imgScale }} className="absolute inset-0">
+            <Image src={d.image} alt="" fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />
+          </motion.div>
           <div className="absolute inset-0 bg-gradient-to-t from-ink/60 to-transparent" />
-          <div className="absolute bottom-6 left-6 flex gap-3">
-            {d.flags.map((f) => (
-              <motion.span key={f} className="block overflow-hidden rounded-lg shadow-xl ring-2 ring-white/80">
-                <Flag country={f} size={54} className="!rounded-none !shadow-none" />
+          <div className="absolute bottom-4 left-5 flex gap-3 md:bottom-6 md:left-6">
+            {d.flags.map((f, k) => (
+              <motion.span
+                key={f}
+                initial={{ opacity: 0, scale: 0.4, rotate: -12 }}
+                whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+                viewport={{ once: true }}
+                transition={{ type: "spring", stiffness: 260, damping: 16, delay: 0.25 + k * 0.1 }}
+                className="block overflow-hidden rounded-lg shadow-xl ring-2 ring-white/80"
+              >
+                <Flag country={f} size={54} className="!h-9 !w-12 !rounded-none !shadow-none md:!h-[54px] md:!w-[72px]" />
               </motion.span>
             ))}
           </div>
+          <span className="absolute right-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-bold tabular-nums text-ink md:hidden">
+            {String(i + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+          </span>
         </div>
-        <div className="flex flex-col p-7 sm:p-10 md:overflow-auto">
-          <h2 className="flex items-center gap-3 text-4xl font-bold sm:text-5xl">{d.country}</h2>
-          <p className="mt-3 text-lg text-muted">{d.tagline}</p>
-          <ul className="mt-6 space-y-2">
-            {d.highlights.map((h) => (
-              <li key={h} className="flex items-start gap-3">
-                <Check className="mt-1 size-4 shrink-0 text-leaf" />
+        <div className="flex min-w-0 flex-col p-5 sm:p-10 md:overflow-auto">
+          <h2 className="flex items-center gap-3 text-[2rem] font-bold sm:text-5xl">{d.country}</h2>
+          <p className="mt-2 text-[15px] leading-snug text-muted sm:mt-3 sm:text-lg">{d.tagline}</p>
+          <ul className="mt-4 space-y-1.5 text-[15px] leading-snug sm:mt-6 sm:space-y-2 sm:text-base">
+            {d.highlights.map((h, k) => (
+              <motion.li
+                key={h}
+                initial={{ opacity: 0, x: -14 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, ease, delay: 0.15 + k * 0.06 }}
+                className="flex items-start gap-2.5 sm:gap-3"
+              >
+                <Check className="mt-0.5 size-4 shrink-0 text-leaf sm:mt-1" />
                 {h}
-              </li>
+              </motion.li>
             ))}
           </ul>
           {unis.length > 0 && (
-            <div className="mt-6 flex flex-wrap gap-2">
+            // Phones: one swipeable row. Larger screens: wrap.
+            <div className="-mx-5 mt-4 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:mt-6 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
               {unis.map((u) => (
-                <span key={u.name} className="inline-flex items-center gap-1 rounded-full bg-paper px-3 py-1.5 text-sm ring-1 ring-line">
+                <span key={u.name} className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-paper px-3 py-1.5 text-sm ring-1 ring-line">
                   {u.official && <BadgeCheck className="size-3.5 text-leaf" />}
                   {u.name}
                 </span>
               ))}
             </div>
           )}
-          <div className="mt-auto pt-8">
-            <Button href="#enquire">Plan {d.country === "Europe & USA" ? "my options" : `${d.country}`}</Button>
+          <div className="mt-auto pt-5 sm:pt-8">
+            <Button href="#enquire" mobileFull>Plan {d.country === "Europe & USA" ? "my options" : `${d.country}`}</Button>
           </div>
         </div>
+        {/* darkens once the next card covers this one */}
+        <motion.div aria-hidden className="pointer-events-none absolute inset-0 bg-ink" style={{ opacity: dim }} />
       </motion.article>
     </div>
   );
@@ -110,7 +147,7 @@ export default function DestinationStack() {
         <div className="absolute inset-x-0 top-0 h-[260px] bg-gradient-to-b from-paper to-transparent" />
         <div className="absolute inset-x-0 bottom-0 h-[260px] bg-gradient-to-t from-paper to-transparent" />
       </div>
-      <section ref={ref} className="container-x relative py-16 md:py-24">
+      <section ref={ref} className="container-x relative py-16 [--stack-step:10px] md:py-24 md:[--stack-step:18px]">
         {destinations.map((d, i) => (
           <Card key={d.slug} d={d} i={i} total={n} progress={scrollYProgress} />
         ))}

@@ -1,15 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { Suspense } from "react";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingActions from "@/components/FloatingActions";
-import JourneyPopup from "@/components/JourneyPopup";
 import PageTransition from "@/components/PageTransition";
-import SoundEffects from "@/components/SoundEffects";
-import Cursor from "@/components/Cursor";
-import Assistant from "@/components/Assistant";
+import LazyWidgets from "@/components/LazyWidgets";
 
 const inter = localFont({
   src: "../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
@@ -39,7 +37,7 @@ export const viewport: Viewport = { themeColor: "#f7f5ef" };
 // loads, only when a translation is active) makes those removals/inserts safe.
 const translateGuard = `(function(){try{var m=document.cookie.match(/googtrans=\\/[^\\/]+\\/([^;]+)/);if(!m||m[1]==='en')return;var rc=Node.prototype.removeChild;Node.prototype.removeChild=function(c){if(c.parentNode!==this)return c;return rc.apply(this,arguments)};var ib=Node.prototype.insertBefore;Node.prototype.insertBefore=function(n,r){if(r&&r.parentNode!==this)return n;return ib.apply(this,arguments)}}catch(e){}})();`;
 
-const introScript = `(function(){try{var d=document.documentElement;if(sessionStorage.getItem('bea-intro')||matchMedia('(prefers-reduced-motion: reduce)').matches){d.dataset.intro='done';return}sessionStorage.setItem('bea-intro','1');setTimeout(function(){d.dataset.intro='done'},2300)}catch(e){document.documentElement.dataset.intro='done'}})();`;
+const introScript = `(function(){try{var d=document.documentElement;if(sessionStorage.getItem('bea-intro')||matchMedia('(prefers-reduced-motion: reduce)').matches){d.dataset.intro='done';return}sessionStorage.setItem('bea-intro','1');d.dataset.introPlay='1';setTimeout(function(){d.dataset.intro='done'},2300);setTimeout(function(){delete d.dataset.introPlay},5200)}catch(e){document.documentElement.dataset.intro='done'}})();`;
 
 const WORDMARK = "Best Education Abroad";
 
@@ -79,13 +77,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SmoothScroll>
           <Header />
           <main>{children}</main>
-          <Footer />
+          <Suspense>
+            <Footer />
+          </Suspense>
           <FloatingActions />
-          <JourneyPopup />
           <PageTransition />
-          <SoundEffects />
-          <Cursor />
-          <Assistant />
+          <LazyWidgets />
         </SmoothScroll>
       </body>
     </html>

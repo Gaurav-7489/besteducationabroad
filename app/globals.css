@@ -121,6 +121,73 @@ html.has-custom-cursor iframe { cursor: auto !important; }
 @keyframes preloader-panel { to { transform: scaleY(0); } }
 @keyframes preloader-gone { to { visibility: hidden; } }
 html[data-intro="done"] .preloader { display: none; }
+/* Phones: smaller zoom in and out so the wordmark never runs off the screen */
+@media (width < 640px) {
+  .preloader__word { font-size: clamp(1.6rem, 8.4vw, 2.2rem); }
+  .preloader__inner {
+    animation-name: preloader-word-in-sm, preloader-word-out-sm;
+  }
+  @keyframes preloader-word-in-sm { from { transform: translateY(18px) scale(1.12); } to { transform: none; } }
+  @keyframes preloader-word-out-sm { to { transform: translateY(-140px) scale(1.25); opacity: 0; } }
+}
+
+/* ---------------------------------------------------------------------------
+   Entrance animations in plain CSS. They animate only transform and opacity,
+   so the GPU runs them even while the phone is still loading JavaScript.
+   --intro-wait holds them until the intro preloader lifts (first visit only).
+   --------------------------------------------------------------------------- */
+/* Scoped to the animated elements only: toggling a variable on <html> itself
+   would restyle every element on the page. */
+.rise, .word-mask > span, .hero-settle, .hero-pop, .plane-fly { --intro-wait: 0s; }
+html[data-intro-play] :is(.rise, .word-mask > span, .hero-settle, .hero-pop, .plane-fly) { --intro-wait: 1.9s; }
+
+.page-in { animation: page-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes page-in { from { opacity: 0; transform: translate3d(0, 16px, 0); } }
+
+.rise {
+  animation: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--intro-wait) + var(--d, 0s));
+}
+@keyframes rise { from { opacity: 0; transform: translate3d(0, 30px, 0); } }
+
+/* Headline words slide up out of a mask, one after another */
+.word-mask { display: inline-block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; vertical-align: top; }
+.word-mask > span {
+  display: inline-block;
+  animation: word-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--intro-wait) + var(--d, 0s));
+}
+@keyframes word-up { from { transform: translate3d(0, 110%, 0); } }
+
+/* Desktop banner: settles from a rounded inset (Bhoomi curve) */
+.hero-settle {
+  animation: hero-settle 1.6s cubic-bezier(0.68, 0, 0, 1) both;
+  animation-delay: var(--intro-wait);
+}
+@keyframes hero-settle {
+  from { clip-path: inset(8% 6% 8% 6% round 28px); transform: scale(1.12); opacity: 0; }
+  to { clip-path: inset(0 0 0 0 round 0); transform: none; opacity: 1; }
+}
+
+/* Phone hero photo: pops up, then floats gently */
+.hero-pop {
+  animation: hero-pop 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--intro-wait) + var(--d, 0s));
+}
+@keyframes hero-pop { from { opacity: 0; transform: translate3d(0, 40px, 0) scale(0.92); } }
+.float-slow { animation: float-slow 6s ease-in-out infinite; }
+@keyframes float-slow { 50% { transform: translate3d(0, -8px, 0); } }
+
+/* Little plane that crosses the phone hero */
+.plane-fly {
+  animation: plane-fly 2.4s cubic-bezier(0.45, 0, 0.2, 1) both;
+  animation-delay: calc(var(--intro-wait) + 0.5s);
+}
+@keyframes plane-fly {
+  from { opacity: 0; transform: translate3d(-120px, 40px, 0) rotate(-8deg); }
+  20% { opacity: 1; }
+  to { opacity: 1; transform: none; }
+}
 
 /* Floating buttons step aside while the menu or a popup has the screen */
 [data-floating] { transition: opacity 0.25s ease, visibility 0.25s, translate 0.35s cubic-bezier(0.16, 1, 0.3, 1); }

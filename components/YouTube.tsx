@@ -7,11 +7,20 @@ import { useState } from "react";
 import { socials } from "@/lib/site";
 import { YoutubeLogo } from "./brandLogos";
 
-/** Lightweight YouTube embed: loads the player only after the visitor presses play. */
-export default function YouTube({ id, title }: { id: string; title: string }) {
+/**
+ * Lightweight YouTube embed: loads the player only after the visitor presses play.
+ * `bleed`: square corners on phones, for when the player runs edge to edge.
+ */
+export default function YouTube({ id, title, bleed }: { id: string; title: string; bleed?: boolean }) {
   const [play, setPlay] = useState(false);
   return (
-    <div className="group relative aspect-video overflow-hidden rounded-3xl bg-ink">
+    <motion.div
+      initial={{ opacity: 0, scale: 0.94 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+      className={`group relative aspect-video overflow-hidden bg-ink ${bleed ? "rounded-none sm:rounded-3xl" : "rounded-3xl"}`}
+    >
       {play ? (
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`}
@@ -26,14 +35,16 @@ export default function YouTube({ id, title }: { id: string; title: string }) {
             src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
             alt=""
             fill
-            sizes="(min-width:1024px) 600px, 100vw"
+            sizes="(min-width:1024px) 720px, 100vw"
             className="object-cover opacity-80 transition duration-700 ease-out-expo group-hover:scale-105 group-hover:opacity-100"
           />
           <span className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent" />
+          {/* soft pulse so it reads as playable */}
+          <span className="absolute left-1/2 top-1/2 size-[72px] -translate-x-1/2 -translate-y-1/2 animate-ping rounded-full bg-sun/40 [animation-duration:2.2s] sm:size-20" />
           <motion.span
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
-            className="absolute left-1/2 top-1/2 inline-flex size-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-sun text-ink shadow-xl"
+            className="absolute left-1/2 top-1/2 inline-flex size-[72px] -translate-x-1/2 -translate-y-1/2 items-center sm:size-20 justify-center rounded-full bg-sun text-ink shadow-xl"
           >
             <Play className="relative ml-1 size-7 fill-ink" />
           </motion.span>
@@ -48,6 +59,6 @@ export default function YouTube({ id, title }: { id: string; title: string }) {
       >
         <YoutubeLogo className="size-4" /> Subscribe
       </a>
-    </div>
+    </motion.div>
   );
 }

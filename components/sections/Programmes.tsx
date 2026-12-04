@@ -54,7 +54,16 @@ export default function Programmes() {
               className={`group relative block h-full w-full overflow-hidden bg-ink text-left ${corners[i]}`}
             >
               <motion.div layoutId={`prog-img-${i}`} className="absolute inset-0">
+                {/* photo settles from a slight zoom as the card scrolls in */}
+                <motion.div
+                  className="absolute inset-0"
+                  initial={{ scale: 1.25 }}
+                  whileInView={{ scale: 1 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
+                >
                 <Image src={prog.image} alt="" fill sizes="(min-width:1024px) 400px, (min-width:640px) 50vw, 100vw" className="object-cover transition duration-[1.2s] ease-out-expo group-hover:scale-110" />
+                </motion.div>
               </motion.div>
               <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-6 text-paper">
