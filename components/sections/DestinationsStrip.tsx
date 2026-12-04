@@ -126,11 +126,11 @@ export default function DestinationsStrip() {
 
   return (
     <div ref={ref} className="relative">
-      <section className="container-x relative py-24">
+      <section className="container-x relative py-16 md:py-24">
         <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <SplitHeading text="Study destinations" className="text-4xl font-bold sm:text-6xl" />
           <Reveal>
-            <Link href="/destination" className="group inline-flex items-center gap-1 rounded-full bg-white/90 px-4 py-2 text-sm font-medium">
+            <Link href="/destination" className="group inline-flex items-center gap-1 min-h-11 rounded-full bg-white/90 px-4 py-2 text-sm font-medium">
               All destinations <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </Link>
           </Reveal>

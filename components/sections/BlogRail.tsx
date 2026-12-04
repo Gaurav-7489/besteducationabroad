@@ -13,7 +13,7 @@ export default function BlogRail() {
   const scroll = (d: number) => rail.current?.scrollBy({ left: d * (rail.current.clientWidth * 0.8), behavior: "smooth" });
 
   return (
-    <section className="py-24">
+    <section className="py-16 md:py-24">
       <div className="container-x mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div>
           <Reveal className="text-xs uppercase tracking-[0.2em] text-muted">From the blog</Reveal>

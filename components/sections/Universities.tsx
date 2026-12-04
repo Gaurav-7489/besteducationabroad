@@ -80,7 +80,7 @@ function Chip({ u, i }: { u: University; i: number }) {
 
 export default function Universities() {
   return (
-    <section className="py-24" id="universities">
+    <section className="py-16 md:py-24" id="universities">
       <div className="container-x">
         <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <SplitHeading text="Popular universities" className="text-5xl font-bold sm:text-7xl" />

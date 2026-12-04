@@ -95,7 +95,7 @@ export default function ContactUs() {
 
       <Team />
 
-      <section className="container-x grid gap-6 pb-24 lg:grid-cols-5">
+      <section className="container-x grid gap-6 pb-16 md:pb-24 lg:grid-cols-5">
         <Reveal className="rounded-[36px] bg-white p-7 ring-1 ring-line sm:p-12 lg:col-span-3">
           <h2 className="text-3xl font-bold sm:text-4xl">Contact us</h2>
           <p className="mb-8 mt-2 text-muted">Admissions to universities are <span className="font-bold text-leaf">OPEN NOW</span>. Book your appointment.</p>

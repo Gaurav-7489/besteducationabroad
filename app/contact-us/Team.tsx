@@ -13,7 +13,7 @@ const slug = (n: string) => n.toLowerCase().replace(/[^a-z]+/g, "-").replace(/-$
  */
 export default function Team() {
   return (
-    <section className="container-x py-20">
+    <section className="container-x py-14 md:py-20">
       <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
         <SplitHeading text="Our Experts" className="text-4xl font-bold sm:text-6xl lg:col-span-5" />
         <Reveal className="text-xl font-bold leading-snug lg:col-span-7">

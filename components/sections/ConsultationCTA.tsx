@@ -7,7 +7,7 @@ import { LogoMarquee } from "./Universities";
 /** "Book your consultation now" block from the original For Students / Destination pages. */
 export default function ConsultationCTA() {
   return (
-    <section className="container-x py-20">
+    <section className="container-x py-14 md:py-20">
       <div className="grid items-center overflow-hidden rounded-[36px] bg-ink text-paper lg:grid-cols-2">
         <div className="relative min-h-72 lg:min-h-[460px]">
           <Image src="/images/counselling.webp" alt="A student in a counselling session" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />

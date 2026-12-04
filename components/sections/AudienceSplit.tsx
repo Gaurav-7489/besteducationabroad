@@ -51,7 +51,7 @@ function RouteChip({ from, to, dark }: { from: string; to: string; dark?: boolea
 
 export default function AudienceSplit() {
   return (
-    <section className="container-x py-24" id="services">
+    <section className="container-x py-16 md:py-24" id="services">
       <div className="mb-12 flex items-end justify-between gap-6">
         <SplitHeading text="What we do" className="text-5xl font-bold sm:text-7xl" />
       </div>

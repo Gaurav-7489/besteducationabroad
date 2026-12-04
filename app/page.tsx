@@ -19,7 +19,7 @@ export default function Home() {
         </div>
         <FinlandSpotlight />
       </div>
-      <VideoBand src="/videos/brand-reveal.mp4" poster="/videos/brand-reveal-poster.jpg" label="Best Education Abroad brand film" className="py-20" />
+      <VideoBand src="/videos/brand-reveal.mp4" poster="/videos/brand-reveal-poster.jpg" label="Best Education Abroad brand film" className="py-14 md:py-20" />
       <AudienceSplit />
       <DestinationsStrip />
       <Announcement />

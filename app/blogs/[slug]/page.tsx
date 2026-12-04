@@ -32,7 +32,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
           <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-1" /> All articles
         </Link>
         <Reveal>
-          <h1 className="mt-6 max-w-4xl text-4xl font-bold leading-[1.05] sm:text-6xl">{post.title}</h1>
+          <h1 className="mt-6 max-w-4xl text-[2rem] font-bold leading-[1.08] sm:text-6xl">{post.title}</h1>
           <div className="mt-5 flex items-center gap-3 text-sm text-muted">
             {post.date && <span>{post.date}</span>}
             <span className="inline-flex items-center gap-1">
@@ -46,11 +46,11 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
         </Reveal>
         <Reveal className="mx-auto mt-14 max-w-2xl">
           {/* Full article text: paste the original article body here (only the summary was available in the saved pages). */}
-          <p className="font-display text-2xl leading-relaxed">{post.excerpt}</p>
+          <p className="font-display text-xl leading-relaxed sm:text-2xl">{post.excerpt}</p>
         </Reveal>
       </article>
 
-      <section className="container-x py-24">
+      <section className="container-x py-16 md:py-24">
         <h2 className="mb-10 text-3xl font-bold sm:text-4xl">Keep reading</h2>
         <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {related.map((p) => (

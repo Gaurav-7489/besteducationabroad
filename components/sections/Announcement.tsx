@@ -19,7 +19,7 @@ export default function Announcement() {
           <Image src="/images/blog/magic-finland.webp" alt="" fill sizes="100vw" className="object-cover opacity-55" />
         </motion.div>
         <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/70 to-transparent" />
-        <div className="relative px-7 py-20 sm:px-14 sm:py-28">
+        <div className="relative px-7 py-14 md:py-20 sm:px-14 sm:py-28">
           <span className="inline-flex items-center gap-2 rounded-full bg-sun py-1 pl-1 pr-3 text-xs font-semibold uppercase tracking-[0.14em] text-ink">
             <Flag country="Finland" round size={20} />
             Finland update

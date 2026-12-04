@@ -27,7 +27,7 @@ const photos: (string | null)[] = [
 export default function Services() {
   return (
     <>
-      <section className="container-x py-24">
+      <section className="container-x py-16 md:py-24">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <SplitHeading text="For Profile Assessment & Guidance" className="max-w-2xl text-4xl font-bold sm:text-5xl" />
           <Button href="/contact-us" size="lg">Book a Consultation for complete guidance</Button>

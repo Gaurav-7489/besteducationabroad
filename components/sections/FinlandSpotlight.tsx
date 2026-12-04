@@ -42,7 +42,7 @@ export default function FinlandSpotlight() {
         <div className="absolute inset-x-0 top-[40%] h-[18%] bg-white" />
       </div>
 
-      <div className="container-x relative grid min-h-[100svh] items-center gap-12 py-20 lg:grid-cols-12 lg:gap-8">
+      <div className="container-x relative grid min-h-[100svh] items-center gap-12 py-14 md:py-20 lg:grid-cols-12 lg:gap-8">
         <motion.div style={{ x: textX, opacity: textOpacity }} className="will-change-transform lg:col-span-7">
           <span className="inline-flex items-center gap-2 rounded-full bg-white/10 py-1 pl-1 pr-3 text-xs font-medium uppercase tracking-[0.16em] ring-1 ring-white/20">
             <Flag country="Finland" round size={22} />

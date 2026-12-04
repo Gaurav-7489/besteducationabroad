@@ -59,7 +59,7 @@ export default function EmailOtpForm({ source, dark }: { source: string; dark?: 
             required
             placeholder={step === "email" ? "Enter your email" : "Enter OTP"}
             aria-label={step === "email" ? "Email" : "One-time code"}
-            className={clsx("min-w-0 flex-1 bg-transparent text-[15px] outline-none", dark ? "text-paper placeholder:text-white/40" : "placeholder:text-muted")}
+            className={clsx("h-full min-w-0 flex-1 bg-transparent text-base outline-none sm:text-[15px]", dark ? "text-paper placeholder:text-white/40" : "placeholder:text-muted")}
           />
         </AnimatePresence>
         <motion.button

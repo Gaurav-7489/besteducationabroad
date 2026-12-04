@@ -32,7 +32,7 @@ export function Socials({ className, size = "size-6" }: { className?: string; si
           aria-label={label}
           whileHover={{ y: -2, scale: 1.08 }}
           whileTap={{ scale: 0.9 }}
-          className="inline-flex size-9 items-center justify-center rounded-full"
+          className="inline-flex size-11 items-center justify-center rounded-full"
         >
           <Icon className={size} />
         </motion.a>
@@ -155,7 +155,8 @@ export default function Header() {
               animate={{ clipPath: "inset(0 0 0% 0 round 32px)" }}
               exit={{ clipPath: "inset(0 0 100% 0 round 32px)" }}
               transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
-              className="mx-auto mt-2 max-w-[1240px] overflow-hidden rounded-[32px] bg-ink text-paper lg:hidden"
+              data-lenis-prevent
+              className="mx-auto mt-2 max-h-[calc(100dvh-6.5rem)] max-w-[1240px] overflow-y-auto overscroll-contain rounded-[32px] bg-ink text-paper lg:hidden"
             >
               <nav className="flex flex-col p-6">
                 {nav.map((item, i) => (
@@ -168,7 +169,7 @@ export default function Header() {
                     <Link
                       href={item.href}
                       className={clsx(
-                        "flex items-center justify-between border-b border-white/10 py-4 font-display text-3xl",
+                        "flex items-center justify-between border-b border-white/10 py-3.5 font-display text-[1.7rem] sm:py-4 sm:text-3xl",
                         isActive(item.href) ? "text-sun" : "text-paper",
                       )}
                     >
@@ -176,9 +177,9 @@ export default function Header() {
                     </Link>
                   </motion.div>
                 ))}
-                <div className="mt-6 flex flex-col gap-3 text-base text-white/70">
-                  <a href={contact.phoneHref}>{contact.phoneDisplay}</a>
-                  <a href={`mailto:${contact.email}`}>{contact.email}</a>
+                <div className="mt-5 flex flex-col gap-1 text-base text-white/70">
+                  <a href={contact.phoneHref} className="inline-flex min-h-11 items-center">{contact.phoneDisplay}</a>
+                  <a href={`mailto:${contact.email}`} className="inline-flex min-h-11 items-center break-all">{contact.email}</a>
                   <Socials className="-ml-2 text-paper" />
                 </div>
               </nav>

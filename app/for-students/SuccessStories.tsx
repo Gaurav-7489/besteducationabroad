@@ -120,7 +120,7 @@ function StoryCard({ st, i }: { st: Story; i: number }) {
 
 export default function SuccessStories() {
   return (
-    <section className="container-x py-24">
+    <section className="container-x py-16 md:py-24">
       <div className="grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <SplitHeading text="Your Success Stories, Our Commitment." className="text-4xl font-bold sm:text-5xl" />

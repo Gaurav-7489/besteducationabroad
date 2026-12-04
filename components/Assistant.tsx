@@ -269,7 +269,8 @@ export default function Assistant() {
             whileHover={{ y: -3 }}
             whileTap={{ scale: 0.94 }}
             aria-label="Open the BEA assistant"
-            className="group fixed bottom-5 left-5 z-40 inline-flex h-14 items-center rounded-full bg-ink p-2 text-paper shadow-[0_14px_34px_-12px_rgba(13,13,15,0.6)]"
+            data-floating
+            className="group fixed bottom-4 left-4 z-40 inline-flex h-12 items-center rounded-full bg-ink p-1 md:bottom-5 md:left-5 md:h-14 md:p-2 text-paper shadow-[0_14px_34px_-12px_rgba(13,13,15,0.6)]"
           >
             <span className="relative inline-flex size-10 items-center justify-center rounded-full bg-sun text-ink">
               <MessageCircle className="size-5" />
@@ -379,7 +380,7 @@ export default function Assistant() {
                     onChange={(e) => setInput(e.target.value)}
                     maxLength={2000}
                     placeholder={listening ? "Listening…" : "Ask anything about studying abroad"}
-                    className="w-full bg-transparent py-3 text-[15px] outline-none"
+                    className="w-full bg-transparent py-3 text-base outline-none sm:text-[15px]"
                     autoFocus
                   />
                 </label>

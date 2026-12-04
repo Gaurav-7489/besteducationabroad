@@ -14,7 +14,7 @@ export default function FloatingActions() {
   useMotionValueEvent(scrollY, "change", (v) => setShow(v > 600));
 
   return (
-    <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
+    <div data-floating className="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-2.5 md:bottom-5 md:right-5 md:gap-3">
       <AnimatePresence>
         {show && (
           <motion.button
@@ -25,7 +25,7 @@ export default function FloatingActions() {
             whileTap={{ scale: 0.9 }}
             onClick={() => lenis?.scrollTo(0, { duration: 1.4 })}
             aria-label="Back to top"
-            className="inline-flex size-11 items-center justify-center rounded-full bg-paper text-ink shadow-lg ring-1 ring-line"
+            className="hidden size-11 items-center justify-center rounded-full bg-paper text-ink shadow-lg ring-1 ring-line md:inline-flex"
           >
             <ArrowUp className="size-4" />
           </motion.button>
@@ -50,10 +50,10 @@ export default function FloatingActions() {
         transition={{ delay: 1.2, type: "spring", stiffness: 260, damping: 16 }}
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.92 }}
-        className="group relative inline-flex h-14 items-center gap-2 rounded-full bg-[#25D366] pl-4 pr-4 text-white shadow-[0_10px_30px_-8px_rgba(37,211,102,0.6)]"
+        className="group relative inline-flex size-12 items-center justify-center gap-2 rounded-full bg-[#25D366] text-white md:size-auto md:h-14 md:px-4 shadow-[0_10px_30px_-8px_rgba(37,211,102,0.6)]"
       >
         <WhatsappIcon className="size-6" />
-        <span className="max-w-0 overflow-hidden whitespace-nowrap text-sm font-medium transition-all duration-500 ease-out-expo group-hover:max-w-40">Chat with us</span>
+        <span className="hidden max-w-0 overflow-hidden md:inline whitespace-nowrap text-sm font-medium transition-all duration-500 ease-out-expo group-hover:max-w-40">Chat with us</span>
       </motion.a>
     </div>
   );

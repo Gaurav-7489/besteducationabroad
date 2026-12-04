@@ -122,6 +122,11 @@ html.has-custom-cursor iframe { cursor: auto !important; }
 @keyframes preloader-gone { to { visibility: hidden; } }
 html[data-intro="done"] .preloader { display: none; }
 
+/* Floating buttons step aside while the menu or a popup has the screen */
+[data-floating] { transition: opacity 0.25s ease, visibility 0.25s; }
+/* !important: the buttons' entrance animations set opacity inline */
+html.lenis-stopped [data-floating] { opacity: 0 !important; visibility: hidden; pointer-events: none; }
+
 /* Lenis */
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }

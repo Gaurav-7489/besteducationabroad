@@ -32,7 +32,7 @@ export default function GoGlobal() {
         <Button href={contact.whatsapp} variant="outline" size="lg">WhatsApp {contact.phoneDisplay}</Button>
       </PageHero>
 
-      <section className="container-x grid gap-10 py-24 lg:grid-cols-12">
+      <section className="container-x grid gap-10 py-16 md:py-24 lg:grid-cols-12">
         <Reveal className="text-xs uppercase tracking-[0.2em] text-muted lg:col-span-3">The India reality</Reveal>
         <div className="lg:col-span-9">
           <Reveal>
@@ -48,7 +48,7 @@ export default function GoGlobal() {
         </div>
       </section>
 
-      <section className="container-x pb-24">
+      <section className="container-x pb-16 md:pb-24">
         <SplitHeading text="What BEA brings to your institution" className="max-w-3xl text-4xl font-bold sm:text-5xl" />
         <Stagger className="mt-12 grid gap-4 md:grid-cols-2 md:pb-16">
           {pillars.map(({ Icon, title, text }, i) => (
@@ -67,7 +67,7 @@ export default function GoGlobal() {
         </Stagger>
       </section>
 
-      <section className="relative mx-3 overflow-hidden rounded-[36px] bg-ink py-24 text-paper">
+      <section className="relative mx-3 overflow-hidden rounded-[36px] bg-ink py-16 md:py-24 text-paper">
         <div className="container-x relative z-10 grid gap-12 lg:grid-cols-2">
           <div>
             <p className="text-xs uppercase tracking-[0.2em] text-sun">Why now</p>
@@ -91,7 +91,7 @@ export default function GoGlobal() {
         </div>
       </section>
 
-      <section className="py-20">
+      <section className="py-14 md:py-20">
         <p className="container-x text-center text-xs uppercase tracking-[0.2em] text-muted">Institutions we work with</p>
         <LogoMarquee />
       </section>

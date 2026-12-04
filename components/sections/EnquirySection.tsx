@@ -14,7 +14,7 @@ export default function EnquirySection({ title = "Take the first step to study a
   const y = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
 
   return (
-    <section ref={ref} id={id} className="container-x py-24">
+    <section ref={ref} id={id} className="container-x py-16 md:py-24">
       <div className="relative grid items-center gap-6 lg:grid-cols-12 lg:gap-0">
         <div className="relative z-10 min-h-80 overflow-hidden rounded-[32px] lg:col-span-5 lg:-mr-16 lg:h-[560px]">
           <motion.div style={{ y }} className="absolute inset-[-8%_0] will-change-transform">

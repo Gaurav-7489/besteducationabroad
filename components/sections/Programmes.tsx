@@ -34,7 +34,7 @@ export default function Programmes() {
   }, [active, lenis]);
 
   return (
-    <section className="mx-3 rounded-[40px] bg-sun py-20 sm:py-24" id="programmes">
+    <section className="mx-3 rounded-[40px] bg-sun py-14 md:py-20 sm:py-24" id="programmes">
       <div className="container-x">
       <div className="mb-12 grid gap-6 md:grid-cols-12 md:items-end">
         <div className="md:col-span-7">

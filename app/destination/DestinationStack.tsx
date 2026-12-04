@@ -108,7 +108,7 @@ export default function DestinationStack() {
         <div className="absolute inset-x-0 top-0 h-[260px] bg-gradient-to-b from-paper to-transparent" />
         <div className="absolute inset-x-0 bottom-0 h-[260px] bg-gradient-to-t from-paper to-transparent" />
       </div>
-      <section ref={ref} className="container-x relative py-24">
+      <section ref={ref} className="container-x relative py-16 md:py-24">
         {destinations.map((d, i) => (
           <Card key={d.slug} d={d} i={i} total={n} progress={scrollYProgress} />
         ))}
