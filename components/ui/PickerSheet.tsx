@@ -25,6 +25,7 @@ export default function PickerSheet({
   searchable,
   searchPlaceholder = "Search",
   columns = 1,
+  startAt,
 }: {
   open: boolean;
   onClose: () => void;
@@ -34,13 +35,17 @@ export default function PickerSheet({
   onSelect: (v: string) => void;
   searchable?: boolean;
   searchPlaceholder?: string;
-  columns?: 1 | 2;
+  /** 4 is a compact grid for short values such as times. */
+  columns?: 1 | 2 | 4;
+  /** Option to scroll to when nothing is chosen yet. */
+  startAt?: string;
 }) {
   const [q, setQ] = useState("");
   const [mounted, setMounted] = useState(false);
   const lenis = useLenis();
   const input = useRef<HTMLInputElement>(null);
   const dialog = useRef<HTMLDivElement>(null);
+  const list = useRef<HTMLUListElement>(null);
 
   useEffect(() => setMounted(true), []);
   useEffect(() => {
@@ -50,6 +55,9 @@ export default function PickerSheet({
     const locked = lenis?.isStopped;
     lenis?.stop();
     setQ("");
+    const start = value || startAt;
+    const item = start && list.current?.querySelector<HTMLElement>(`[data-value="${CSS.escape(start)}"]`);
+    if (item && list.current) list.current.scrollTop = item.offsetTop - list.current.offsetTop - 8;
     const t = setTimeout(() => input.current?.focus(), 250);
     return () => {
       clearTimeout(t);
@@ -107,7 +115,7 @@ export default function PickerSheet({
                 )}
               </label>
             )}
-            <ul role="listbox" aria-label={title} data-lenis-prevent className={clsx("grid flex-1 gap-1.5 overflow-y-auto overscroll-contain px-3 pb-5", columns === 2 && "sm:grid-cols-2")}>
+            <ul ref={list} role="listbox" aria-label={title} data-lenis-prevent className={clsx("grid flex-1 gap-1.5 overflow-y-auto overscroll-contain px-3 pb-5", columns === 2 && "sm:grid-cols-2", columns === 4 && "grid-cols-4")}>
               {filtered.map((o) => {
                 const active = o.value === value;
                 return (
@@ -116,22 +124,24 @@ export default function PickerSheet({
                       type="button"
                       role="option"
                       aria-selected={active}
+                      data-value={o.value}
                       onClick={() => {
                         play("select");
                         onSelect(o.value);
                         onClose();
                       }}
                       className={clsx(
-                        "flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left transition-colors",
+                        "flex w-full items-center rounded-2xl transition-colors",
+                        columns === 4 ? "min-h-11 justify-center px-1 tabular-nums" : "gap-3 px-3 py-2.5 text-left",
                         active ? "bg-sun text-ink" : "text-ink hover:bg-ink/5",
                       )}
                     >
                       {o.visual}
-                      <span className="min-w-0 flex-1">
+                      <span className={clsx("min-w-0", columns !== 4 && "flex-1")}>
                         <span className="block truncate text-[15px] font-medium">{o.label}</span>
                         {o.hint && <span className={clsx("block truncate text-xs", active ? "text-ink/70" : "text-muted")}>{o.hint}</span>}
                       </span>
-                      {active && <Check className="size-4 shrink-0" />}
+                      {active && columns !== 4 && <Check className="size-4 shrink-0" />}
                     </button>
                   </li>
                 );

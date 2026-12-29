@@ -1,11 +1,11 @@
 import { team, universities } from "../site";
 import { NOT_SURE, OTHER_PROGRAMME, visaStages } from "./options";
+import { parseDay, zoneLabel } from "./time";
 import type { Enquiry, EnquiryKind, EnquiryMeta, EnquiryOf } from "./types";
 
 /**
- * Template registry. Each enquiry kind turns into one EnquiryDocument, and the
- * card, the WhatsApp text, the email and the screen-reader version are all
- * made from that document. To add a template, see docs/smartconnect/README.md.
+ * Template registry. Each enquiry kind turns into one EnquiryDocument. The card,
+ * the email and the WhatsApp message are all made from it. To add a template, see docs/smartconnect/README.md.
  */
 export type Field = { label: string; value: string };
 
@@ -14,7 +14,7 @@ export type Block =
   | { type: "programme"; label: string; programme?: string; details: Field[] }
   | { type: "university"; label: string; name: string; country?: string; logo?: string }
   | { type: "person"; label: string; name: string; role?: string }
-  | { type: "schedule"; date?: string; time: string; timezone?: string }
+  | { type: "schedule"; date?: Date; time: string; timezone: string }
   | { type: "steps"; label: string; steps: string[]; current: string }
   | { type: "highlight"; label: string; value: string }
   | { type: "rows"; items: Field[] }
@@ -34,8 +34,10 @@ export type EnquiryDocument = {
   subtitle: string;
   /** Short line under the title: what this is, and for when. */
   strap: string;
-  textHeading: string;
-  textClosing: string;
+  /** Email subject without the reference, e.g. "New Callback Request". */
+  subject: string;
+  /** The only details repeated as text next to the image. */
+  sender: { name: string; phone: string; email?: string };
   identityHeading: string;
   identity: { name: string; role: string; country?: string };
   contacts: Field[];
@@ -52,8 +54,8 @@ type Template<E> = {
   /** Middle of the file name, e.g. BEA-Student-Enquiry-BEA-STU-A7K92P.png. */
   file: string;
   look: Look;
-  build: (e: E) => Pick<EnquiryDocument, "title" | "subtitle" | "strap" | "textHeading" | "sections"> &
-    Partial<Pick<EnquiryDocument, "identityHeading" | "identity" | "contacts" | "country" | "textClosing">>;
+  build: (e: E, createdAt: Date) => Pick<EnquiryDocument, "title" | "subtitle" | "strap" | "subject" | "sections"> &
+    Partial<Pick<EnquiryDocument, "identityHeading" | "identity" | "contacts" | "country">>;
 };
 
 const row = (label: string, value?: string): Field[] => (value ? [{ label, value }] : []);
@@ -85,7 +87,7 @@ export const templates: { [K in EnquiryKind]: Template<EnquiryOf<K>> } = {
       title: "Student profile",
       subtitle: "International education enquiry",
       strap: withIntake("Admission enquiry", e.intake),
-      textHeading: "New student enquiry",
+      subject: "New Student Enquiry",
       sections: study(e),
     }),
   },
@@ -99,7 +101,7 @@ export const templates: { [K in EnquiryKind]: Template<EnquiryOf<K>> } = {
         title: chosen ? `Study in ${placeName(e.country)}` : "Study abroad",
         subtitle: "Destination enquiry",
         strap: withIntake("Admission enquiry", e.intake),
-        textHeading: "New destination enquiry",
+        subject: "New Destination Enquiry",
         country: chosen ? e.country : undefined,
         sections: study(e),
       };
@@ -115,7 +117,7 @@ export const templates: { [K in EnquiryKind]: Template<EnquiryOf<K>> } = {
         title: "University enquiry",
         subtitle: "Admission to a selected university",
         strap: withIntake("Admission enquiry", e.intake),
-        textHeading: "New university enquiry",
+        subject: "New University Enquiry",
         sections: [
           ...section("Selected university", [{ type: "university", label: "University", name: e.university, country: u?.country, logo: u?.logo }]),
           ...section("Study plans", [...programmeBlock(e), ...rows(row("Academic interests", e.interests))]),
@@ -132,10 +134,9 @@ export const templates: { [K in EnquiryKind]: Template<EnquiryOf<K>> } = {
       title: "Consultation request",
       subtitle: "Requested time, not yet confirmed",
       strap: "Appointment request",
-      textHeading: "Consultation request",
-      textClosing: "This is a request. Please confirm a time that works.",
+      subject: "New Consultation Request",
       sections: [
-        ...section("Requested time", [{ type: "schedule", date: e.date, time: e.time, timezone: e.timezone }], "BEA will confirm the appointment."),
+        ...section("Requested time", [{ type: "schedule", date: parseDay(e.date), time: e.time, timezone: zoneLabel(e.timezone, parseDay(e.date)) }], "BEA will confirm the appointment."),
         ...section("Consultation", [
           { type: "highlight", label: "Topic", value: e.topic },
           ...rows([...row("Preferred counsellor", e.counsellor && withRole(e.counsellor)), ...row("Contact by", e.method)]),
@@ -152,8 +153,7 @@ export const templates: { [K in EnquiryKind]: Template<EnquiryOf<K>> } = {
       title: "Expert consultation",
       subtitle: "Requested, not yet confirmed",
       strap: "Consultation request",
-      textHeading: "Expert consultation request",
-      textClosing: "This is a request. Please let me know when we can talk.",
+      subject: "New Expert Consultation Request",
       sections: [
         ...section("Selected expert", [{ type: "person", label: "Expert", name: e.counsellor, role: roleOf(e.counsellor) }]),
         ...section("Consultation", [{ type: "highlight", label: "Topic", value: e.topic }, ...rows(row("Contact by", e.method))]),
@@ -169,8 +169,7 @@ export const templates: { [K in EnquiryKind]: Template<EnquiryOf<K>> } = {
       title: "Academic profile",
       subtitle: "For assessment by a BEA counsellor",
       strap: withIntake("Assessment request", e.intake),
-      textHeading: "Profile assessment request",
-      textClosing: "Please assess my profile and advise me on my options.",
+      subject: "New Profile Assessment Request",
       sections: [
         ...section("Academic background", rows([...row("Qualification", e.qualification), ...row("Marks or grade", e.performance), ...row("English test", e.language)]), "Details as given by the student."),
         ...section("Study goal", [{ type: "place", label: "Destination", country: e.country }, ...programmeBlock(e)]),
@@ -186,7 +185,7 @@ export const templates: { [K in EnquiryKind]: Template<EnquiryOf<K>> } = {
       title: "Funding profile",
       subtitle: "Scholarship and funding enquiry",
       strap: "Scholarship enquiry",
-      textHeading: "Scholarship enquiry",
+      subject: "New Scholarship Enquiry",
       sections: [
         ...section("Funding required", [{ type: "highlight", label: "Support needed", value: e.funding }]),
         ...section("Study plans", [{ type: "place", label: "Destination", country: e.country }, ...programmeBlock(e), ...rows(row("Qualification", e.qualification))]),
@@ -202,7 +201,7 @@ export const templates: { [K in EnquiryKind]: Template<EnquiryOf<K>> } = {
       title: "Visa assistance",
       subtitle: e.country === NOT_SURE ? "Student mobility enquiry" : `Student mobility to ${placeName(e.country)}`,
       strap: "Visa enquiry",
-      textHeading: "Visa assistance enquiry",
+      subject: "New Visa Assistance Enquiry",
       country: e.country === NOT_SURE ? undefined : e.country,
       sections: [
         ...section("Application stage", [
@@ -218,20 +217,17 @@ export const templates: { [K in EnquiryKind]: Template<EnquiryOf<K>> } = {
     code: "CBK",
     file: "Callback-Request",
     look: "compact",
-    build: (e) => ({
+    build: (e, createdAt) => ({
       title: "Callback request",
       subtitle: "Please call me back",
       strap: "Callback",
-      textHeading: "Callback request",
-      textClosing: "Please call me back.",
+      subject: "New Callback Request",
       identityHeading: "Contact details",
       identity: { name: e.name, role: "Website visitor" },
       contacts: [],
       sections: [
-        ...section("Call", [
-          { type: "highlight", label: "Number to call", value: e.phone },
-          { type: "schedule", time: e.time, timezone: e.timezone },
-        ]),
+        ...section("Preferred callback", [{ type: "schedule", time: e.time, timezone: zoneLabel(e.timezone, createdAt) }], "Requested time, not yet confirmed."),
+        ...section("Contact", [{ type: "highlight", label: "Number to call", value: e.phone }]),
         ...section("Reason", rows(row("Topic", e.topic))),
         ...text("Personal message", e.message),
       ],
@@ -245,8 +241,7 @@ export const templates: { [K in EnquiryKind]: Template<EnquiryOf<K>> } = {
       title: "Partnership enquiry",
       subtitle: "India market development",
       strap: "Institutional enquiry",
-      textHeading: "New university partnership enquiry",
-      textClosing: "We would welcome a conversation about working together.",
+      subject: "New University Partnership",
       identityHeading: "Institution",
       identity: { name: e.institution, role: e.institutionCountry, country: e.institutionCountry },
       contacts: [],
@@ -284,9 +279,9 @@ export function buildDocument(enquiry: Enquiry, meta: EnquiryMeta): EnquiryDocum
     identityHeading: "Student details",
     identity: { name: enquiry.name, role: "Prospective student" },
     contacts: "email" in enquiry ? [...row("Email", enquiry.email), ...row("Mobile", enquiry.phone)] : [],
-    textClosing: "Please assist me with my enquiry.",
+    sender: { name: enquiry.name, phone: enquiry.phone, email: "email" in enquiry ? enquiry.email : undefined },
     createdAt: meta.createdAt,
     source: meta.source,
-    ...t.build(enquiry),
+    ...t.build(enquiry, meta.createdAt),
   };
 }

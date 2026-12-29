@@ -1,5 +1,5 @@
 import { programmes } from "../../site";
-import { formatDate } from "../message";
+import { formatDay, weekday } from "../time";
 import { isUndecided, type Block, type Field, type Section } from "../templates";
 import type { IconName } from "./icons";
 import { color, INNER, MARGIN, panel, type Painter } from "./painter";
@@ -150,30 +150,30 @@ function block(p: Painter, images: Images, b: Block, y: number): number {
     }
 
     case "schedule": {
-      const items = [{ label: "Time", value: b.time }, ...(b.timezone ? [{ label: "Time zone", value: b.timezone }] : [])];
       const back = p.behind();
+      const clock = (tx: number, ty: number, tw: number) => {
+        const h = p.text(b.time, tx, ty, tw, { size: 104, weight: 700, color: color.ink, lineHeight: 112 });
+        return h + 6 + p.text(b.timezone, tx, ty + h + 6, tw, { size: 40, weight: 500, color: color.muted, lineHeight: 50 });
+      };
       if (!b.date) {
-        const h = PAD + fields(p, items, x, y + PAD, w) + PAD;
+        const h = PAD + clock(x, y + PAD, w) + PAD;
         back((c) => panel(c, MARGIN, y, INNER, h, color.white, 26, color.line));
         return h;
       }
       // Like a tear-off calendar page: weekday, day, month.
-      const [weekday, day, month, year] = formatDate(b.date).replace(",", "").split(" ");
+      const [day, month, year] = formatDay(b.date).split(" ");
       const cw = 330;
       const h = 300;
-      const tx = MARGIN + cw + 48;
-      const tw = INNER - cw - 48 - PAD;
       back((c) => {
         panel(c, MARGIN, y, INNER, h, color.white, 26, color.line);
         panel(c, MARGIN, y, cw, h, color.forest, 26);
         c.fillRect(MARGIN + cw - 26, y, 26, h);
       });
-      p.text(weekday, MARGIN, y + 28, cw, { size: 34, weight: 600, color: color.sun, lineHeight: 44 }, "center");
+      p.text(weekday(b.date), MARGIN, y + 28, cw, { size: 34, weight: 600, color: color.sun, lineHeight: 44 }, "center");
       p.text(day, MARGIN, y + 72, cw, { size: 132, weight: 700, color: color.white, lineHeight: 140 }, "center");
       p.text(`${month} ${year}`, MARGIN, y + 216, cw, { size: 34, weight: 600, color: color.white, lineHeight: 44 }, "center");
-      let ty = y + (b.timezone ? 40 : 92);
-      items.forEach((f) => (ty += field(p, f, tx, ty, tw, 42) + 22));
-      return Math.max(h, ty - y);
+      clock(MARGIN + cw + 48, y + 64, INNER - cw - 48 - PAD);
+      return h;
     }
 
     case "steps": {

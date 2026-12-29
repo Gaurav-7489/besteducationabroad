@@ -1,7 +1,6 @@
 /**
  * SmartConnect domain types. An enquiry is what the visitor filled in; an
- * EnquiryDocument (see templates.ts) is what gets drawn, written out as text
- * and read by screen readers.
+ * EnquiryDocument (see templates.ts) is what gets drawn and delivered.
  */
 type Person = { name: string; email: string; phone: string };
 type Studies = { programme?: string; degree?: string; intake?: string };
@@ -10,7 +9,7 @@ export type Enquiry =
   | ({ kind: "student"; country: string; assistance: string[]; message?: string } & Person & Studies)
   | ({ kind: "destination"; country: string; assistance: string[]; message?: string } & Person & Studies)
   | ({ kind: "university"; university: string; interests?: string; message?: string } & Person & Studies)
-  | ({ kind: "consultation"; topic: string; counsellor?: string; date: string; time: string; timezone?: string; method: string; message?: string } & Person)
+  | ({ kind: "consultation"; topic: string; counsellor?: string; date: string; time: string; timezone: string; method: string; message?: string } & Person)
   | ({ kind: "expert"; counsellor: string; topic: string; method: string; message?: string } & Person)
   | ({
       kind: "assessment";
@@ -23,7 +22,7 @@ export type Enquiry =
       Studies)
   | ({ kind: "scholarship"; qualification: string; country: string; programme?: string; funding: string; message?: string } & Person)
   | ({ kind: "visa"; country: string; stage: string; visaNeeds: string[]; message?: string } & Person)
-  | { kind: "callback"; name: string; phone: string; time: string; timezone?: string; topic: string; message?: string }
+  | { kind: "callback"; name: string; phone: string; time: string; timezone: string; topic: string; message?: string }
   | ({
       kind: "partnership";
       institution: string;
@@ -45,7 +44,7 @@ export type ListField = "assistance" | "visaNeeds" | "partnership";
 export type FormValues = Partial<Record<Exclude<FieldName, ListField>, string> & Record<ListField, string[]>>;
 export type FormErrors = Partial<Record<FieldName, string>>;
 
-/** Facts about the document itself, fixed when the review opens. */
+/** Facts about the document itself. */
 export type EnquiryMeta = { token: string; createdAt: Date; source: string };
 
 /** What a button, card or form hands over when it opens SmartConnect. */
@@ -53,10 +52,6 @@ export type EnquiryRequest = {
   kind: EnquiryKind;
   /** Context known from where the visitor clicked. Always editable. */
   values?: FormValues;
-  /** Readable name of the page or section, e.g. "Destinations page". */
+  /** Where on the page it was opened, e.g. "Finland card". The page name is added. */
   source?: string;
-  /** "review" skips the form because the page's own form was already valid. */
-  step?: "form" | "review";
-  /** The page's own form is still on screen, so "Edit details" returns to it. */
-  inline?: boolean;
 };

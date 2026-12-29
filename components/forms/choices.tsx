@@ -1,7 +1,9 @@
 import Image from "next/image";
 import { CircleHelp } from "lucide-react";
 import { programmes, universities } from "@/lib/site";
+import type { FieldDef } from "@/lib/smartconnect/forms";
 import { countries, programmeNames } from "@/lib/smartconnect/options";
+import { zoneLabel, zones } from "@/lib/smartconnect/time";
 import type { FieldName } from "@/lib/smartconnect/types";
 import Flag, { flagCode } from "../Flag";
 import type { PickerOption } from "../ui/PickerSheet";
@@ -36,4 +38,12 @@ const visual: Partial<Record<FieldName, PickerOption[]>> = {
   university: universities.map((u) => ({ value: u.name, label: u.name, hint: u.country, visual: <Flag country={u.country} round size={32} /> })),
 };
 
-export const choicesFor = (name: FieldName, options: string[] = []): PickerOption[] => visual[name] ?? options.map((o) => ({ value: o, label: o }));
+/** `day` decides between winter and summer names such as CET and CEST. */
+export function choicesFor(f: FieldDef, value: string, day: Date): PickerOption[] {
+  if (f.type === "zone") {
+    const ids = zones.map((z) => z.id);
+    // The visitor's own zone is offered even when it isn't one of the usual ones.
+    return (value && !ids.includes(value) ? [value, ...ids] : ids).map((id) => ({ value: id, label: zoneLabel(id, day) }));
+  }
+  return visual[f.name] ?? (f.options ?? []).map((o) => ({ value: o, label: o }));
+}

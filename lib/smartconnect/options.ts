@@ -26,7 +26,6 @@ export const topics = [
   "Career strategy",
   "Something else",
 ];
-export const times = ["Morning", "Afternoon", "Evening", "Any time"];
 export const methods = ["WhatsApp", "Phone call", "Email"];
 export const qualifications = ["Class 12 / high school", "Diploma", "Bachelor's degree", "Master's degree", "Other"];
 export const languageStatus = ["Test taken", "Test booked", "Preparing for a test", "Not started"];

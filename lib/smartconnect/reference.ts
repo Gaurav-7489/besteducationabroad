@@ -1,5 +1,6 @@
 // No 0/O, 1/I/L: these get read out over the phone.
 const ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
+export const TOKEN = new RegExp(`^[${ALPHABET}]{6}$`);
 
 /** Random part of a reference. Made on the device; it is a label for the conversation, not a registration number. */
 export function createToken(length = 6) {

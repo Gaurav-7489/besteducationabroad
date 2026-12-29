@@ -19,6 +19,7 @@ export default function FieldPicker({
   className,
   searchable,
   columns,
+  startAt,
 }: {
   label: string;
   options: PickerOption[];
@@ -29,7 +30,9 @@ export default function FieldPicker({
   placeholder?: string;
   className?: string;
   searchable?: boolean;
-  columns?: 1 | 2;
+  columns?: 1 | 2 | 4;
+  /** Option to scroll to when nothing is chosen yet. */
+  startAt?: string;
 }) {
   const [open, setOpen] = useState(false);
   const note = useId();
@@ -63,7 +66,7 @@ export default function FieldPicker({
           <FieldNote id={note} error={error} />
         </motion.div>
       )}
-      <PickerSheet open={open} onClose={() => setOpen(false)} title={label} options={options} value={value} searchable={searchable} columns={columns} onSelect={onChange} />
+      <PickerSheet open={open} onClose={() => setOpen(false)} title={label} options={options} value={value} searchable={searchable} columns={columns} startAt={startAt} onSelect={onChange} />
     </div>
   );
 }

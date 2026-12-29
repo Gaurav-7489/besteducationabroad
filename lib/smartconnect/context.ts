@@ -13,21 +13,14 @@ const page = (path: string) => pages[path] ?? (path.startsWith("/blogs/") ? { na
 export const pageTopic = (path: string) => page(path).topic;
 export const sourceName = (path: string, detail?: string) => (detail ? `${page(path).name}, ${detail}` : page(path).name);
 
-/** e.g. "Asia/Kolkata (GMT+5:30)" */
-export function localTimezone() {
-  try {
-    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone.replace("Asia/Calcutta", "Asia/Kolkata");
-    const offset = new Intl.DateTimeFormat("en", { timeZone: zone, timeZoneName: "shortOffset" }).formatToParts(new Date()).find((p) => p.type === "timeZoneName")?.value;
-    return offset ? `${zone} (${offset})` : zone;
-  } catch {
-    return "";
-  }
-}
-
 // What the visitor typed, kept in memory only until the page is closed or reloaded.
 let draft: { kind: EnquiryKind; values: FormValues } | undefined;
 export const saveDraft = (kind: EnquiryKind, values: FormValues) => {
   draft = { kind, values };
+};
+
+export const clearDraft = () => {
+  draft = undefined;
 };
 
 /** What the visitor just clicked wins over anything typed earlier; contact details carry over between forms. */

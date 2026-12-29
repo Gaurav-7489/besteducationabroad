@@ -1,10 +1,11 @@
 import type { EnquiryKind, FieldName } from "./types";
 import * as o from "./options";
+import { quarterHours } from "./time";
 
 export type FieldDef = {
   name: FieldName;
   label: string;
-  type: "text" | "email" | "tel" | "date" | "choice" | "chips" | "textarea";
+  type: "text" | "email" | "tel" | "date" | "time" | "zone" | "choice" | "chips" | "textarea";
   required?: boolean;
   options?: string[];
   placeholder?: string;
@@ -28,8 +29,8 @@ const assistance: FieldDef = { name: "assistance", label: "What would you like h
 const message: FieldDef = { name: "message", label: "Your message", type: "textarea", wide: true };
 const topic: FieldDef = { name: "topic", label: "Topic", type: "choice", options: o.topics, required: true, placeholder: "Choose a topic" };
 const method: FieldDef = { name: "method", label: "How should we contact you?", type: "choice", options: o.methods, required: true };
-const time: FieldDef = { name: "time", label: "Preferred time", type: "choice", options: o.times, required: true };
-const timezone: FieldDef = { name: "timezone", label: "Your time zone", type: "text", maxLength: 60 };
+const time: FieldDef = { name: "time", label: "Preferred time", type: "time", options: quarterHours, required: true, placeholder: "Choose a time" };
+const timezone: FieldDef = { name: "timezone", label: "Your time zone", type: "zone", required: true, placeholder: "Choose a time zone" };
 const qualification: FieldDef = { name: "qualification", label: "Highest qualification", type: "choice", options: o.qualifications, required: true };
 
 const study = [name, email, phone, country, programme, message, degree, intake, assistance];
@@ -57,7 +58,7 @@ export const forms: Record<EnquiryKind, FieldDef[]> = {
     { name: "date", label: "Preferred date", type: "date", required: true },
     time,
     method,
-    { ...timezone },
+    timezone,
     message,
     { name: "counsellor", label: "Preferred counsellor", type: "choice", options: o.counsellors, placeholder: "No preference", extra: true, wide: true },
   ],
@@ -105,7 +106,7 @@ export const forms: Record<EnquiryKind, FieldDef[]> = {
   callback: [
     { ...name },
     { ...phone, label: "Number to call" },
-    { ...time, label: "Best time to call" },
+    { ...time, label: "Preferred callback time" },
     { ...topic, label: "What is it about?" },
     timezone,
     message,

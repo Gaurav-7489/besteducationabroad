@@ -1,6 +1,6 @@
 import { bea } from "../config";
-import { formatCreated } from "../message";
 import type { EnquiryDocument, Look } from "../templates";
+import { formatDay } from "../time";
 import { flagSrc, loadFonts, loadImage } from "./assets";
 import { fields, label, monogram, section, type Images } from "./blocks";
 import { color, INNER, MARGIN, Painter, WIDTH } from "./painter";
@@ -132,7 +132,7 @@ function footer(p: Painter, doc: EnquiryDocument, t: Theme) {
   const from = p.fit(`From: ${doc.source}`, 520, { size: 29, color: "#c9cdc4", lineHeight: 42 }, 22);
   p.text(`From: ${doc.source}`, MARGIN, y + 90, 520, from);
   p.text(bea.website, MARGIN, y + 40, INNER, { size: 32, weight: 700, color: color.sun, lineHeight: 44 }, "right");
-  p.text(formatCreated(doc.createdAt), MARGIN, y + 90, INNER, { size: 29, color: "#c9cdc4", lineHeight: 42 }, "right");
+  p.text(formatDay(doc.createdAt), MARGIN, y + 90, INNER, { size: 29, color: "#c9cdc4", lineHeight: 42 }, "right");
   p.y = y + 176;
 }
 

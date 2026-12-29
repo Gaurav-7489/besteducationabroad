@@ -6,13 +6,13 @@ import { X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useLenis } from "lenis/react";
 import { usePathname } from "next/navigation";
-import { openEnquiry } from "@/lib/smartconnect/context";
-import EnquiryForm from "./forms/EnquiryForm";
+import EnquiryForm, { type Phase } from "./forms/EnquiryForm";
 import { useDialog } from "./ui/useDialog";
 
 /** The current site's "Start your study abroad journey" popup, shown once per session after the visitor scrolls into a page. */
 export default function JourneyPopup() {
   const [open, setOpen] = useState(false);
+  const [phase, setPhase] = useState<Phase>("form");
   const lenis = useLenis();
   const panel = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
@@ -49,7 +49,11 @@ export default function JourneyPopup() {
     };
   }, [pathname]);
 
-  useDialog(panel, open, () => setOpen(false));
+  // Stays open until the enquiry has an answer, so a failure is never missed.
+  const close = () => {
+    if (phase !== "sending") setOpen(false);
+  };
+  useDialog(panel, open, close);
 
   return (
     <AnimatePresence>
@@ -60,7 +64,7 @@ export default function JourneyPopup() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
         >
-          <motion.button tabIndex={-1} aria-label="Close" onClick={() => setOpen(false)} className="absolute inset-0 bg-ink/60" />
+          <motion.button tabIndex={-1} aria-label="Close" onClick={close} className="absolute inset-0 bg-ink/60" />
           <motion.div
             ref={panel}
             tabIndex={-1}
@@ -78,7 +82,7 @@ export default function JourneyPopup() {
               <Image src="/images/counselling.webp" alt="Student in a counselling session" fill sizes="400px" className="object-cover" />
             </div>
             <div className="p-6 pt-8 sm:p-10">
-              <button onClick={() => setOpen(false)} aria-label="Close popup" className="absolute right-3 top-3 inline-flex size-11 items-center justify-center rounded-full transition hover:rotate-90 hover:bg-ink/5">
+              <button onClick={close} disabled={phase === "sending"} aria-label="Close popup" className="absolute right-3 top-3 inline-flex size-11 items-center justify-center rounded-full transition hover:rotate-90 hover:bg-ink/5">
                 <X className="size-5" />
               </button>
               <span className="text-xs uppercase tracking-[0.18em] text-muted">Free profile assessment</span>
@@ -87,14 +91,7 @@ export default function JourneyPopup() {
               </h2>
               <p className="mt-3 text-sm text-muted">Tell BEA where you want to study and a counsellor can help you shortlist programmes that match your profile.</p>
               <div className="mt-6">
-                <EnquiryForm
-                  only={["name", "email", "phone", "country"]}
-                  cta="Review enquiry"
-                  onValid={(kind, values) => {
-                    setOpen(false);
-                    openEnquiry({ kind, values, step: "review", source: "journey popup" });
-                  }}
-                />
+                <EnquiryForm only={["name", "email", "phone", "country"]} source="journey popup" onPhase={setPhase} />
               </div>
             </div>
           </motion.div>

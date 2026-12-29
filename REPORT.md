@@ -18,7 +18,7 @@ Stack: Next.js 16 · React 19 · Tailwind CSS v4 · Motion (Framer Motion) · Le
 | Console / runtime errors | ✅ None |
 | Security headers | ✅ CSP, HSTS, frame/clickjacking, MIME sniffing, referrer, permissions |
 | Dependencies | ✅ `npm audit`: 0 vulnerabilities |
-| Forms | ✅ Create an enquiry card the visitor sends to BEA (see `docs/smartconnect/README.md`) |
+| Forms | ⚠️ Send an enquiry card to BEA by email and WhatsApp once credentials are set (see `docs/smartconnect/README.md`) |
 | Blog articles | ⚠️ Summaries only. Full article text was not in the saved pages |
 
 ---
@@ -165,7 +165,7 @@ Automated checks on **26 routes** (all pages, every blog post, the redirect and 
 
 ## 8. To do / known limitations
 
-1. **Forms**: done. Enquiries go to BEA through WhatsApp, email or phone, sent by the visitor (`docs/smartconnect/README.md`).
+1. **Forms**: built, waiting for email and WhatsApp credentials. Until then submissions show an error (`docs/smartconnect/README.md`).
 2. **Blog articles**: only the summaries were in the saved pages. Paste the full text per article (`app/blogs/[slug]/page.tsx`, or move posts to MDX or a CMS).
 3. **Missing images**: Diaconia and Algoma logos (add to `public/images/unis/`, set `logo` in `lib/site.ts`). The 6 page-2 blog posts reuse existing photos until their own images are added.
 4. **Verify once on the live site**: Google Translate, YouTube thumbnails and the contact map (all blocked in the build environment, allowed by the CSP).

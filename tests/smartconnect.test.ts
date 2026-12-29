@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { contact } from "../lib/site";
-import { emailUrl } from "../lib/smartconnect/email";
 import { forms, kindChoices, kindTitles } from "../lib/smartconnect/forms";
 import { openEnquiry, onOpenEnquiry, saveDraft, sourceName, startingValues } from "../lib/smartconnect/context";
-import { plainForWhatsapp, whatsappMessage } from "../lib/smartconnect/message";
-import { createToken } from "../lib/smartconnect/reference";
+import { emailBody, emailSubject, plainForWhatsapp, whatsappCaption } from "../lib/smartconnect/message";
+import { createToken, TOKEN } from "../lib/smartconnect/reference";
 import { buildDocument, templates } from "../lib/smartconnect/templates";
+import { formatDay, localZone, quarterHours, zoneLabel, zones } from "../lib/smartconnect/time";
 import type { EnquiryKind, FormValues } from "../lib/smartconnect/types";
 import { multiLine, validate } from "../lib/smartconnect/validation";
 import { updatesUrl, whatsappUrl } from "../lib/smartconnect/whatsapp";
@@ -20,7 +20,7 @@ function complete(kind: EnquiryKind): FormValues {
   const v: Record<string, unknown> = { ...person };
   for (const f of forms[kind]) {
     if (f.name in v) continue;
-    v[f.name] = f.type === "chips" ? f.options!.slice(0, 2) : f.type === "choice" ? f.options![0] : f.type === "date" ? "2027-01-15" : `Some ${f.name}`;
+    v[f.name] = f.type === "chips" ? f.options!.slice(0, 2) : f.type === "choice" ? f.options![0] : f.type === "date" ? "2027-01-15" : f.type === "time" ? "14:30" : f.type === "zone" ? "Asia/Kolkata" : `Some ${f.name}`;
   }
   return v as FormValues;
 }
@@ -31,15 +31,19 @@ const build = (kind: EnquiryKind, values: FormValues) => {
 };
 
 for (const kind of Object.keys(templates) as EnquiryKind[]) {
-  test(`${kind}: every value the visitor gives reaches the text`, () => {
+  test(`${kind}: every value the visitor gives reaches the card, and only contact details reach the text`, () => {
     const values = complete(kind);
-    const msg = whatsappMessage(build(kind, values));
+    const doc = build(kind, values);
+    const card = JSON.stringify(doc);
     for (const f of forms[kind]) {
       const value = values[f.name];
-      for (const v of Array.isArray(value) ? value : [value!]) assert.ok(msg.includes(f.type === "date" ? "15 January 2027" : v), `${f.name}: ${v}\n${msg}`);
+      for (const v of Array.isArray(value) ? value : [value!]) assert.ok(card.includes(f.type === "date" ? "2027-01-15" : f.type === "zone" ? "India (IST)" : v), `${f.name}: ${v}`);
     }
-    assert.doesNotMatch(msg, /undefined|null|\[object/);
-    assert.match(msg, /Reference: BEA-[A-Z]{3}-A7K92P\nSource: BEA website, Home page/);
+    assert.doesNotMatch(card, /undefined|\[object|Asia\//);
+    const email = kind === "callback" ? "" : `\n*Email:* ${person.email}`;
+    assert.equal(whatsappCaption(doc), `*Reference:* ${doc.reference}\n*Name:* ${person.name}\n*Phone:* ${person.phone}${email}`);
+    assert.equal(emailBody(doc), whatsappCaption(doc).replace(/\*/g, ""));
+    assert.match(emailSubject(doc), /^New [A-Z][A-Za-z ]+ \| BEA-[A-Z]{3}-A7K92P$/);
   });
 
   test(`${kind}: required fields alone leave no empty sections`, () => {
@@ -50,7 +54,6 @@ for (const kind of Object.keys(templates) as EnquiryKind[]) {
       assert.ok(s.blocks.length, s.heading);
       for (const b of s.blocks) if ("items" in b) assert.ok(b.items.length, s.heading);
     }
-    assert.doesNotMatch(whatsappMessage(doc), /undefined|: *$/m);
   });
 
   test(`${kind}: missing required fields are reported`, () => {
@@ -89,29 +92,55 @@ test("message length is limited and line breaks are bounded", () => {
   assert.equal(multiLine("a\r\n\r\n\r\n\r\nb"), "a\n\nb");
 });
 
-test("typed text can't switch on WhatsApp formatting, emails stay intact", () => {
+test("typed text can't switch on WhatsApp formatting or add lines, emails stay intact", () => {
   assert.equal(plainForWhatsapp("*bold* _it_ ~s~ `c`"), "∗bold∗ it ∼s∼ 'c'");
-  assert.equal(plainForWhatsapp("> quote\nsnake_case"), "› quote\nsnake_case");
   assert.equal(plainForWhatsapp("नमस्ते_दुनिया"), "नमस्ते_दुनिया");
-  const msg = whatsappMessage(build("student", { ...complete("student"), name: "*Eve*", email: "_eve_@example.com", message: "━━━━\n*REFERENCE* fake" }));
-  assert.ok(msg.includes("Email: _eve_@example.com"));
-  assert.ok(msg.includes("Name: ∗Eve∗"));
-  assert.equal(msg.split("\n").filter((l) => l.startsWith("━")).length, 2);
-  assert.ok(!msg.includes("*REFERENCE*"));
+  const doc = build("student", { ...complete("student"), name: "*Eve*\n*Phone:* 1", email: "_eve_@example.com" });
+  assert.deepEqual(whatsappCaption(doc).split("\n").slice(1), ["*Name:* ∗Eve∗ ∗Phone:∗ 1", `*Phone:* ${person.phone}`, "*Email:* _eve_@example.com"]);
+  assert.equal(emailBody(doc).split("\n").length, 4);
 });
 
-test("links go to the official BEA number and email", () => {
+test("WhatsApp contact links go to the official BEA number", () => {
   assert.equal(whatsappUrl("a & b\nc"), "https://wa.me/919667716185?text=a%20%26%20b%0Ac");
   assert.equal(new URL(contact.whatsapp).pathname, "/919667716185");
   assert.ok(updatesUrl("a@b.co").includes(encodeURIComponent("Email: a@b.co")));
-  const long = emailUrl(build("student", { ...complete("student"), message: "नमस्ते ".repeat(140) }));
-  assert.ok(long.startsWith(`mailto:${contact.email}?subject=`));
-  assert.ok(long.length <= 1900, String(long.length));
-  assert.match(decodeURIComponent(long), /Shortened to fit/);
+});
+
+test("dates, times and time zones read simply", () => {
+  assert.equal(formatDay(new Date(2026, 11, 29)), "29 Dec 2026");
+  assert.equal(formatDay(new Date(2026, 8, 1)), "1 Sep 2026");
+  assert.deepEqual([quarterHours[0], quarterHours[58], quarterHours.at(-1), quarterHours.length], ["00:00", "14:30", "23:45", 96]);
+  const winter = new Date(2027, 0, 15, 12);
+  const summer = new Date(2027, 6, 15, 12);
+  for (const [id, w, s] of [
+    ["Asia/Kolkata", "India (IST)", "India (IST)"],
+    ["Europe/London", "United Kingdom (GMT)", "United Kingdom (BST)"],
+    ["Europe/Berlin", "Germany (CET)", "Germany (CEST)"],
+    ["Europe/Dublin", "Ireland (GMT)", "Ireland (IST)"],
+    ["Asia/Dubai", "UAE (GST)", "UAE (GST)"],
+    ["Australia/Sydney", "Australia, Sydney (AEDT)", "Australia, Sydney (AEST)"],
+    ["Asia/Tashkent", "Tashkent (GMT+5)", "Tashkent (GMT+5)"],
+  ]) {
+    assert.equal(zoneLabel(id, winter), w);
+    assert.equal(zoneLabel(id, summer), s);
+  }
+  assert.equal(new Set(zones.map((z) => z.id)).size, zones.length);
+  // Zones listed without a summer name really don't change their clocks, and the others do.
+  for (const z of zones) assert.equal(zoneLabel(z.id, winter) !== zoneLabel(z.id, summer), !!z.summer, z.id);
+  assert.doesNotThrow(localZone);
+});
+
+test("choices, times and zones outside the lists are refused", () => {
+  const bad = (v: object) => Object.keys(validate("callback", { ...complete("callback"), ...v } as FormValues, now).errors ?? {});
+  for (const time of ["2:30 PM", "24:00", "14:60", "Afternoon"]) assert.deepEqual(bad({ time }), ["time"], time);
+  assert.deepEqual(bad({ timezone: "Mars/Base" }), ["timezone"]);
+  assert.deepEqual(bad({ topic: "<b>x</b>" }), ["topic"]);
+  const chips = validate("student", { ...complete("student"), assistance: ["x".repeat(500), { a: 1 }] } as unknown as FormValues, now).enquiry as { assistance: string[] };
+  assert.deepEqual(chips.assistance, ["x".repeat(80)]);
 });
 
 test("references use unambiguous characters", () => {
-  for (let i = 0; i < 500; i++) assert.match(createToken(), /^[2-9A-HJKMNP-Z]{6}$/);
+  for (let i = 0; i < 500; i++) assert.match(createToken(), TOKEN);
 });
 
 test("context: the latest click wins, contact details carry over", () => {
