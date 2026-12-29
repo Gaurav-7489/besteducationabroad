@@ -1,41 +1,37 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { Loader2, Plus, Send } from "lucide-react";
-import { usePathname } from "next/navigation";
+import { Check, Copy, Mail, Plus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import clsx from "clsx";
-import { bea, MESSAGE_LIMIT, PRIVACY_NOTE } from "@/lib/smartconnect/config";
-import { clearDraft, saveDraft, sourceName } from "@/lib/smartconnect/context";
+import { bea, MESSAGE_LIMIT } from "@/lib/smartconnect/config";
+import { saveDraft } from "@/lib/smartconnect/context";
 import { forms, kindChoices, type FieldDef } from "@/lib/smartconnect/forms";
-import { submitEnquiry, type Sent } from "@/lib/smartconnect/submit";
+import { enquiryGmailUrl, enquiryMailto, enquiryText, enquiryWhatsappUrl } from "@/lib/smartconnect/message";
 import { localZone, parseDay } from "@/lib/smartconnect/time";
-import type { EnquiryKind, FieldName, FormErrors, FormValues } from "@/lib/smartconnect/types";
+import type { Enquiry, EnquiryKind, FieldName, FormErrors, FormValues } from "@/lib/smartconnect/types";
 import { isoDate, validate } from "@/lib/smartconnect/validation";
 import { play } from "@/lib/sound";
+import { WhatsappIcon } from "../icons";
 import { Button } from "../ui/Button";
 import { choicesFor } from "./choices";
-import EnquirySent from "./EnquirySent";
 import { Input, Textarea } from "./Field";
 import FieldPicker from "./FieldPicker";
 
 const ease = [0.16, 1, 0.3, 1] as const;
+const linkCls = "inline-flex min-h-11 items-center gap-1.5 text-sm font-medium underline underline-offset-4";
 const kinds = kindChoices.map((k) => ({ value: k.kind, label: k.label, hint: k.hint }));
 
-export type Phase = "form" | "sending" | "sent";
-
 /**
- * The enquiry form used across the site. One press of Submit Enquiry draws the
- * card and has the server send it to BEA; the visitor does nothing else.
+ * The enquiry form used across the site. It opens WhatsApp or email with the
+ * details written out for BEA; the visitor presses Send there.
  */
 export default function EnquiryForm({
   kind: startKind = "student",
   initial,
   switchable = true,
   only,
-  source = "enquiry form",
   onChange,
-  onPhase,
 }: {
   kind?: EnquiryKind;
   initial?: FormValues;
@@ -43,21 +39,14 @@ export default function EnquiryForm({
   switchable?: boolean;
   /** Short version with just these fields. The kind's required fields must be among them. */
   only?: FieldName[];
-  source?: string;
   onChange?: (kind: EnquiryKind, values: FormValues) => void;
-  /** Lets a popup around the form stay open while sending and drop its heading afterwards. */
-  onPhase?: (phase: Phase) => void;
 }) {
   const [kind, setKind] = useState(startKind);
   const [values, setValues] = useState<FormValues>(initial ?? {});
   const [errors, setErrors] = useState<FormErrors>({});
   const [checked, setChecked] = useState(false);
-  const [phase, setPhaseState] = useState<Phase>("form");
-  const [sent, setSent] = useState<Sent>();
-  const [failed, setFailed] = useState(false);
-  const busy = useRef(false);
-  const problem = useRef<HTMLDivElement>(null);
-  const pathname = usePathname();
+  const [opened, setOpened] = useState<{ by: "whatsapp" | "email"; enquiry: Enquiry }>();
+  const [copied, setCopied] = useState(false);
   const [today, setToday] = useState<string>();
   const form = useRef<HTMLFormElement>(null);
 
@@ -70,6 +59,7 @@ export default function EnquiryForm({
     setValues(next);
     saveDraft(kind, next);
     onChange?.(kind, next);
+    setOpened(undefined);
   };
   const set = (name: FieldName, value: string | string[]) => {
     update({ ...values, [name]: value });
@@ -88,38 +78,18 @@ export default function EnquiryForm({
     // Only after a submit, not while errors are being cleared by typing.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [checked]);
-  useEffect(() => {
-    if (failed) problem.current?.focus();
-  }, [failed]);
 
-  const setPhase = (p: Phase) => {
-    setPhaseState(p);
-    onPhase?.(p);
-  };
-
-  const submit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (busy.current) return;
-    const website = String(new FormData(e.currentTarget).get("website") ?? "");
-    const result = validate(kind, values);
-    setErrors(result.errors ?? {});
+  const send = (by: "whatsapp" | "email") => {
+    const { enquiry, errors: found } = validate(kind, values);
+    setErrors(found ?? {});
     setChecked((c) => !c);
-    setFailed(false);
-    if (result.errors) return play("error");
-    busy.current = true;
-    setPhase("sending");
-    try {
-      setSent(await submitEnquiry(kind, values, sourceName(pathname, source), website));
-      clearDraft();
-      play("select");
-      setPhase("sent");
-    } catch {
-      play("error");
-      setPhase("form");
-      setFailed(true);
-    } finally {
-      busy.current = false;
-    }
+    if (!enquiry) return play("error");
+    play("select");
+    setCopied(false);
+    setOpened({ by, enquiry });
+    // Straight from the tap, so browsers don't treat it as an unwanted popup.
+    if (by === "whatsapp") window.open(enquiryWhatsappUrl(enquiry), "_blank", "noopener,noreferrer");
+    else window.location.href = enquiryMailto(enquiry);
   };
 
   const render = (f: FieldDef) => {
@@ -180,80 +150,75 @@ export default function EnquiryForm({
     return <Input key={f.name} {...common} type={f.type} hint={f.hint} maxLength={f.maxLength} min={f.type === "date" ? today : undefined} onChange={(e) => set(f.name, e.target.value)} />;
   };
 
-  const again = () => {
-    setValues({ timezone: values.timezone });
-    setSent(undefined);
-    setMore(false);
-    setPhase("form");
-  };
-
-  if (phase === "sent" && sent) return <EnquirySent sent={sent} onAgain={again} />;
-  const sending = phase === "sending";
-
   return (
-    <form ref={form} onSubmit={submit} noValidate aria-busy={sending}>
-      <fieldset disabled={sending} className="grid min-w-0 grid-cols-1 gap-3 transition-opacity duration-300 disabled:opacity-70 sm:grid-cols-2">
-        {/* Left empty by people; bots that fill every field give themselves away. */}
-        <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
-        {switchable && !only && (
-          <FieldPicker
-            label="How can we help?"
-            options={kinds}
-            value={kind}
-            onChange={(v) => {
-              const next = v as EnquiryKind;
-              setKind(next);
-              setErrors({});
-              saveDraft(next, values);
-              onChange?.(next, values);
-            }}
-            className="sm:col-span-2"
-          />
-        )}
-        {main.map(render)}
-        {extra.length > 0 && (
-          <div className="sm:col-span-2">
-            <button type="button" onClick={() => setMore(!more)} aria-expanded={more} className="inline-flex min-h-11 items-center gap-2 px-1 text-sm font-medium underline-offset-4 hover:underline">
-              <Plus className={clsx("size-4 transition-transform duration-300", more && "rotate-45")} />
-              {more ? "Hide extra details" : "Add more detail (optional)"}
-            </button>
-            <AnimatePresence initial={false}>
-              {more && (
-                <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.4, ease }} className="-mx-1.5 overflow-hidden">
-                  <div className="grid grid-cols-1 gap-3 px-1.5 pb-1.5 pt-2 sm:grid-cols-2">{extra.map(render)}</div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-        )}
-        <div className="flex flex-wrap items-center justify-between gap-4 pt-2 sm:col-span-2">
-          <p className="min-w-44 max-w-xs flex-1 text-xs text-muted">{PRIVACY_NOTE}</p>
-          <Button
-            type="submit"
-            variant="dark"
-            size="lg"
-            disabled={sending}
-            icon={sending ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4 transition-transform duration-500 ease-out-expo group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />}
-          >
-            <span key={phase}>{sending ? "Submitting your enquiry..." : "Submit Enquiry"}</span>
-          </Button>
-          <span role="status" className="sr-only">
-            {sending ? "Submitting your enquiry..." : ""}
-          </span>
+    <form
+      ref={form}
+      onSubmit={(e) => {
+        e.preventDefault();
+        send("whatsapp");
+      }}
+      noValidate
+      className="grid grid-cols-1 gap-3 sm:grid-cols-2"
+    >
+      {switchable && !only && (
+        <FieldPicker
+          label="How can we help?"
+          options={kinds}
+          value={kind}
+          onChange={(v) => {
+            const next = v as EnquiryKind;
+            setKind(next);
+            setErrors({});
+            saveDraft(next, values);
+            onChange?.(next, values);
+            setOpened(undefined);
+          }}
+          className="sm:col-span-2"
+        />
+      )}
+      {main.map(render)}
+      {extra.length > 0 && (
+        <div className="sm:col-span-2">
+          <button type="button" onClick={() => setMore(!more)} aria-expanded={more} className="inline-flex min-h-11 items-center gap-2 px-1 text-sm font-medium underline-offset-4 hover:underline">
+            <Plus className={clsx("size-4 transition-transform duration-300", more && "rotate-45")} />
+            {more ? "Hide extra details" : "Add more detail (optional)"}
+          </button>
+          <AnimatePresence initial={false}>
+            {more && (
+              <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.4, ease }} className="-mx-1.5 overflow-hidden">
+                <div className="grid grid-cols-1 gap-3 px-1.5 pb-1.5 pt-2 sm:grid-cols-2">{extra.map(render)}</div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
-        {failed && !sending && (
-          <div ref={problem} tabIndex={-1} role="alert" className="rounded-2xl border border-[#c2410c]/40 bg-white p-4 text-[15px] outline-none sm:col-span-2">
-            <p className="font-bold">We couldn&apos;t submit your enquiry right now.</p>
-            <p className="mt-1">
-              Please try again. Your details are still here. You can also call{" "}
-              <a href={bea.phoneHref} className="whitespace-nowrap underline underline-offset-4">
-                {bea.phoneDisplay}
-              </a>
-              .
+      )}
+      <div className="flex flex-wrap gap-3 pt-2 sm:col-span-2">
+        <Button type="submit" variant="dark" size="lg" mobileFull className="max-sm:w-full" icon={<WhatsappIcon className="size-4" />}>
+          Send on WhatsApp
+        </Button>
+        <Button onClick={() => send("email")} variant="outline" size="lg" mobileFull className="max-sm:w-full" icon={<Mail className="size-4" />}>
+          Send by email
+        </Button>
+      </div>
+      <div role="status" className="sm:col-span-2">
+        {opened && (
+          <div className="rounded-2xl border border-line bg-white p-4 text-[15px]">
+            <p className="font-bold">{opened.by === "whatsapp" ? "Press Send in WhatsApp to finish." : "Press Send in your email to finish."}</p>
+            <p className="mt-1 text-sm text-muted">
+              Didn&apos;t open? {opened.by === "email" && <>Write to {bea.email} or use one of these.</>}
             </p>
+            <div className="flex flex-wrap gap-x-5">
+              <a href={opened.by === "whatsapp" ? enquiryWhatsappUrl(opened.enquiry) : enquiryGmailUrl(opened.enquiry)} target="_blank" rel="noreferrer" className={linkCls}>
+                {opened.by === "whatsapp" ? "Open WhatsApp" : "Open in Gmail"}
+              </a>
+              <button type="button" onClick={() => void navigator.clipboard.writeText(enquiryText(opened.enquiry)).then(() => setCopied(true), () => {})} className={linkCls}>
+                {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
+                <span key={String(copied)}>{copied ? "Copied" : "Copy details"}</span>
+              </button>
+            </div>
           </div>
         )}
-      </fieldset>
+      </div>
     </form>
   );
 }

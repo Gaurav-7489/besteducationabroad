@@ -133,7 +133,7 @@ export default function Header() {
             <SoundToggle />
             <LanguageSwitcher />
             <span className="hidden md:block">
-              <EnquiryButton enquiry={{ kind: "assessment", source: "header" }} className="whitespace-nowrap">Free assessment</EnquiryButton>
+              <EnquiryButton enquiry={{ kind: "assessment" }} className="whitespace-nowrap">Free assessment</EnquiryButton>
             </span>
             <button
               onClick={() => setOpen((o) => !o)}

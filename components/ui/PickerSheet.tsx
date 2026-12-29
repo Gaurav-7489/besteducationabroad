@@ -57,7 +57,7 @@ export default function PickerSheet({
     setQ("");
     const start = value || startAt;
     const item = start && list.current?.querySelector<HTMLElement>(`[data-value="${CSS.escape(start)}"]`);
-    if (item && list.current) list.current.scrollTop = item.offsetTop - list.current.offsetTop - 8;
+    if (item && list.current) list.current.scrollTop = item.offsetTop - list.current.offsetTop - (columns === 4 ? 56 : 8); // room for the pinned first option
     const t = setTimeout(() => input.current?.focus(), 250);
     return () => {
       clearTimeout(t);
@@ -119,7 +119,7 @@ export default function PickerSheet({
               {filtered.map((o) => {
                 const active = o.value === value;
                 return (
-                  <li key={o.value}>
+                  <li key={o.value} className={columns === 4 && o.label.length > 5 ? "sticky top-0 z-10 col-span-4 bg-paper" : undefined}>
                     <button
                       type="button"
                       role="option"

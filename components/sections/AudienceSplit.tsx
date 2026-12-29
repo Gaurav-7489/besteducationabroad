@@ -115,7 +115,7 @@ export default function AudienceSplit() {
               ))}
             </ul>
             <div className="mt-9">
-              <EnquiryButton enquiry={{ kind: "assessment", source: "student services" }}>Get your eligibility assessment</EnquiryButton>
+              <EnquiryButton enquiry={{ kind: "assessment" }}>Get your eligibility assessment</EnquiryButton>
             </div>
             {/* Phones: the player runs to the card's edges, so it is as wide as it can be. */}
             <div className="-mx-5 -mb-5 mt-8 sm:mx-0 sm:mb-0 sm:mt-10">

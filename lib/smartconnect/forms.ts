@@ -1,6 +1,6 @@
 import type { EnquiryKind, FieldName } from "./types";
 import * as o from "./options";
-import { quarterHours } from "./time";
+import { ANY_TIME, quarterHours } from "./time";
 
 export type FieldDef = {
   name: FieldName;
@@ -29,7 +29,7 @@ const assistance: FieldDef = { name: "assistance", label: "What would you like h
 const message: FieldDef = { name: "message", label: "Your message", type: "textarea", wide: true };
 const topic: FieldDef = { name: "topic", label: "Topic", type: "choice", options: o.topics, required: true, placeholder: "Choose a topic" };
 const method: FieldDef = { name: "method", label: "How should we contact you?", type: "choice", options: o.methods, required: true };
-const time: FieldDef = { name: "time", label: "Preferred time", type: "time", options: quarterHours, required: true, placeholder: "Choose a time" };
+const time: FieldDef = { name: "time", label: "Preferred time", type: "time", options: [ANY_TIME, ...quarterHours], required: true, placeholder: "Choose a time" };
 const timezone: FieldDef = { name: "timezone", label: "Your time zone", type: "zone", required: true, placeholder: "Choose a time zone" };
 const qualification: FieldDef = { name: "qualification", label: "Highest qualification", type: "choice", options: o.qualifications, required: true };
 
@@ -55,7 +55,7 @@ export const forms: Record<EnquiryKind, FieldDef[]> = {
     email,
     phone,
     { ...topic, label: "What would you like to discuss?", wide: true },
-    { name: "date", label: "Preferred date", type: "date", required: true },
+    { name: "date", label: "Preferred date", type: "date", hint: "Leave empty if you're not sure." },
     time,
     method,
     timezone,
@@ -111,6 +111,7 @@ export const forms: Record<EnquiryKind, FieldDef[]> = {
     timezone,
     message,
   ],
+  other: [name, email, phone, { ...message, label: "What are you looking for?", required: true }],
   partnership: [
     { name: "institution", label: "Institution name", type: "text", required: true, wide: true, autoComplete: "organization", maxLength: 140 },
     { name: "institutionCountry", label: "Country", type: "text", required: true, autoComplete: "country-name", maxLength: 60 },
@@ -133,6 +134,7 @@ export const kindChoices: { kind: EnquiryKind; label: string; hint: string }[] =
   { kind: "visa", label: "Visa assistance", hint: "Documents, application and travel" },
   { kind: "callback", label: "Request a callback", hint: "We call you" },
   { kind: "partnership", label: "University partnership", hint: "For institutions entering India" },
+  { kind: "other", label: "Something else / not sure", hint: "Tell us in your own words" },
 ];
 
 export const kindTitles: Record<EnquiryKind, string> = {
@@ -146,4 +148,20 @@ export const kindTitles: Record<EnquiryKind, string> = {
   visa: "Get visa assistance",
   callback: "Request a callback",
   partnership: "Discuss a partnership",
+  other: "How can we help?",
+};
+
+/** First line of the WhatsApp message and subject of the email. */
+export const kindSubjects: Record<EnquiryKind, string> = {
+  student: "New Student Enquiry",
+  destination: "New Destination Enquiry",
+  university: "New University Enquiry",
+  consultation: "New Consultation Request",
+  expert: "New Expert Consultation Request",
+  assessment: "New Profile Assessment Request",
+  scholarship: "New Scholarship Enquiry",
+  visa: "New Visa Assistance Enquiry",
+  callback: "New Callback Request",
+  partnership: "New University Partnership",
+  other: "New General Enquiry",
 };

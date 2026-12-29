@@ -89,7 +89,7 @@ function Card({ d, i, total, progress }: { d: (typeof destinations)[number]; i: 
             </div>
           )}
           <div className="mt-auto pt-5 sm:pt-8">
-            <EnquiryButton enquiry={{ kind: "destination", values: { country: d.country === "Europe & USA" ? "" : d.country }, source: `${d.country} card` }} mobileFull>
+            <EnquiryButton enquiry={{ kind: "destination", values: { country: d.country === "Europe & USA" ? "" : d.country } }} mobileFull>
               Plan {d.country === "Europe & USA" ? "my options" : `${d.country}`}
             </EnquiryButton>
           </div>

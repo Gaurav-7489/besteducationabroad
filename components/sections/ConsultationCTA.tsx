@@ -20,7 +20,7 @@ export default function ConsultationCTA() {
             Receive expert guidance on university selection, scholarships, admissions, and visa planning from an experienced international education advisor.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <EnquiryButton enquiry={{ kind: "consultation", source: "consultation banner" }} variant="sun" size="lg">Book a Consultation</EnquiryButton>
+            <EnquiryButton enquiry={{ kind: "consultation" }} variant="sun" size="lg">Book a Consultation</EnquiryButton>
             <Button href={whatsappHello("a consultation")} variant="outline-light" size="lg">Contact our Team</Button>
           </div>
         </Reveal>

@@ -1,18 +1,15 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { contact } from "../lib/site";
-import { forms, kindChoices, kindTitles } from "../lib/smartconnect/forms";
-import { openEnquiry, onOpenEnquiry, saveDraft, sourceName, startingValues } from "../lib/smartconnect/context";
-import { emailBody, emailSubject, plainForWhatsapp, whatsappCaption } from "../lib/smartconnect/message";
-import { createToken, TOKEN } from "../lib/smartconnect/reference";
-import { buildDocument, templates } from "../lib/smartconnect/templates";
-import { formatDay, localZone, quarterHours, zoneLabel, zones } from "../lib/smartconnect/time";
+import { forms, kindChoices, kindSubjects, kindTitles } from "../lib/smartconnect/forms";
+import { openEnquiry, onOpenEnquiry, saveDraft, startingValues } from "../lib/smartconnect/context";
+import { details, enquiryGmailUrl, enquiryMailto, enquiryWhatsappUrl, plainForWhatsapp } from "../lib/smartconnect/message";
+import { ANY_TIME, formatDay, localZone, quarterHours, zoneLabel, zones } from "../lib/smartconnect/time";
 import type { EnquiryKind, FormValues } from "../lib/smartconnect/types";
 import { multiLine, validate } from "../lib/smartconnect/validation";
 import { updatesUrl, whatsappUrl } from "../lib/smartconnect/whatsapp";
 
 const now = new Date("2026-12-29T10:00:00");
-const meta = { token: "A7K92P", createdAt: now, source: "Home page" };
 const person = { name: "Aditya Sharma", email: "aditya_s@example.com", phone: "+91 98000 00000" };
 
 /** A valid value for every field a kind asks for. */
@@ -27,33 +24,38 @@ function complete(kind: EnquiryKind): FormValues {
 const build = (kind: EnquiryKind, values: FormValues) => {
   const r = validate(kind, values, now);
   assert.ok(r.enquiry, JSON.stringify(r.errors));
-  return buildDocument(r.enquiry, meta);
+  return r.enquiry;
 };
 
-for (const kind of Object.keys(templates) as EnquiryKind[]) {
-  test(`${kind}: every value the visitor gives reaches the card, and only contact details reach the text`, () => {
+for (const kind of Object.keys(forms) as EnquiryKind[]) {
+  test(`${kind}: everything filled in reaches WhatsApp and email, addressed to BEA`, () => {
     const values = complete(kind);
-    const doc = build(kind, values);
-    const card = JSON.stringify(doc);
-    for (const f of forms[kind]) {
-      const value = values[f.name];
-      for (const v of Array.isArray(value) ? value : [value!]) assert.ok(card.includes(f.type === "date" ? "2027-01-15" : f.type === "zone" ? "India (IST)" : v), `${f.name}: ${v}`);
+    const e = build(kind, values);
+    const wa = new URL(enquiryWhatsappUrl(e));
+    const mail = new URL(enquiryMailto(e));
+    const gmail = new URL(enquiryGmailUrl(e)).searchParams;
+    assert.equal(wa.origin + wa.pathname, "https://wa.me/919667716185");
+    assert.equal(mail.pathname, "info@besteducationabroad.in");
+    assert.equal(gmail.get("to"), "info@besteducationabroad.in");
+    assert.equal(mail.searchParams.get("subject"), `${kindSubjects[kind]}: ${person.name}`);
+    const texts = [wa.searchParams.get("text")!, mail.searchParams.get("body")!, gmail.get("body")!];
+    for (const text of texts) {
+      assert.doesNotMatch(text, /undefined|\[object|Asia\//);
+      for (const f of forms[kind]) {
+        const value = values[f.name];
+        for (const v of Array.isArray(value) ? value : [value!]) assert.ok(text.includes(f.type === "date" ? "15 Jan 2027" : f.type === "zone" ? "14:30, India (IST)" : v), `${f.name}: ${v}\n${text}`);
+      }
     }
-    assert.doesNotMatch(card, /undefined|\[object|Asia\//);
-    const email = kind === "callback" ? "" : `\n*Email:* ${person.email}`;
-    assert.equal(whatsappCaption(doc), `*Reference:* ${doc.reference}\n*Name:* ${person.name}\n*Phone:* ${person.phone}${email}`);
-    assert.equal(emailBody(doc), whatsappCaption(doc).replace(/\*/g, ""));
-    assert.match(emailSubject(doc), /^New [A-Z][A-Za-z ]+ \| BEA-[A-Z]{3}-A7K92P$/);
   });
 
-  test(`${kind}: required fields alone leave no empty sections`, () => {
+  test(`${kind}: required fields alone give no empty lines`, () => {
     const all = complete(kind);
-    const values = Object.fromEntries(forms[kind].filter((f) => f.required).map((f) => [f.name, all[f.name]]));
-    const doc = build(kind, values);
-    for (const s of doc.sections) {
-      assert.ok(s.blocks.length, s.heading);
-      for (const b of s.blocks) if ("items" in b) assert.ok(b.items.length, s.heading);
-    }
+    const e = build(kind, Object.fromEntries(forms[kind].filter((f) => f.required).map((f) => [f.name, all[f.name]])));
+    for (const [label, value] of details(e)) assert.ok(label && value);
+  });
+
+  test(`${kind}: every list has a way out for people who aren't sure`, () => {
+    for (const f of forms[kind]) if (f.type === "choice" || f.type === "chips" || f.type === "time") assert.ok(f.options!.some((o) => /not sure|any of these/i.test(o)), f.name);
   });
 
   test(`${kind}: missing required fields are reported`, () => {
@@ -62,11 +64,7 @@ for (const kind of Object.keys(templates) as EnquiryKind[]) {
   });
 }
 
-test("reference codes and file names are unique per template", () => {
-  const codes = Object.values(templates).map((t) => t.code);
-  assert.equal(new Set(codes).size, codes.length);
-  assert.equal(build("student", complete("student")).fileName, "BEA-Student-Enquiry-BEA-STU-A7K92P.png");
-  assert.equal(build("partnership", complete("partnership")).fileName, "BEA-University-Partnership-BEA-UNI-A7K92P.png");
+test("every choice in the picker has a title", () => {
   for (const k of kindChoices) assert.ok(kindTitles[k.kind]);
 });
 
@@ -92,12 +90,20 @@ test("message length is limited and line breaks are bounded", () => {
   assert.equal(multiLine("a\r\n\r\n\r\n\r\nb"), "a\n\nb");
 });
 
-test("typed text can't switch on WhatsApp formatting or add lines, emails stay intact", () => {
+test("typed text can't switch on WhatsApp formatting, emails stay intact", () => {
   assert.equal(plainForWhatsapp("*bold* _it_ ~s~ `c`"), "∗bold∗ it ∼s∼ 'c'");
   assert.equal(plainForWhatsapp("नमस्ते_दुनिया"), "नमस्ते_दुनिया");
-  const doc = build("student", { ...complete("student"), name: "*Eve*\n*Phone:* 1", email: "_eve_@example.com" });
-  assert.deepEqual(whatsappCaption(doc).split("\n").slice(1), ["*Name:* ∗Eve∗ ∗Phone:∗ 1", `*Phone:* ${person.phone}`, "*Email:* _eve_@example.com"]);
-  assert.equal(emailBody(doc).split("\n").length, 4);
+  assert.ok(new URL(enquiryWhatsappUrl(build("student", { ...complete("student"), email: "_eve_@example.com" }))).searchParams.get("text")!.includes("*Email:* _eve_@example.com"));
+});
+
+test("any time leaves the time zone out", () => {
+  assert.deepEqual(details(build("callback", { ...complete("callback"), time: ANY_TIME })).find(([l]) => l === "Time"), ["Time", ANY_TIME]);
+});
+
+test("very long emails are shortened to what mail apps accept, and say so", () => {
+  const url = enquiryMailto(build("student", { ...complete("student"), message: "नमस्ते ".repeat(140) }));
+  assert.ok(url.length <= 1900, String(url.length));
+  assert.match(decodeURIComponent(url), /shortened to fit/);
 });
 
 test("WhatsApp contact links go to the official BEA number", () => {
@@ -139,17 +145,11 @@ test("choices, times and zones outside the lists are refused", () => {
   assert.deepEqual(chips.assistance, ["x".repeat(80)]);
 });
 
-test("references use unambiguous characters", () => {
-  for (let i = 0; i < 500; i++) assert.match(createToken(), TOKEN);
-});
-
 test("context: the latest click wins, contact details carry over", () => {
   saveDraft("student", { ...person, country: "Canada", message: "Hi" });
   assert.deepEqual(startingValues({ kind: "destination", values: { country: "Finland" } }), { ...person, country: "Finland" });
   assert.equal(startingValues({ kind: "student", values: { country: "Finland" } }).country, "Finland");
   assert.equal(startingValues({ kind: "student" }).message, "Hi");
-  assert.equal(sourceName("/destination", "Finland card"), "Destinations page, Finland card");
-  assert.equal(sourceName("/blogs/some-post"), "Blog article");
   let got: string | undefined;
   const off = onOpenEnquiry((r) => (got = r.kind));
   openEnquiry({ kind: "visa" });

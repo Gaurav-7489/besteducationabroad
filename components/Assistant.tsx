@@ -257,7 +257,7 @@ export default function Assistant() {
   const handOver = () => {
     const question = msgs.findLast((m) => m.role === "user")?.content ?? "";
     setOpen(false);
-    openEnquiry({ kind: "student", values: { message: question.slice(0, MESSAGE_LIMIT) }, source: "website assistant" });
+    openEnquiry({ kind: "student", values: { message: question.slice(0, MESSAGE_LIMIT) } });
   };
 
   const closeOnNav = () => {

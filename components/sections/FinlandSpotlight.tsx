@@ -86,7 +86,7 @@ export default function FinlandSpotlight() {
               </span>
               DM &ldquo;FINLAND&rdquo; on WhatsApp
             </a>
-            <EnquiryButton enquiry={{ kind: "assessment", values: { country: "Finland", programme: "Engineering" }, source: "Finland engineering" }} variant="sun" size="lg">
+            <EnquiryButton enquiry={{ kind: "assessment", values: { country: "Finland", programme: "Engineering" } }} variant="sun" size="lg">
               Free profile assessment
             </EnquiryButton>
           </div>

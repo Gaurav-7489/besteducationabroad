@@ -34,7 +34,7 @@ function Logo({ u, size }: { u: University; size: number }) {
   );
 }
 
-const AskAbout = ({ u }: { u: University }) => <EnquiryOverlay enquiry={{ kind: "university", values: { university: u.name }, source: "universities list" }} label={`Ask about ${u.name}`} />;
+const AskAbout = ({ u }: { u: University }) => <EnquiryOverlay enquiry={{ kind: "university", values: { university: u.name } }} label={`Ask about ${u.name}`} />;
 
 function PartnerCard({ u, i }: { u: University; i: number }) {
   return (

@@ -123,7 +123,7 @@ export default function Programmes() {
                   <Button
                     onClick={() => {
                       setActive(null);
-                      openEnquiry({ kind: "assessment", values: { programme: p.title }, source: "programme card" });
+                      openEnquiry({ kind: "assessment", values: { programme: p.title } });
                     }}
                   >
                     Check my eligibility

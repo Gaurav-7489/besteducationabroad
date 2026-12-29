@@ -7,6 +7,7 @@ export const formatDay = (d: Date) => `${d.getDate()} ${MONTHS[d.getMonth()]} ${
 export const parseDay = (iso: string) => new Date(`${iso}T12:00:00`);
 export const weekday = (d: Date) => WEEKDAYS[d.getDay()];
 
+export const ANY_TIME = "Any time / not sure";
 export const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
 /** Every quarter of an hour, 00:00 to 23:45. */
 export const quarterHours = Array.from({ length: 96 }, (_, i) => `${String(Math.floor(i / 4)).padStart(2, "0")}:${String((i % 4) * 15).padStart(2, "0")}`);

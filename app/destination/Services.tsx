@@ -28,8 +28,8 @@ const photos: (string | null)[] = [
 /** Visa steps open the visa enquiry; everything else is a general enquiry with that service selected. */
 const requestFor = (service: string): EnquiryRequest =>
   service.startsWith("Visa")
-    ? { kind: "visa", values: { visaNeeds: ["Visa application processing"] }, source: "services" }
-    : { kind: "student", values: { assistance: [service] }, source: "services" };
+    ? { kind: "visa", values: { visaNeeds: ["Visa application processing"] } }
+    : { kind: "student", values: { assistance: [service] } };
 
 export default function Services() {
   return (
@@ -37,7 +37,7 @@ export default function Services() {
       <section className="container-x py-16 md:py-24">
         <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
           <SplitHeading text="For Profile Assessment & Guidance" className="max-w-2xl text-4xl font-bold sm:text-5xl" />
-          <EnquiryButton enquiry={{ kind: "consultation", source: "services" }} size="lg" className="lg:shrink-0 lg:whitespace-nowrap">Book a Consultation for complete guidance</EnquiryButton>
+          <EnquiryButton enquiry={{ kind: "consultation" }} size="lg" className="lg:shrink-0 lg:whitespace-nowrap">Book a Consultation for complete guidance</EnquiryButton>
         </div>
         <ol className="mt-12 grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
           {destinationServices.map((s, i) => {

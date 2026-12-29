@@ -47,7 +47,7 @@ export default function ExpertCard({ name, role, photo, initials }: { name: stri
             type="button"
             onClick={() => {
               close();
-              openEnquiry({ kind: "expert", values: { counsellor: name }, source: "expert card" });
+              openEnquiry({ kind: "expert", values: { counsellor: name } });
             }}
             className="inline-flex items-center gap-2 rounded-full bg-sun px-5 py-3 text-sm font-bold text-ink">
             Book a consultation <ArrowUpRight className="size-4" />

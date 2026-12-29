@@ -21,7 +21,7 @@ export default function Footer() {
             Building futures through informed educational choices.
           </h2>
           <div className="flex shrink-0 flex-wrap gap-3">
-            <EnquiryButton enquiry={{ kind: "consultation", source: "footer" }} variant="sun" size="lg" className="whitespace-nowrap">
+            <EnquiryButton enquiry={{ kind: "consultation" }} variant="sun" size="lg" className="whitespace-nowrap">
               Talk to a counsellor
             </EnquiryButton>
             <Button href={whatsappHello()} variant="outline-light" size="lg" className="whitespace-nowrap">

@@ -13,7 +13,7 @@ Open http://localhost:3000.
 
 ## Deploy on Vercel
 
-Import the repo in Vercel; it detects Next.js automatically. The site runs without environment variables, but enquiries are only delivered once email or WhatsApp is set up (see below and `.env.example`).
+Import the repo in Vercel; it detects Next.js automatically. No environment variables are needed.
 
 ## Pages
 
@@ -34,7 +34,7 @@ All text, universities, programmes and blog posts live in **`lib/site.ts`**. Ima
 
 ## Enquiries (BEA SmartConnect)
 
-Submit Enquiry creates a branded PNG card and sends it to BEA by email and WhatsApp automatically. **Delivery needs credentials**: setup, costs and limits are in [docs/smartconnect/README.md](docs/smartconnect/README.md).
+Every enquiry form has two buttons, **Send on WhatsApp** and **Send by email**. Each opens that app with a short text addressed to BEA, and the visitor presses Send. No keys, accounts or costs. To add or change fields see [docs/smartconnect/README.md](docs/smartconnect/README.md).
 
 ## Things to finish
 

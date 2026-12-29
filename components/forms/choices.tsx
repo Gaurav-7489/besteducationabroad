@@ -45,5 +45,6 @@ export function choicesFor(f: FieldDef, value: string, day: Date): PickerOption[
     // The visitor's own zone is offered even when it isn't one of the usual ones.
     return (value && !ids.includes(value) ? [value, ...ids] : ids).map((id) => ({ value: id, label: zoneLabel(id, day) }));
   }
-  return visual[f.name] ?? (f.options ?? []).map((o) => ({ value: o, label: o }));
+  const known = visual[f.name];
+  return (f.options ?? []).map((o) => known?.find((x) => x.value === o) ?? { value: o, label: o, visual: known && unknown });
 }

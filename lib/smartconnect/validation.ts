@@ -1,6 +1,6 @@
 import { MESSAGE_LIMIT } from "./config";
 import { forms, type FieldDef } from "./forms";
-import { isZone, TIME } from "./time";
+import { ANY_TIME, isZone, TIME } from "./time";
 import type { Enquiry, EnquiryKind, FormErrors, FormValues } from "./types";
 
 const EMAIL = /^[^\s@<>(),;:"[\]\\]+@[^\s@.,;:<>()]+(\.[^\s@.,;:<>()]+)+$/;
@@ -39,7 +39,7 @@ function check(f: FieldDef, value: string, now: Date): string | undefined {
     if (!PHONE.test(value) || digits < 7 || digits > 15) return "Enter a number with 7 to 15 digits. Include the country code if you are outside India.";
   }
   if (f.type === "choice" && !f.options?.includes(value)) return "Please choose an option from the list.";
-  if (f.type === "time" && !TIME.test(value)) return "Please choose a time.";
+  if (f.type === "time" && value !== ANY_TIME && !TIME.test(value)) return "Please choose a time.";
   if (f.type === "zone" && !isZone(value)) return "Please choose a time zone from the list.";
   if (f.type === "date") {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || Number.isNaN(Date.parse(value))) return "Please choose a valid date.";
@@ -49,7 +49,7 @@ function check(f: FieldDef, value: string, now: Date): string | undefined {
   if (max && value.length > max) return `Please keep this under ${max} characters.`;
 }
 
-/** Runs in the browser and again on the server. Checks format only. A valid number or email is not a verified one, and nothing should say it is. */
+/** Checks format only. A valid number or email is not a verified one, and nothing should say it is. */
 export function validate(kind: EnquiryKind, values: FormValues, now = new Date()): { enquiry: Enquiry; errors?: undefined } | { errors: FormErrors; enquiry?: undefined } {
   const errors: FormErrors = {};
   const out: Record<string, unknown> = { kind };

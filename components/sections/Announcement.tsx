@@ -29,7 +29,7 @@ export default function Announcement() {
           </h2>
           <p className="mt-4 text-lg text-white/70">For the 2026-27 intake.</p>
           <div className="mt-8">
-            <EnquiryButton enquiry={{ kind: "destination", values: { country: "Finland" }, source: "Finland update" }} variant="sun" size="lg">Ask a counsellor</EnquiryButton>
+            <EnquiryButton enquiry={{ kind: "destination", values: { country: "Finland" } }} variant="sun" size="lg">Ask a counsellor</EnquiryButton>
           </div>
         </div>
       </motion.div>
