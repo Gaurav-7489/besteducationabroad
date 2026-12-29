@@ -7,6 +7,7 @@ import PageHero from "@/components/sections/PageHero";
 import Programmes from "@/components/sections/Programmes";
 import Universities from "@/components/sections/Universities";
 import EnquirySection from "@/components/sections/EnquirySection";
+import { EnquiryButton } from "@/components/smartconnect/EnquiryButton";
 import { Button } from "@/components/ui/Button";
 import { Reveal, SplitHeading } from "@/components/ui/Reveal";
 import YouTube from "@/components/YouTube";
@@ -27,7 +28,7 @@ export default function ForStudents() {
         intro="Transparent, personalised guidance for choosing programmes, preparing applications and planning your international education journey."
         image="/images/students-group.webp"
       >
-        <Button href="#enquire" size="lg">Get your eligibility assessment</Button>
+        <EnquiryButton enquiry={{ kind: "assessment" }} size="lg">Get your eligibility assessment</EnquiryButton>
         <Button href="/destination" variant="outline" size="lg">Explore destinations</Button>
       </PageHero>
 

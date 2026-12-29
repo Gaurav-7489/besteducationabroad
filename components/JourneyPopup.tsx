@@ -3,15 +3,18 @@
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLenis } from "lenis/react";
 import { usePathname } from "next/navigation";
-import EmailOtpForm from "./forms/EmailOtpForm";
+import { openEnquiry } from "@/lib/smartconnect/context";
+import EnquiryForm from "./forms/EnquiryForm";
+import { useDialog } from "./ui/useDialog";
 
 /** The current site's "Start your study abroad journey" popup, shown once per session after the visitor scrolls into a page. */
 export default function JourneyPopup() {
   const [open, setOpen] = useState(false);
   const lenis = useLenis();
+  const panel = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -46,11 +49,7 @@ export default function JourneyPopup() {
     };
   }, [pathname]);
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  useDialog(panel, open, () => setOpen(false));
 
   return (
     <AnimatePresence>
@@ -61,8 +60,10 @@ export default function JourneyPopup() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
         >
-          <motion.button aria-label="Close" onClick={() => setOpen(false)} className="absolute inset-0 bg-ink/60" />
+          <motion.button tabIndex={-1} aria-label="Close" onClick={() => setOpen(false)} className="absolute inset-0 bg-ink/60" />
           <motion.div
+            ref={panel}
+            tabIndex={-1}
             role="dialog"
             aria-modal
             aria-labelledby="popup-title"
@@ -71,7 +72,7 @@ export default function JourneyPopup() {
             exit={{ y: 40, opacity: 0, scale: 0.97 }}
             transition={{ type: "spring", stiffness: 260, damping: 26 }}
             data-lenis-prevent
-            className="relative grid max-h-[calc(100dvh-1.5rem)] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-[28px] bg-paper shadow-2xl sm:grid-cols-2"
+            className="relative grid max-h-[calc(100dvh-1.5rem)] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-[28px] bg-paper shadow-2xl outline-none sm:grid-cols-2"
           >
             <div className="relative hidden min-h-80 sm:block">
               <Image src="/images/counselling.webp" alt="Student in a counselling session" fill sizes="400px" className="object-cover" />
@@ -84,9 +85,16 @@ export default function JourneyPopup() {
               <h2 id="popup-title" className="mt-3 pr-8 text-2xl font-bold leading-tight sm:text-3xl">
                 Start your study abroad journey
               </h2>
-              <p className="mt-3 text-sm text-muted">Leave your email and a BEA counsellor will help you shortlist programmes that match your profile.</p>
+              <p className="mt-3 text-sm text-muted">Tell BEA where you want to study and a counsellor can help you shortlist programmes that match your profile.</p>
               <div className="mt-6">
-                <EmailOtpForm source="popup" />
+                <EnquiryForm
+                  only={["name", "email", "phone", "country"]}
+                  cta="Review enquiry"
+                  onValid={(kind, values) => {
+                    setOpen(false);
+                    openEnquiry({ kind, values, step: "review", source: "journey popup" });
+                  }}
+                />
               </div>
             </div>
           </motion.div>

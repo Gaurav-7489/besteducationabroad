@@ -4,6 +4,7 @@ import { motion } from "motion/react";
 import { universityServiceIcons, studentServiceIcons } from "@/lib/icons";
 import Flag from "../Flag";
 import { studentServices, universityServices, videos } from "@/lib/site";
+import { EnquiryButton } from "../smartconnect/EnquiryButton";
 import { Button } from "../ui/Button";
 import { Reveal, SplitHeading } from "../ui/Reveal";
 import YouTube from "../YouTube";
@@ -114,7 +115,7 @@ export default function AudienceSplit() {
               ))}
             </ul>
             <div className="mt-9">
-              <Button href="/contact-us">Get your eligibility assessment</Button>
+              <EnquiryButton enquiry={{ kind: "assessment", source: "student services" }}>Get your eligibility assessment</EnquiryButton>
             </div>
             {/* Phones: the player runs to the card's edges, so it is as wide as it can be. */}
             <div className="-mx-5 -mb-5 mt-8 sm:mx-0 sm:mb-0 sm:mt-10">

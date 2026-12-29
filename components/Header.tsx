@@ -9,7 +9,8 @@ import { useEffect, useRef, useState } from "react";
 import { useLenis } from "lenis/react";
 import clsx from "clsx";
 import { contact, nav, socials } from "@/lib/site";
-import { Button } from "./ui/Button";
+import { whatsappHello } from "@/lib/smartconnect/whatsapp";
+import { EnquiryButton } from "./smartconnect/EnquiryButton";
 import LanguageSwitcher from "./LanguageSwitcher";
 import SoundToggle from "./SoundToggle";
 import { FacebookLogo, InstagramLogo, WhatsappLogo, YoutubeLogo } from "./brandLogos";
@@ -17,7 +18,7 @@ import { FacebookLogo, InstagramLogo, WhatsappLogo, YoutubeLogo } from "./brandL
 export function Socials({ className, size = "size-6" }: { className?: string; size?: string }) {
   const items = [
     { href: socials.instagram, label: "Instagram", Icon: InstagramLogo },
-    { href: socials.whatsapp, label: "WhatsApp", Icon: WhatsappLogo },
+    { href: whatsappHello(), label: "WhatsApp", Icon: WhatsappLogo },
     { href: socials.facebook, label: "Facebook", Icon: FacebookLogo },
     { href: socials.youtube, label: "YouTube", Icon: YoutubeLogo },
   ];
@@ -132,7 +133,7 @@ export default function Header() {
             <SoundToggle />
             <LanguageSwitcher />
             <span className="hidden md:block">
-              <Button href="/contact-us" className="whitespace-nowrap">Free assessment</Button>
+              <EnquiryButton enquiry={{ kind: "assessment", source: "header" }} className="whitespace-nowrap">Free assessment</EnquiryButton>
             </span>
             <button
               onClick={() => setOpen((o) => !o)}

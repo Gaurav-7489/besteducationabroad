@@ -18,7 +18,7 @@ Stack: Next.js 16 · React 19 · Tailwind CSS v4 · Motion (Framer Motion) · Le
 | Console / runtime errors | ✅ None |
 | Security headers | ✅ CSP, HSTS, frame/clickjacking, MIME sniffing, referrer, permissions |
 | Dependencies | ✅ `npm audit`: 0 vulnerabilities |
-| Forms | ⚠️ Front-end only (by request). Wire up in `lib/forms.ts` |
+| Forms | ✅ Create an enquiry card the visitor sends to BEA (see `docs/smartconnect/README.md`) |
 | Blog articles | ⚠️ Summaries only. Full article text was not in the saved pages |
 
 ---
@@ -61,7 +61,7 @@ Everything else from the reference is present:
 
 - Contact: phone, email, WhatsApp, Instagram, Facebook, YouTube, Gurugram address, MSME / GSTIN line, “Student reviews – 5 stars”.
 - Navigation: Home, For Universities, For Students, Destination, Contact Us, Blogs.
-- Home: “Finland–India Market Development & Student Recruitment”, the BEA intro paragraphs, “For Universities: Build Your India Market” (8 services, Partner with BEA, video), “For Students & Parents: Plan Your Finland Education” (7 services, Get Your Eligibility Assessment, video), “Application Fee Introduced in Finland (2026-27 intake)”, all 18 popular universities with their notes and official-partner marks, the 6 degree programme groups, “News, Stories, and Tips.”, the enquiry form (name, email, mobile, country, programme, message, OTP), newsletter (email + OTP), the welcome popup, the Google Translate language switcher, and the Finland engineering poster (“DM FINLAND for free profile assessment”).
+- Home: “Finland–India Market Development & Student Recruitment”, the BEA intro paragraphs, “For Universities: Build Your India Market” (8 services, Partner with BEA, video), “For Students & Parents: Plan Your Finland Education” (7 services, Get Your Eligibility Assessment, video), “Application Fee Introduced in Finland (2026-27 intake)”, all 18 popular universities with their notes and official-partner marks, the 6 degree programme groups, “News, Stories, and Tips.”, the enquiry form (name, email, mobile, country, programme, message), request for email updates, the welcome popup, the Google Translate language switcher, and the Finland engineering poster (“DM FINLAND for free profile assessment”).
 - Go Global: every heading and paragraph, the 4 value points, “Why now”, and “Let's build your India pipeline together”.
 - Blogs: all 12 posts with titles, images, dates and view counts.
 
@@ -165,7 +165,7 @@ Automated checks on **26 routes** (all pages, every blog post, the redirect and 
 
 ## 8. To do / known limitations
 
-1. **Forms**: enquiry, OTP, newsletter and popup are front-end only. Connect them in `lib/forms.ts` (`requestOtp`, `verifyOtpAndSubmit`) to your email, CRM or SMS provider.
+1. **Forms**: done. Enquiries go to BEA through WhatsApp, email or phone, sent by the visitor (`docs/smartconnect/README.md`).
 2. **Blog articles**: only the summaries were in the saved pages. Paste the full text per article (`app/blogs/[slug]/page.tsx`, or move posts to MDX or a CMS).
 3. **Missing images**: Diaconia and Algoma logos (add to `public/images/unis/`, set `logo` in `lib/site.ts`). The 6 page-2 blog posts reuse existing photos until their own images are added.
 4. **Verify once on the live site**: Google Translate, YouTube thumbnails and the contact map (all blocked in the build environment, allowed by the CSP).

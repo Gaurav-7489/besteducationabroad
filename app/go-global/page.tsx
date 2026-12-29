@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Compass, Eye, Filter, MapPin } from "lucide-react";
 import { contact, universityServices } from "@/lib/site";
+import { whatsappHello } from "@/lib/smartconnect/whatsapp";
 import PageHero from "@/components/sections/PageHero";
 import { Button } from "@/components/ui/Button";
 import { Reveal, SplitHeading, Stagger, StaggerItem } from "@/components/ui/Reveal";
@@ -29,7 +30,7 @@ export default function GoGlobal() {
         image="/images/prog-engineering.webp"
       >
         <Button href="#discuss" size="lg">Request a discussion</Button>
-        <Button href={contact.whatsapp} variant="outline" size="lg">WhatsApp {contact.phoneDisplay}</Button>
+        <Button href={whatsappHello("a university partnership")} variant="outline" size="lg">WhatsApp {contact.phoneDisplay}</Button>
       </PageHero>
 
       <section className="container-x grid gap-10 py-16 md:py-24 lg:grid-cols-12">
@@ -102,7 +103,7 @@ export default function GoGlobal() {
           If your institution is ready to develop the Indian market, we would welcome a conversation about a structured partnership. Get in touch: WhatsApp {contact.phoneDisplay} or {contact.email}.
         </Reveal>
       </div>
-      <EnquirySection id="discuss" title="Request an India market development discussion" />
+      <EnquirySection id="discuss" kind="partnership" title="Request an India market development discussion" />
     </>
   );
 }

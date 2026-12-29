@@ -26,15 +26,18 @@ Import the repo in Vercel; it detects Next.js automatically. No environment vari
 | `/blogs`, `/blogs/[slug]` | All articles (old `/other/<slug>` links redirect here) |
 | `/contact-us` | Contact details, enquiry form, map |
 
-Kept from the old site: phone/email/WhatsApp/social links, Google Translate language switcher, enquiry form with OTP step, email + OTP signup (footer and timed popup), YouTube videos, university list, programme list, blog list, MSME note.
+Kept from the old site: phone/email/WhatsApp/social links, Google Translate language switcher, enquiry forms (pages, timed popup), footer request for email updates, YouTube videos, university list, programme list, blog list, MSME note.
 
 ## Editing content
 
 All text, universities, programmes and blog posts live in **`lib/site.ts`**. Images are in `public/images`.
 
+## Enquiries (BEA SmartConnect)
+
+Forms and enquiry buttons create a branded PNG card and a matching message that the visitor sends to BEA by WhatsApp, email or phone. It runs in the browser with no backend or paid service. See [docs/smartconnect/README.md](docs/smartconnect/README.md).
+
 ## Things to finish
 
-- **Forms** are front-end only. Connect them in `lib/forms.ts` (`requestOtp`, `verifyOtpAndSubmit`).
 - **Blog posts** show only the summary that was in the saved pages. Paste each full article into `app/blogs/[slug]/page.tsx` (or move posts to MDX/a CMS).
 - Logos for **Diaconia** and **Algoma** were not in the saved pages; add them to `public/images/unis/` and set `logo` in `lib/site.ts`.
 - `refernce_website_data/` holds the saved original pages; it can be deleted once you're happy.

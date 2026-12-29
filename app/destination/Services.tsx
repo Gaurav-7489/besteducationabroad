@@ -3,7 +3,8 @@
 import { motion } from "motion/react";
 import { BadgeCheck, Compass, FileCheck2, FileText, Globe2, House, Landmark, Languages, Luggage, Mic, PlaneLanding, School } from "lucide-react";
 import { destinationServices } from "@/lib/site";
-import { Button } from "@/components/ui/Button";
+import { EnquiryButton, EnquiryOverlay } from "@/components/smartconnect/EnquiryButton";
+import type { EnquiryRequest } from "@/lib/smartconnect/types";
 import { SplitHeading } from "@/components/ui/Reveal";
 
 const icons = [Languages, Compass, Globe2, School, FileText, Landmark, FileCheck2, BadgeCheck, Luggage, PlaneLanding, House, Mic];
@@ -24,13 +25,19 @@ const photos: (string | null)[] = [
   null, // english-ielts-online: broken on the live site
 ].map((n) => (n ? `/images/services/${n}.webp` : null));
 
+/** Visa steps open the visa enquiry; everything else is a general enquiry with that service selected. */
+const requestFor = (service: string): EnquiryRequest =>
+  service.startsWith("Visa")
+    ? { kind: "visa", values: { visaNeeds: ["Visa application processing"] }, source: "services" }
+    : { kind: "student", values: { assistance: [service] }, source: "services" };
+
 export default function Services() {
   return (
     <>
       <section className="container-x py-16 md:py-24">
         <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
           <SplitHeading text="For Profile Assessment & Guidance" className="max-w-2xl text-4xl font-bold sm:text-5xl" />
-          <Button href="/contact-us" size="lg" className="lg:shrink-0 lg:whitespace-nowrap">Book a Consultation for complete guidance</Button>
+          <EnquiryButton enquiry={{ kind: "consultation", source: "services" }} size="lg" className="lg:shrink-0 lg:whitespace-nowrap">Book a Consultation for complete guidance</EnquiryButton>
         </div>
         <ol className="mt-12 grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
           {destinationServices.map((s, i) => {
@@ -42,7 +49,7 @@ export default function Services() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ duration: 0.45, delay: (i % 4) * 0.05 }}
-                className="group flex flex-col gap-6 rounded-[28px] bg-white p-6 ring-1 ring-line transition-colors hover:bg-sun"
+                className="group relative flex flex-col gap-6 rounded-[28px] bg-white p-6 ring-1 ring-line transition-colors hover:bg-sun"
               >
                 <div className="flex items-center justify-between">
                   {photos[i] ? (
@@ -58,6 +65,7 @@ export default function Services() {
                   <span className="whitespace-nowrap text-xs font-bold text-muted group-hover:text-ink/60">Step {String(i + 1).padStart(2, "0")}</span>
                 </div>
                 <span className="text-lg font-bold leading-snug [overflow-wrap:anywhere] hyphens-auto">{s}</span>
+                <EnquiryOverlay enquiry={requestFor(s)} label={`Ask about ${s}`} />
               </motion.li>
             );
           })}

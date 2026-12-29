@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { contact } from "@/lib/site";
+import { whatsappHello } from "@/lib/smartconnect/whatsapp";
+import { EnquiryButton } from "../smartconnect/EnquiryButton";
 import { Button } from "../ui/Button";
 import { Reveal } from "../ui/Reveal";
 import { LogoMarquee } from "./Universities";
@@ -19,8 +20,8 @@ export default function ConsultationCTA() {
             Receive expert guidance on university selection, scholarships, admissions, and visa planning from an experienced international education advisor.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button href="/contact-us" variant="sun" size="lg">Book a Consultation</Button>
-            <Button href={contact.whatsapp} variant="outline-light" size="lg">Contact our Team</Button>
+            <EnquiryButton enquiry={{ kind: "consultation", source: "consultation banner" }} variant="sun" size="lg">Book a Consultation</EnquiryButton>
+            <Button href={whatsappHello("a consultation")} variant="outline-light" size="lg">Contact our Team</Button>
           </div>
         </Reveal>
       </div>

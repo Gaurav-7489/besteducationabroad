@@ -6,6 +6,7 @@ import { ArrowUpRight, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useLenis } from "lenis/react";
 import { programmes } from "@/lib/site";
+import { openEnquiry } from "@/lib/smartconnect/context";
 import { Button } from "../ui/Button";
 import { Reveal, SplitHeading } from "../ui/Reveal";
 
@@ -119,7 +120,14 @@ export default function Programmes() {
                 </motion.ul>
                 {p.note && <p className="mt-5 text-sm text-muted">{p.note}</p>}
                 <div className="mt-8">
-                  <Button href="/contact-us">Check my eligibility</Button>
+                  <Button
+                    onClick={() => {
+                      setActive(null);
+                      openEnquiry({ kind: "assessment", values: { programme: p.title }, source: "programme card" });
+                    }}
+                  >
+                    Check my eligibility
+                  </Button>
                 </div>
               </div>
             </motion.div>

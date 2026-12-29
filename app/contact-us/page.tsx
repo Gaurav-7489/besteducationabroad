@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { contact } from "@/lib/site";
+import { whatsappHello } from "@/lib/smartconnect/whatsapp";
 import PageHero from "@/components/sections/PageHero";
 import EnquiryForm from "@/components/forms/EnquiryForm";
 import { Socials } from "@/components/Header";
@@ -30,7 +31,7 @@ const cards = [
     label: "WhatsApp",
     value: "Chat with a counsellor",
     action: "Open chat",
-    href: contact.whatsapp,
+    href: whatsappHello(),
     card: "bg-[#25D366] text-white",
     badge: "bg-white text-[#25D366]",
     sub: "text-white/85",
@@ -95,11 +96,11 @@ export default function ContactUs() {
 
       <Team />
 
-      <section className="container-x grid gap-6 pb-16 md:pb-24 lg:grid-cols-5">
+      <section id="enquire" className="container-x grid gap-6 pb-16 md:pb-24 lg:grid-cols-5">
         <Reveal className="rounded-[36px] bg-white p-7 ring-1 ring-line sm:p-12 lg:col-span-3">
           <h2 className="text-3xl font-bold sm:text-4xl">Contact us</h2>
           <p className="mb-8 mt-2 text-muted">Admissions to universities are <span className="font-bold text-leaf">OPEN NOW</span>. Book your appointment.</p>
-          <EnquiryForm source="contact" cta="Send enquiry" />
+          <EnquiryForm />
         </Reveal>
         <Reveal delay={0.1} className="flex flex-col gap-6 lg:col-span-2">
           <div className="relative min-h-80 flex-1 overflow-hidden rounded-[36px] ring-1 ring-line">

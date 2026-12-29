@@ -5,7 +5,7 @@ import { motion, useScroll, useTransform, type MotionValue } from "motion/react"
 import { BadgeCheck, Check } from "lucide-react";
 import { useRef } from "react";
 import { destinations, universities } from "@/lib/site";
-import { Button } from "@/components/ui/Button";
+import { EnquiryButton } from "@/components/smartconnect/EnquiryButton";
 import Flag from "@/components/Flag";
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -89,7 +89,9 @@ function Card({ d, i, total, progress }: { d: (typeof destinations)[number]; i: 
             </div>
           )}
           <div className="mt-auto pt-5 sm:pt-8">
-            <Button href="#enquire" mobileFull>Plan {d.country === "Europe & USA" ? "my options" : `${d.country}`}</Button>
+            <EnquiryButton enquiry={{ kind: "destination", values: { country: d.country === "Europe & USA" ? "" : d.country }, source: `${d.country} card` }} mobileFull>
+              Plan {d.country === "Europe & USA" ? "my options" : `${d.country}`}
+            </EnquiryButton>
           </div>
         </div>
         {/* darkens once the next card covers this one */}

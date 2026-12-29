@@ -1,10 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
-import { contact } from "@/lib/site";
+import { openEnquiry } from "@/lib/smartconnect/context";
+import { whatsappHello } from "@/lib/smartconnect/whatsapp";
 import { WhatsappIcon } from "@/components/icons";
 import { ExpandPanel, useExpand } from "@/components/ExpandPanel";
 
@@ -43,10 +43,16 @@ export default function ExpertCard({ name, role, photo, initials }: { name: stri
           <p className="mt-4 text-xl text-paper/75">{role}</p>
         </div>
         <div className="flex flex-wrap gap-3">
-          <Link href="/contact-us#enquire" onClick={close} className="inline-flex items-center gap-2 rounded-full bg-sun px-5 py-3 text-sm font-bold text-ink">
+          <button
+            type="button"
+            onClick={() => {
+              close();
+              openEnquiry({ kind: "expert", values: { counsellor: name }, source: "expert card" });
+            }}
+            className="inline-flex items-center gap-2 rounded-full bg-sun px-5 py-3 text-sm font-bold text-ink">
             Book a consultation <ArrowUpRight className="size-4" />
-          </Link>
-          <a href={contact.whatsapp} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-sm font-bold text-white">
+          </button>
+          <a href={whatsappHello(`a consultation with ${name}`)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-sm font-bold text-white">
             <WhatsappIcon className="size-4" /> WhatsApp
           </a>
         </div>

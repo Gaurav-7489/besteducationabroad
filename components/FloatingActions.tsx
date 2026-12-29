@@ -3,14 +3,18 @@
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { ArrowUp, Phone } from "lucide-react";
 import { useLenis } from "lenis/react";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { contact } from "@/lib/site";
+import { pageTopic } from "@/lib/smartconnect/context";
+import { whatsappHello } from "@/lib/smartconnect/whatsapp";
 import { WhatsappIcon } from "./icons";
 
 export default function FloatingActions() {
   const { scrollY } = useScroll();
   const [show, setShow] = useState(false);
   const lenis = useLenis();
+  const pathname = usePathname();
   // Phones: the floating buttons (and the assistant launcher) slip away while
   // you scroll down so they don't cover what you're reading, and come back as
   // soon as you scroll up. A class on <html>, so scrolling never re-renders React.
@@ -58,7 +62,7 @@ export default function FloatingActions() {
         <Phone className="size-5" />
       </motion.a>
       <motion.a
-        href={contact.whatsapp}
+        href={whatsappHello(pageTopic(pathname))}
         target="_blank"
         rel="noreferrer"
         aria-label="Chat on WhatsApp"

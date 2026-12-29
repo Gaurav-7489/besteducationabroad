@@ -6,6 +6,7 @@ import { BadgeCheck } from "lucide-react";
 import { universities, type University } from "@/lib/site";
 import { Reveal, SplitHeading } from "../ui/Reveal";
 import Flag from "../Flag";
+import { EnquiryOverlay } from "../smartconnect/EnquiryButton";
 
 const order: University["country"][] = ["Finland", "Ireland", "Canada", "Japan"];
 
@@ -33,6 +34,8 @@ function Logo({ u, size }: { u: University; size: number }) {
   );
 }
 
+const AskAbout = ({ u }: { u: University }) => <EnquiryOverlay enquiry={{ kind: "university", values: { university: u.name }, source: "universities list" }} label={`Ask about ${u.name}`} />;
+
 function PartnerCard({ u, i }: { u: University; i: number }) {
   return (
     <motion.li
@@ -59,6 +62,7 @@ function PartnerCard({ u, i }: { u: University; i: number }) {
         <h4 className="font-display text-xl font-bold leading-snug">{u.name}</h4>
         {u.note && <p className="mt-1 text-sm text-muted">{u.note}</p>}
       </div>
+      <AskAbout u={u} />
     </motion.li>
   );
 }
@@ -72,7 +76,7 @@ function Chip({ u, i }: { u: University; i: number }) {
       transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1], delay: (i % 5) * 0.06 }}
       whileHover={{ y: -4 }}
       // Phones: a full-width row with a bigger logo and the full name/course (no cut-off text).
-      className="group flex w-full items-center gap-3 rounded-[22px] bg-white py-2.5 pl-2.5 pr-4 ring-1 ring-line sm:w-auto sm:max-w-full sm:rounded-full sm:py-2 sm:pl-2 sm:pr-5"
+      className="group relative flex w-full items-center gap-3 rounded-[22px] bg-white py-2.5 pl-2.5 pr-4 ring-1 ring-line sm:w-auto sm:max-w-full sm:rounded-full sm:py-2 sm:pl-2 sm:pr-5"
     >
       <span className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-paper p-1.5 sm:size-12 sm:rounded-full">
         <Logo u={u} size={52} />
@@ -81,6 +85,7 @@ function Chip({ u, i }: { u: University; i: number }) {
         <span className="block font-display font-bold leading-snug sm:truncate">{u.name}</span>
         {u.note && <span className="mt-0.5 block text-[13px] leading-snug text-muted sm:truncate sm:text-xs">{u.note}</span>}
       </span>
+      <AskAbout u={u} />
     </motion.li>
   );
 }

@@ -3,10 +3,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUp, Mic, MessageCircle, Square, Volume2, VolumeX, X } from "lucide-react";
+import { ArrowRight, ArrowUp, Mic, MessageCircle, Square, Volume2, VolumeX, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import clsx from "clsx";
 import { localAnswer } from "@/lib/assistant/local";
+import { MESSAGE_LIMIT } from "@/lib/smartconnect/config";
+import { openEnquiry } from "@/lib/smartconnect/context";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
@@ -251,6 +253,13 @@ export default function Assistant() {
     r.start();
   };
 
+  // Only the latest question goes along, in a form where the visitor can change or delete it.
+  const handOver = () => {
+    const question = msgs.findLast((m) => m.role === "user")?.content ?? "";
+    setOpen(false);
+    openEnquiry({ kind: "student", values: { message: question.slice(0, MESSAGE_LIMIT) }, source: "website assistant" });
+  };
+
   const closeOnNav = () => {
     if (window.innerWidth < 768) setOpen(false);
   };
@@ -353,6 +362,11 @@ export default function Assistant() {
                     )}
                   </div>
                 ),
+              )}
+              {!busy && msgs.length > 0 && (
+                <button type="button" onClick={handOver} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium ring-1 ring-line transition hover:bg-sun hover:ring-sun">
+                  Ask a counsellor this question <ArrowRight className="size-4" />
+                </button>
               )}
             </div>
 

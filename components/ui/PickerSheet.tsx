@@ -7,6 +7,7 @@ import { createPortal } from "react-dom";
 import { useLenis } from "lenis/react";
 import clsx from "clsx";
 import { play } from "@/lib/sound";
+import { useDialog } from "./useDialog";
 
 export type PickerOption = { value: string; label: string; hint?: string; visual?: React.ReactNode; keywords?: string };
 
@@ -39,20 +40,20 @@ export default function PickerSheet({
   const [mounted, setMounted] = useState(false);
   const lenis = useLenis();
   const input = useRef<HTMLInputElement>(null);
+  const dialog = useRef<HTMLDivElement>(null);
 
   useEffect(() => setMounted(true), []);
   useEffect(() => {
     if (!open) return;
     play("pop");
+    // Opened from inside another popup, the page is already locked and must stay so.
+    const locked = lenis?.isStopped;
     lenis?.stop();
     setQ("");
     const t = setTimeout(() => input.current?.focus(), 250);
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
-    window.addEventListener("keydown", onKey);
     return () => {
       clearTimeout(t);
-      window.removeEventListener("keydown", onKey);
-      lenis?.start();
+      if (!locked) lenis?.start();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
@@ -61,6 +62,7 @@ export default function PickerSheet({
     play("close");
     onClose();
   };
+  useDialog(dialog, open, close);
 
   const filtered = useMemo(() => {
     const s = q.trim().toLowerCase();
@@ -74,8 +76,10 @@ export default function PickerSheet({
     <AnimatePresence>
       {open && (
         <motion.div className="fixed inset-0 z-[90] flex items-end justify-center sm:items-center sm:p-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-          <motion.button aria-label="Close" onClick={close} className="absolute inset-0 bg-ink/55" />
+          <motion.button type="button" tabIndex={-1} aria-label="Close" onClick={close} className="absolute inset-0 bg-ink/55" />
           <motion.div
+            ref={dialog}
+            tabIndex={-1}
             role="dialog"
             aria-modal
             aria-label={title}
@@ -83,12 +87,12 @@ export default function PickerSheet({
             animate={{ y: 0, opacity: 1, scale: 1 }}
             exit={{ y: 40, opacity: 0, scale: 0.98 }}
             transition={{ type: "spring", stiffness: 320, damping: 30 }}
-            className="relative flex max-h-[85dvh] w-full flex-col overflow-hidden rounded-t-[28px] bg-paper shadow-2xl sm:max-w-lg sm:rounded-[28px]"
+            className="relative flex max-h-[85dvh] w-full flex-col overflow-hidden rounded-t-[28px] bg-paper shadow-2xl outline-none sm:max-w-lg sm:rounded-[28px]"
           >
             <div className="mx-auto mt-2.5 h-1.5 w-10 rounded-full bg-ink/15 sm:hidden" />
             <div className="flex items-center justify-between px-5 pb-3 pt-4">
               <h2 className="text-xl font-bold">{title}</h2>
-              <button onClick={close} aria-label="Close" className="inline-flex size-10 items-center justify-center rounded-full transition hover:rotate-90 hover:bg-ink/5">
+              <button type="button" onClick={close} aria-label="Close" className="inline-flex size-10 items-center justify-center rounded-full transition hover:rotate-90 hover:bg-ink/5">
                 <X className="size-5" />
               </button>
             </div>
@@ -97,7 +101,7 @@ export default function PickerSheet({
                 <Search className="size-4 text-muted" />
                 <input ref={input} maxLength={60} value={q} onChange={(e) => setQ(e.target.value)} placeholder={searchPlaceholder} className="w-full bg-transparent text-[15px] outline-none" />
                 {q && (
-                  <button onClick={() => setQ("")} aria-label="Clear search" className="text-muted hover:text-ink">
+                  <button type="button" onClick={() => setQ("")} aria-label="Clear search" className="text-muted hover:text-ink">
                     <X className="size-4" />
                   </button>
                 )}
@@ -109,6 +113,7 @@ export default function PickerSheet({
                 return (
                   <li key={o.value}>
                     <button
+                      type="button"
                       role="option"
                       aria-selected={active}
                       onClick={() => {

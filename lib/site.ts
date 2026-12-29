@@ -4,7 +4,7 @@ export const contact = {
   phoneDisplay: "+91-966-771-6185",
   phoneHref: "tel:+919667716185",
   email: "info@besteducationabroad.in",
-  whatsapp: "https://api.whatsapp.com/send/?phone=919667716185&text&type=phone_number&app_absent=0",
+  whatsapp: "https://wa.me/919667716185",
   address: "Gurugram, Haryana, India",
 };
 

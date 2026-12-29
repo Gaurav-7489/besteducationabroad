@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
-import { Button } from "../ui/Button";
+import { EnquiryButton } from "../smartconnect/EnquiryButton";
 import Flag from "../Flag";
 
 export default function Announcement() {
@@ -29,7 +29,7 @@ export default function Announcement() {
           </h2>
           <p className="mt-4 text-lg text-white/70">For the 2026-27 intake.</p>
           <div className="mt-8">
-            <Button href="/contact-us" variant="sun" size="lg">Ask a counsellor</Button>
+            <EnquiryButton enquiry={{ kind: "destination", values: { country: "Finland" }, source: "Finland update" }} variant="sun" size="lg">Ask a counsellor</EnquiryButton>
           </div>
         </div>
       </motion.div>

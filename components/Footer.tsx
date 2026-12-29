@@ -5,8 +5,10 @@ import Link from "next/link";
 import { motion } from "motion/react";
 import { Star } from "lucide-react";
 import { contact, nav } from "@/lib/site";
-import EmailOtpForm from "./forms/EmailOtpForm";
+import { whatsappHello } from "@/lib/smartconnect/whatsapp";
+import UpdatesForm from "./forms/UpdatesForm";
 import { Socials } from "./Header";
+import { EnquiryButton } from "./smartconnect/EnquiryButton";
 import { Button } from "./ui/Button";
 
 export default function Footer() {
@@ -19,10 +21,10 @@ export default function Footer() {
             Building futures through informed educational choices.
           </h2>
           <div className="flex shrink-0 flex-wrap gap-3">
-            <Button href="/contact-us" variant="sun" size="lg" className="whitespace-nowrap">
+            <EnquiryButton enquiry={{ kind: "consultation", source: "footer" }} variant="sun" size="lg" className="whitespace-nowrap">
               Talk to a counsellor
-            </Button>
-            <Button href={contact.whatsapp} variant="outline-light" size="lg" className="whitespace-nowrap">
+            </EnquiryButton>
+            <Button href={whatsappHello()} variant="outline-light" size="lg" className="whitespace-nowrap">
               WhatsApp us
             </Button>
           </div>
@@ -80,9 +82,9 @@ export default function Footer() {
           </div>
 
           <div className="xl:col-span-3">
-            <h3 className="mb-4 text-xs uppercase tracking-[0.18em] text-white/40">Newsletter</h3>
-            <p className="mb-4 text-sm text-white/60">Get intake and scholarship updates by email.</p>
-            <EmailOtpForm source="footer" dark />
+            <h3 className="mb-4 text-xs uppercase tracking-[0.18em] text-white/40">Education updates</h3>
+            <p className="mb-4 text-sm text-white/60">Ask for intake and scholarship updates by email.</p>
+            <UpdatesForm />
           </div>
         </div>
       </div>

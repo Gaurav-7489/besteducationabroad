@@ -4,7 +4,8 @@ import Image from "next/image";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import { Bot, Cog, Cpu, HardHat, Leaf, Zap } from "lucide-react";
-import { Button } from "../ui/Button";
+import { whatsappUrl } from "@/lib/smartconnect/whatsapp";
+import { EnquiryButton } from "../smartconnect/EnquiryButton";
 import Flag from "../Flag";
 import { WhatsappIcon } from "../icons";
 
@@ -18,7 +19,7 @@ const fields = [
   { Icon: HardHat, label: "Civil Engineering" },
 ];
 
-const dmFinland = "https://api.whatsapp.com/send/?phone=919667716185&text=FINLAND&type=phone_number&app_absent=0";
+const dmFinland = whatsappUrl("FINLAND");
 
 /** Finland engineering spotlight: a Finnish-blue sheet that slides up over the hero. */
 export default function FinlandSpotlight() {
@@ -85,9 +86,9 @@ export default function FinlandSpotlight() {
               </span>
               DM &ldquo;FINLAND&rdquo; on WhatsApp
             </a>
-            <Button href="/contact-us" variant="sun" size="lg">
+            <EnquiryButton enquiry={{ kind: "assessment", values: { country: "Finland", programme: "Engineering" }, source: "Finland engineering" }} variant="sun" size="lg">
               Free profile assessment
-            </Button>
+            </EnquiryButton>
           </div>
         </motion.div>
 

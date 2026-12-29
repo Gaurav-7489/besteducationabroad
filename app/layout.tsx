@@ -8,6 +8,7 @@ import Footer from "@/components/Footer";
 import FloatingActions from "@/components/FloatingActions";
 import PageTransition from "@/components/PageTransition";
 import LazyWidgets from "@/components/LazyWidgets";
+import SmartConnect from "@/components/smartconnect/SmartConnect";
 
 const inter = localFont({
   src: "../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
@@ -83,6 +84,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <FloatingActions />
           <PageTransition />
           <LazyWidgets />
+          <SmartConnect />
         </SmoothScroll>
       </body>
     </html>

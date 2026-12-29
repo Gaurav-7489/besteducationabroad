@@ -5,10 +5,11 @@ import { motion, useScroll, useTransform } from "motion/react";
 import { Mail, Phone } from "lucide-react";
 import { useRef } from "react";
 import { contact } from "@/lib/site";
+import type { EnquiryKind } from "@/lib/smartconnect/types";
 import EnquiryForm from "../forms/EnquiryForm";
 import { Reveal, SplitHeading } from "../ui/Reveal";
 
-export default function EnquirySection({ title = "Take the first step to study abroad", id = "enquire" }: { title?: string; id?: string }) {
+export default function EnquirySection({ title = "Take the first step to study abroad", id = "enquire", kind = "student" }: { title?: string; id?: string; kind?: EnquiryKind }) {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
@@ -32,7 +33,7 @@ export default function EnquirySection({ title = "Take the first step to study a
         </div>
         <div className="rounded-[36px] bg-white p-7 ring-1 ring-line sm:p-12 xl:col-span-7 xl:pl-28">
                     <SplitHeading text={title} className="mb-8 mt-3 text-3xl font-bold leading-tight sm:text-5xl" />
-          <EnquiryForm />
+          <EnquiryForm kind={kind} switchable={kind !== "partnership"} />
         </div>
       </div>
     </section>
