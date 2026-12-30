@@ -7,7 +7,7 @@ const humak = src("Humak: Adventure and Outdoor Education", "https://www.humak.f
 const xamk = src("Xamk: education and degrees", "https://www.xamk.fi/en/education-and-degrees/");
 const haagaTourism = src("Haaga-Helia: Hospitality and Tourism Experience Management", "https://www.haaga-helia.fi/en/bachelor/degree-programme-hospitality-and-tourism-experience-management");
 const haagaEvents = src("Haaga-Helia: Sustainable Tourism and Event Management", "https://www.haaga-helia.fi/en/bachelor/degree-programme-sustainable-tourism-and-event-management");
-const haaga = src("Haaga-Helia: apply", "https://www.haaga-helia.fi/en/apply-haaga-helia-university-applied-sciences");
+const haaga = (page: string) => src("Haaga-Helia: programme page", `https://www.haaga-helia.fi/en/bachelor/degree-programme-${page}`);
 const centria = src("Centria: how to apply", "https://net.centria.fi/en/education/how-to-apply/how-to-apply-for-bachelors/");
 const abo = src("Åbo Akademi: international Master's programmes", "https://www.abo.fi/en/study/apply/international-master-programmes/");
 const tiu = src("TIU E-Track: tuition", "https://www.tiu.ac.jp/etrack/admissions/tuition/");
@@ -27,16 +27,18 @@ export const programmes: Programme[] = [
   bea("tokyo-international-university", "Business Master's", "master", "business", { years: 2 }),
 
   bea("haaga-helia", "Adventure and Wellbeing Tourism", "bachelor", "tourism", { note: "Focus area BEA recommends. Confirm the exact degree title before you apply." }),
-  official("haaga-helia", "Hospitality and Tourism Experience Management", "bachelor", "tourism", haagaTourism, { credits: 210, city: "Helsinki" }),
+  official("haaga-helia", "Hospitality and Tourism Experience Management", "bachelor", "tourism", haagaTourism, { credits: 210, years: 3.5, city: "Helsinki" }),
   official("haaga-helia", "Sustainable Tourism and Event Management", "bachelor", "tourism", haagaEvents, { credits: 210, years: 3.5, city: "Porvoo" }),
-  official("haaga-helia", "International Business", "bachelor", "business", haaga),
-  official("haaga-helia", "Digital Business Innovations", "bachelor", "computing", haaga),
+  official("haaga-helia", "Strategic Hospitality Management", "bachelor", "tourism", haaga("strategic-hospitality-management"), { credits: 210, years: 3.5 }),
+  official("haaga-helia", "Aviation Business", "bachelor", "business", haaga("aviation-business"), { credits: 210, years: 3.5, city: "Porvoo" }),
+  official("haaga-helia", "International Business", "bachelor", "business", haaga("international-business")),
+  official("haaga-helia", "Digital Business Innovations", "bachelor", "computing", haaga("digital-business-innovations")),
 
-  official("seamk", "International Business", "bachelor", "business", seamk),
-  official("seamk", "Automation Engineering", "bachelor", "automation", seamk),
-  official("seamk", "Sustainable Food Processing", "bachelor", "environment", seamk),
-  official("seamk", "Nursing", "bachelor", "health", seamk, { credits: 210, note: "Taught in English and Finnish." }),
-  official("seamk", "Hospitality Management", "bachelor", "tourism", seamk),
+  official("seamk", "International Business", "bachelor", "business", seamk, { credits: 210, years: 3.5 }),
+  official("seamk", "Automation Engineering", "bachelor", "automation", seamk, { credits: 240, years: 4 }),
+  official("seamk", "Sustainable Food Processing", "bachelor", "environment", seamk, { credits: 240, years: 4 }),
+  official("seamk", "Nursing", "bachelor", "health", seamk, { credits: 210, years: 3.5, note: "Taught in English and Finnish." }),
+  official("seamk", "Hospitality Management", "bachelor", "tourism", seamk, { credits: 210, years: 3.5 }),
 
   official("lapland-amk", "Business Administration", "bachelor", "business", lapland, { note: "Includes International Sport Business Management." }),
   official("lapland-amk", "Machine Learning and Data Engineering", "bachelor", "computing", lapland),

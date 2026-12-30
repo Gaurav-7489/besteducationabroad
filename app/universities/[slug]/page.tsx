@@ -121,7 +121,7 @@ export default async function UniversityPage({ params }: Props) {
               <ul className="mt-4 space-y-4">{grants.map((s) => <li key={s.id}><p className="font-semibold">{s.name}: {s.amount}</p><p className="mt-0.5 text-[15px] text-muted">{s.eligibility}</p><SourceNote source={s.source} className="mt-1" /></li>)}</ul>
             </section>
           )}
-          <p><a href={i.website} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1.5 font-medium underline decoration-sun-deep decoration-2 underline-offset-4">Official site <ArrowUpRight className="size-4" /></a></p>
+          {i.website && <p><a href={i.website} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1.5 font-medium underline decoration-sun-deep decoration-2 underline-offset-4">Official site <ArrowUpRight className="size-4" /></a></p>}
           <Counsel label="Help me prepare my application" topic="Admissions and applications" ask={`please help me prepare my application to ${i.name}.`} />
         </div>
       </div>

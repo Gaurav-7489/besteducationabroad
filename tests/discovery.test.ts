@@ -89,7 +89,7 @@ test("search: programmes, their fees and scholarships by profile", () => {
   assert.equal(fee("tokyo-international-university--data-science-and-ai"), 1400000);
   assert.equal(fee("maynooth--business-bachelor-s-degree"), 17000);
   assert.equal(fee("seamk--nursing"), 9500);
-  assert.equal(fee("haaga-helia--international-business"), undefined);
+  assert.equal(fee("haaga-helia--international-business"), 11000);
   assert.equal(fee("maynooth--computer-science-bachelor-s-degree"), 18000);
   assert.equal(fee("limerick--accounting"), undefined, "no guess when the fee depends on the course");
   assert.ok(searchScholarships({ destination: "finland", level: "master" }).every((s) => s.destination === "finland" && s.levels.includes("master")));

@@ -213,6 +213,6 @@ Checked in Chromium on a production build: 20 routes at 320, 390, 768, 1024, 144
 Still open:
 
 - Set `BEA_ADMIN_PASSWORD` and connect Blob storage before staff can use the panel editor.
-- Entries labelled "Listed by BEA" need an official page. Haaga-Helia's, St. Clair's and Up-Level's fees are unconfirmed.
+- Entries labelled "Listed by BEA" need an official page. St. Clair's and Up-Level's fees are unconfirmed. The site uplevel.it offers 4-month courses on an Italian-language site, so confirm which institute BEA means.
 - The home banner picture still contains the words "Official university partner".
 - Fees, dates and entry rules change each intake, so recheck them before each one.

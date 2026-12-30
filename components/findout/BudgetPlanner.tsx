@@ -11,7 +11,7 @@ import { feeText, money, toEur } from "@/lib/discovery/rates";
 import { programmeFee } from "@/lib/discovery/search";
 import { addScenario, MAX_SCENARIOS, removeScenario, setBudget, useDiscovery, useReady } from "@/lib/discovery/store";
 import { track } from "@/lib/discovery/track";
-import type { Fee } from "@/lib/discovery/types";
+import type { Fee, Institution } from "@/lib/discovery/types";
 import FieldPicker from "../forms/FieldPicker";
 import Flag from "../Flag";
 import { Button } from "../ui/Button";
@@ -26,7 +26,12 @@ const own = institutions.filter((i) => i.fees.length);
 
 export default function BudgetPlanner() {
   const ready = useReady();
-  const { budget, scenarios } = useDiscovery();
+  const { budget, scenarios, profile } = useDiscovery();
+  /** The one published fee for the student's level, Bachelor's until they choose. Several course-specific fees are left for them to pick. */
+  const usualFee = (i: Institution) => {
+    const fees = i.fees.length === 1 ? i.fees : i.fees.filter((f) => f.level === (profile.level ?? "bachelor"));
+    return fees.length === 1 ? fees[0] : undefined;
+  };
   const rates = useRates();
   const b = budget ?? emptyBudget;
   const [slug, setSlug] = useState("");
@@ -56,10 +61,9 @@ export default function BudgetPlanner() {
     const living = i && findGuide(i.destination)?.living;
     const eur = living && toEur(living.monthly, living.currency, rates);
     const patch: Partial<Budget> = { tuition: undefined, scholarship: undefined, published: eur ? Math.round(eur) : undefined, mode: eur ? "published" : "own" };
-    if (i?.fees.length === 1) {
-      const t = toEur(i.fees[0].amount, i.fees[0].currency, rates);
-      if (t) patch.tuition = Math.round(t);
-    }
+    const usual = i && usualFee(i);
+    const t = usual && toEur(usual.amount, usual.currency, rates);
+    if (t) patch.tuition = Math.round(t);
     set(patch);
   };
 
@@ -73,7 +77,7 @@ export default function BudgetPlanner() {
     setWanted("done");
     if (!i) return;
     setSlug(i.slug);
-    const fee = p ? programmeFee(p) : i.fees.length === 1 ? i.fees[0] : undefined;
+    const fee = p ? programmeFee(p) : usualFee(i);
     const tuition = fee && toEur(fee.amount, fee.currency, rates);
     const living = findGuide(i.destination)?.living;
     const month = living && toEur(living.monthly, living.currency, rates);

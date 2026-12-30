@@ -20,7 +20,7 @@ const limerickFees = src("University of Limerick: fees", "https://www.ul.ie/fees
 /** BEA's own institutions. Names, order and notes come from lib/site.ts. */
 const details: Record<string, Details> = {
   "up-level": {
-    kind: "Professional institute", website: "https://www.uplevel.it", levels: ["master"], fields: ["business"],
+    kind: "Professional institute", levels: ["master"], fields: ["business"],
     about: "A private institute in Italy that BEA lists for one-year professional Master's programmes. Ask BEA for the current programme list, fees and the type of award before you decide.",
     fees: [], rules: [], windows: [],
   },
@@ -44,7 +44,7 @@ const details: Record<string, Details> = {
   "haaga-helia": {
     kind: "University of applied sciences", city: "Helsinki and Porvoo", website: "https://www.haaga-helia.fi/en", levels: ["bachelor", "master"], fields: ["tourism", "business", "computing"],
     about: "A business-focused university of applied sciences in the Helsinki region, known for tourism, hospitality and business degrees.",
-    fees: [], feeNote: "We couldn't confirm the current fee on Haaga-Helia's own page.",
+    fees: [{ level: "bachelor", amount: 11000, currency: "EUR", source: src("Haaga-Helia: International Business", "https://www.haaga-helia.fi/en/bachelor/degree-programme-international-business") }],
     rules: [{
       level: "bachelor", needs: "class12", text: "Completed upper secondary education. Rolling admission selects by SAT score or by certificate.",
       englishText: "Proof depends on the route. No separate English certificate is needed on the SAT route.",
@@ -55,7 +55,7 @@ const details: Record<string, Details> = {
   seamk: {
     kind: "University of applied sciences", city: "Seinäjoki", website: "https://www.seamk.fi/en/", levels: ["bachelor", "master"], fields: ["business", "engineering", "automation", "health", "tourism", "environment"],
     about: "Seinäjoki University of Applied Sciences, in western Finland, teaches English-taught Bachelor's degrees in business, automation, food processing, nursing and hospitality.",
-    fees: [{ level: "bachelor", amount: 9500, currency: "EUR", note: "For students admitted in 2026 and 2027.", source: seamkFees }],
+    fees: [{ level: "bachelor", amount: 9500, currency: "EUR", source: seamkFees }, { level: "master", amount: 11500, currency: "EUR", source: seamkFees }],
     rules: [{
       level: "bachelor", needs: "class12", text: "A secondary certificate that gives access to higher education in your country.",
       englishText: "IELTS, TOEFL or another accepted proof of English.", alsoAsked: ["Online interview"], source: seamkApply,
@@ -71,7 +71,7 @@ const details: Record<string, Details> = {
   humak: {
     kind: "University of applied sciences", city: "Helsinki", website: "https://www.humak.fi/en/", levels: ["bachelor"], fields: ["tourism", "other"],
     about: "Humak University of Applied Sciences teaches community education, with an English-taught degree in adventure and outdoor education.",
-    fees: [{ level: "bachelor", amount: 12500, currency: "EUR", note: "For studies starting in 2027.", source: src("Humak: tuition fees", "https://www.humak.fi/en/tuition-fees/") }],
+    fees: [{ level: "bachelor", amount: 12500, currency: "EUR", source: src("Humak: Adventure and Outdoor Education", "https://www.humak.fi/en/education/bachelor-of-humanities-community-educator-adventure-and-outdoor-education/") }],
     rules: [], windows: [jointJanuary],
   },
   xamk: {
@@ -83,7 +83,7 @@ const details: Record<string, Details> = {
     ],
     rules: [{
       level: "bachelor", needs: "class12", text: "Completed upper secondary education that gives access to higher education.",
-      englishText: "Every applicant must give accepted proof of English, for example IELTS Academic.", alsoAsked: ["The selection method of the round you apply in"],
+      ielts: 6, englishText: "Rolling admission asks for IELTS Academic 6.0 overall or another accepted test.", alsoAsked: ["The selection method of the round you apply in"],
       source: src("Xamk: rolling admission", "https://www.xamk.fi/en/education-and-degrees/applying/rolling-admission/"),
     }],
     windows: [jointJanuary],

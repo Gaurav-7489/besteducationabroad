@@ -40,7 +40,7 @@ export type Institution = {
   logo?: string;
   city?: string;
   about: string;
-  website: string;
+  website?: string;
   levels: Level[];
   fields: FieldKey[];
   fees: Fee[];

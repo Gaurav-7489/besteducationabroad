@@ -2,6 +2,7 @@ import type { Scholarship } from "../types";
 import { src } from "./sources";
 
 const seamk = src("SeAMK: tuition fees", "https://www.seamk.fi/en/admissions/tuition-fees/");
+const lapland = src("Lapland UAS: tuition fee", "https://lapinamk.fi/en/for-students/during-your-studies/study-guidelines-and-rules/tuition-fee-at-lapland-uas/");
 const askDeadline = "No separate date confirmed";
 
 export const scholarships: Scholarship[] = [
@@ -26,7 +27,15 @@ export const scholarships: Scholarship[] = [
   },
   {
     id: "seamk-finnish", name: "Finnish language scholarship", destination: "finland", institutions: ["seamk"], by: "SeAMK", levels: ["bachelor"],
-    amount: "Published by SeAMK", eligibility: "Current Bachelor's students who learn Finnish.", deadline: askDeadline, source: seamk,
+    amount: "€2,000 to €3,000, by Finnish level reached", eligibility: "Bachelor's students after the first year who pass a Finnish test at A1.3, A2.1 or intermediate YKI level.", deadline: askDeadline, source: seamk,
+  },
+  {
+    id: "lapland-early", name: "Early Bird scholarship", destination: "finland", institutions: ["lapland-amk"], by: "Lapland UAS", levels: ["bachelor"],
+    amount: "20% (€1,900) off the first year", saving: { percent: 20, when: "first" }, eligibility: "New students who accept their place, register as attending and pay within two weeks of the acceptance result.", deadline: "Two weeks after the result", source: lapland,
+  },
+  {
+    id: "lapland-finnish", name: "Finnish language and progress scholarship", destination: "finland", institutions: ["lapland-amk"], by: "Lapland UAS", levels: ["bachelor"],
+    amount: "20% (€1,900) in the second and third year", eligibility: "60 credits a year, plus Finnish courses at level A1.3, then A2.2.", deadline: "After each study year", source: lapland,
   },
   {
     id: "humak-progress", name: "Study progress discount", destination: "finland", institutions: ["humak"], by: "Humak", levels: ["bachelor"],
