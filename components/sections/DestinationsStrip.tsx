@@ -133,7 +133,7 @@ export default function DestinationsStrip() {
                 className={spans[i]}
               >
                 <Link
-                  href={`/find-out/destinations/${d.slug}`}
+                  href={`/destination#${d.slug}`}
                   data-label={d.country}
                   onMouseEnter={() => {
                     setHovering(true);

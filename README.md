@@ -20,8 +20,8 @@ Import the repo in Vercel; it detects Next.js automatically. The site runs witho
 | Route | Content |
 | --- | --- |
 | `/` | Hero, services for universities & students (with videos), Finland application-fee update, popular universities, degree programmes, blog, enquiry form |
-| `/find-out` | Find Out hub, with `universities`, `destinations` (and one page per country), `courses`, `eligibility`, `budget`, `scholarships`, `compare` and `roadmap` under it |
-| `/universities/[slug]` | One page per university: courses to select, fees, entry rules, dates, contact and WhatsApp |
+| `/find-out` | One smart search over every university and course, with BEA's recommendations shown first |
+| `/universities/[slug]` | One page per university: campus photo, key facts, all courses to select, WhatsApp and contact |
 | `/go-global` | For Universities — India market development |
 | `/for-students` | Student services, programmes, universities |
 | `/destination` | 15 countries, Italy first |
@@ -34,21 +34,14 @@ Kept from the old site: phone/email/WhatsApp/social links, Google Translate lang
 
 All text, universities, programmes and blog posts live in **`lib/site.ts`**. Images are in `public/images`.
 
-## Find Out
+## Universities and courses
 
-Data, rules and screens are separate:
+- `lib/discovery/data/courses.ts`: every course, one per line, under its university and level. Add or remove a line to change the site.
+- `lib/discovery/data/universities.ts`: description, campus photo and key facts, each with its official page. Change `CHECKED` when you check them again.
+- `lib/discovery/search.ts`: the search rules (countries, levels, short forms such as "AI" or "MBA", and spelling mistakes). Tests are in `tests/discovery.test.ts` (`npm test`).
+- `public/images/campuses/`: campus photos from Wikimedia Commons. Most licences ask for the photographer's name, so keep `credit` when you change one.
 
-- `lib/discovery/data/`: universities, courses, scholarships, country guides and the list of sources. Each figure names its source. Entries marked `bea` come from BEA's own list and still need an official page. When you check a figure again, update the source's date.
-- `lib/discovery/*.ts`: search, eligibility, budget and roadmap rules. Tests are in `tests/discovery.test.ts` (`npm test`).
-- `components/findout/`: the screens. The 3D scene loads after the text and is replaced by a still picture on reduced motion or without WebGL.
-
-A student's plan stays in their own browser. Marks and test scores are kept only until the tab closes.
-
-Links can start a tool filled in, for example `/find-out/eligibility?university=seamk`, `/find-out/budget?programme=...` or `/find-out/universities?destination=japan`.
-
-Euro to rupee rates come from the European Central Bank's daily file. If it can't be reached, students can type a rate.
-
-Events (`find_out_opened`, `university_shortlisted` and so on, see `lib/discovery/track.ts`) go to Google Tag Manager's `dataLayer` or Vercel Analytics once one of them is installed.
+A link can carry a search, for example `/find-out?q=nursing+in+finland`.
 
 ## Weekly country panel
 

@@ -204,15 +204,19 @@ Automated checks on **26 routes** (all pages, every blog post, the redirect and 
 - The mobile menu opens and closes without leaving the page locked.
 - No console errors. The only network errors in testing were for Google Translate and YouTube, which this test machine cannot reach.
 
-## 10. Find Out and student-first update
+## 10. Find Out and university pages
 
-New: the `/find-out` platform (hub and eight tools), a page per university and per country, the weekly country panel editor, `sitemap.xml` and `robots.txt`. README explains the data files and settings.
+`/find-out` is one search over every BEA university and course. It shows BEA's recommendations first, understands countries, levels, short forms and spelling mistakes, and shows each university by its photo. The earlier tools (shortlist, compare, roadmap, eligibility, budget, scholarships) were removed at the client's request.
 
-Checked in Chromium on a production build: 20 routes at 320, 390, 768, 1024, 1440 and 1920 px (no sideways scroll, one main heading each, 59 internal links working), and 15 student journeys covering search, shortlist, compare, eligibility, budget, roadmap, enquiries, reduced motion, phone use and the panel editor.
+Each university has a page with a photo, key facts and its full course list, copied from its official website on 30 December 2026. Students tick courses and ask on WhatsApp or with the contact form. Up-Level has no course list yet: the institute's official page still has to be confirmed.
+
+Photos of Algoma, Diak, Helsinki, Karelia, Lapland, Limerick, Maynooth, Oulu, SeAMK, St. Clair, TIU and Xamk show the campus. The others show the campus city and say so.
+
+Checked in Chromium on a production build: 15 pages at 320 to 1920 px (no sideways scroll, one main heading each, 37 internal links working) and 10 student journeys.
 
 Still open:
 
 - Set `BEA_ADMIN_PASSWORD` and connect Blob storage before staff can use the panel editor.
-- Entries labelled "Listed by BEA" need an official page. St. Clair's and Up-Level's fees are unconfirmed. The site uplevel.it offers 4-month courses on an Italian-language site, so confirm which institute BEA means.
+- Confirm which institute Up-Level is. The site uplevel.it offers 4-month courses in Italian.
 - The home banner picture still contains the words "Official university partner".
-- Fees, dates and entry rules change each intake, so recheck them before each one.
+- Courses, fees and dates change each intake, so recheck them before each one.

@@ -23,7 +23,7 @@ export default function Destination() {
         title="Study destinations"
         intro={`${names.length} countries, from public universities in Italy to MBBS in Georgia. Pick one to jump straight to it.`}
       >
-        <Button href="/find-out/destinations" size="lg">Compare countries in Find Out</Button>
+        <Button href="/find-out" size="lg">Search courses</Button>
         <Button href="#enquire" variant="outline" size="lg">Help me choose</Button>
       </PageHero>
       {/* Jump list, so nobody has to scroll through every country. */}

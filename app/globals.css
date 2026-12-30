@@ -221,13 +221,6 @@ body { top: 0 !important; }
 .goog-text-highlight { background: none !important; box-shadow: none !important; }
 #google_translate_element { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
-/* Printing the study roadmap: only the plan, without the site around it. */
-@media print {
-  header, footer, [data-floating], [data-noprint], .preloader { display: none !important; }
-  html, body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .page-in, .page-in * { animation: none !important; opacity: 1 !important; transform: none !important; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .preloader { display: none; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }

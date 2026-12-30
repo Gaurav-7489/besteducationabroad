@@ -3,10 +3,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
-import { ArrowUpRight, BadgeCheck } from "lucide-react";
-import { destinations, universities, type University } from "@/lib/site";
+import { ArrowUpRight } from "lucide-react";
+import { allUniversities } from "@/lib/discovery/universities";
+import { destinations, universities } from "@/lib/site";
 import { Reveal, SplitHeading } from "../ui/Reveal";
 import Flag from "../Flag";
+import UniversityCard from "../universities/UniversityCard";
 
 const order = destinations.map((d) => d.country).filter((c) => universities.some((u) => u.country === c));
 
@@ -23,77 +25,6 @@ export function LogoMarquee() {
         ))}
       </div>
     </div>
-  );
-}
-
-function Logo({ u, size }: { u: University; size: number }) {
-  return u.logo ? (
-    <Image src={`/images/unis/${u.logo}.webp`} alt="" width={size} height={size} className="max-h-full w-auto object-contain transition duration-500 group-hover:scale-110" />
-  ) : (
-    <span className="font-display text-lg font-bold text-muted">{u.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}</span>
-  );
-}
-
-/** The whole card opens the university's own page (details, courses, contact). */
-const OpenPage = ({ u }: { u: University }) => (
-  <Link href={`/universities/${u.slug}`} data-label={u.name} aria-label={`${u.name}: details and courses`} className="absolute inset-0 z-10 rounded-[inherit]" />
-);
-
-function RecommendedCard({ u, i }: { u: University; i: number }) {
-  return (
-    <motion.li
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.6, delay: (i % 4) * 0.06, ease: [0.16, 1, 0.3, 1] }}
-      whileHover={{ y: -4 }}
-      className="group relative flex w-full flex-col justify-between gap-6 rounded-[26px] bg-white p-5 ring-1 ring-line sm:w-[calc(50%-0.5rem)]"
-    >
-      <span className="absolute right-4 top-4 inline-flex items-center gap-1 rounded-full bg-sun px-2.5 py-1 text-[11px] font-semibold text-ink">
-        <BadgeCheck className="size-3.5" /> Recommended
-      </span>
-      <motion.div
-        initial={{ opacity: 0, scale: 0.7 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true }}
-        transition={{ type: "spring", stiffness: 220, damping: 18, delay: 0.15 + (i % 4) * 0.06 }}
-        className="flex h-20 w-28 origin-left items-center"
-      >
-        <Logo u={u} size={110} />
-      </motion.div>
-      <div>
-        <h4 className="font-display text-xl font-bold leading-snug">{u.name}</h4>
-        {u.note && <p className="mt-1 text-sm text-muted">{u.note}</p>}
-      </div>
-      <span className="inline-flex items-center gap-1 text-sm font-medium">
-        Details and courses <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-      </span>
-      <OpenPage u={u} />
-    </motion.li>
-  );
-}
-
-function Chip({ u, i }: { u: University; i: number }) {
-  return (
-    <motion.li
-      initial={{ opacity: 0, x: -24 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true, margin: "-30px" }}
-      transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1], delay: (i % 5) * 0.06 }}
-      whileHover={{ y: -4 }}
-      // Phones: a full-width row with a bigger logo and the full name/course (no cut-off text).
-      className="group relative flex w-full items-center gap-3 rounded-[22px] bg-white py-2.5 pl-2.5 pr-4 ring-1 ring-line sm:w-auto sm:max-w-full sm:rounded-full sm:py-2 sm:pl-2 sm:pr-5"
-    >
-      <span className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-paper p-1.5 sm:size-12 sm:rounded-full">
-        <Logo u={u} size={52} />
-      </span>
-      <span className="min-w-0">
-        <span className="block font-display font-bold leading-snug sm:truncate">{u.name}</span>
-        {u.note && <span className="mt-0.5 block text-[13px] leading-snug text-muted sm:truncate sm:text-xs">{u.note}</span>}
-      </span>
-      <ArrowUpRight className="ml-auto size-4 shrink-0 text-muted transition-colors group-hover:text-ink" aria-hidden />
-      <OpenPage u={u} />
-    </motion.li>
   );
 }
 
@@ -115,9 +46,8 @@ export default function Universities() {
 
       <div className="container-x mt-10 space-y-6">
         {order.map((country, gi) => {
-          const list = universities.filter((u) => u.country === country);
+          const list = allUniversities.filter((u) => u.country === country);
           const recommended = list.filter((u) => u.recommended);
-          const others = list.filter((u) => !u.recommended);
           return (
             <div
               key={country}
@@ -140,28 +70,27 @@ export default function Universities() {
                     {recommended.length > 0 && ` · ${recommended.length} recommended`}
                   </p>
                   <p className="mt-4">
-                    <Link href={`/find-out/universities?destination=${destinations.find((d) => d.country === country)?.slug}`} data-label="University finder" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium underline decoration-sun-deep decoration-2 underline-offset-4">
-                      Find out more <ArrowUpRight className="size-4" />
+                    <Link href={`/find-out?q=${encodeURIComponent(country)}`} data-label="Find Out" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium underline decoration-sun-deep decoration-2 underline-offset-4">
+                      Search courses <ArrowUpRight className="size-4" />
                     </Link>
                   </p>
                 </div>
               </div>
-              <div className="min-w-0 lg:col-span-8">
-                {recommended.length > 0 && (
-                  <ul className="flex flex-wrap gap-4">
-                    {recommended.map((u, i) => (
-                      <RecommendedCard key={u.name} u={u} i={i} />
-                    ))}
-                  </ul>
-                )}
-                {others.length > 0 && (
-                  <ul className={`flex flex-wrap gap-3 ${recommended.length ? "mt-5" : ""}`}>
-                    {others.map((u, i) => (
-                      <Chip key={u.name} u={u} i={i} />
-                    ))}
-                  </ul>
-                )}
-              </div>
+              {/* Phones: one swipeable row per country. Larger screens: a grid. */}
+              <ul className="flex min-w-0 snap-x gap-4 overflow-x-auto [scrollbar-width:none] max-sm:-mx-5 max-sm:scroll-px-5 max-sm:px-5 sm:grid sm:grid-cols-2 sm:gap-y-8 lg:col-span-8 [&::-webkit-scrollbar]:hidden">
+                {list.map((u, i) => (
+                  <motion.li
+                    key={u.slug}
+                    className={`shrink-0 snap-start ${list.length > 1 ? "max-sm:w-[78%]" : "max-sm:w-full"}`}
+                    initial={{ opacity: 0, y: 24 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-40px" }}
+                    transition={{ duration: 0.6, delay: (i % 2) * 0.06, ease: [0.16, 1, 0.3, 1] }}
+                  >
+                    <UniversityCard u={u} sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 80vw" />
+                  </motion.li>
+                ))}
+              </ul>
             </div>
           );
         })}

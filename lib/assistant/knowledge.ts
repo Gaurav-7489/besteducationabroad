@@ -49,7 +49,7 @@ Admissions are open for the 2026 and 2027 intakes. An application fee has been i
 ## Pages (link with these paths)
 ${nav.map((n) => `- ${n.label}: ${n.href}`).join("\n")}
 - For Universities: /go-global
-- Find Out, tools for students (university finder, destinations, courses, eligibility, budget, scholarships, compare, roadmap): /find-out
+- Find Out, one search for courses and universities: /find-out (a link can carry the search: /find-out?q=nursing+in+finland)
 - Each university has a page: /universities/<slug>: ${universities.map((u) => u.slug).join(", ")}
 - Destinations by country: ${destinations.map((d) => `/destination#${d.slug}`).join(", ")}
 - Universities list on the home page: /#universities ; degree programmes: /#programmes

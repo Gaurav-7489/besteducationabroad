@@ -91,9 +91,11 @@ function Card({ d, i, total, progress }: { d: (typeof destinations)[number]; i: 
           )}
           <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 pt-5 sm:pt-8">
             <EnquiryButton enquiry={{ kind: "destination", values: { country: d.country } }}>Plan {d.country}</EnquiryButton>
-            <Link href={`/find-out/destinations/${d.slug}`} data-label={d.country} className="inline-flex min-h-11 items-center gap-1.5 font-medium underline decoration-sun-deep decoration-2 underline-offset-4">
-              Find out more <ArrowUpRight className="size-4" />
-            </Link>
+            {unis.length > 0 && (
+              <Link href={`/find-out?q=${encodeURIComponent(d.country)}`} data-label="Find Out" className="inline-flex min-h-11 items-center gap-1.5 font-medium underline decoration-sun-deep decoration-2 underline-offset-4">
+                See universities <ArrowUpRight className="size-4" />
+              </Link>
+            )}
           </div>
         </div>
         {/* darkens once the next card covers this one */}

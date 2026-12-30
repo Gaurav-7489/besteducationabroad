@@ -9,7 +9,7 @@ const has = (q: string, ...words: string[]) => words.some((w) => q.includes(w));
 function uniList(country: string) {
   const list = universities.filter((u) => u.country === country);
   const link = `/destination#${destinations.find((d) => d.country === country)?.slug}`;
-  if (!list.length) return `BEA can help you plan ${country}: programme selection, eligibility and applications. See [${country}](${link}) or explore it in [Find Out](/find-out/destinations).`;
+  if (!list.length) return `BEA can help you plan ${country}: programme selection, eligibility and applications. See [${country}](${link}) or search in [Find Out](/find-out).`;
   return `${list.length} universit${list.length === 1 ? "y" : "ies"} in ${country}:\n${list
     .map((u) => `- ${u.name}${u.recommended ? " (recommended)" : ""}`)
     .join("\n")}\n\nSee them on [Destinations](${link}).`;
@@ -40,7 +40,7 @@ export function localAnswer(input: string): string {
     return `BEA helps with every step: ${destinationServices.slice(0, 8).join(", ")} and more. Admissions are open for the 2026 and 2027 intakes. For exact fees, deadlines or visa questions, a counsellor can check your profile for free: [Contact](/contact-us) or WhatsApp ${contact.phoneDisplay}.`;
 
   if (has(q, "student", "help", "service", "support", "guidance", "counsel"))
-    return `For students, BEA offers ${studentServices.map((s) => s.toLowerCase()).join(", ")}. See [Study](/for-students), try the [Find Out](/find-out) tools or get a free eligibility assessment on [Contact](/contact-us).`;
+    return `For students, BEA offers ${studentServices.map((s) => s.toLowerCase()).join(", ")}. See [Study](/for-students), search courses in [Find Out](/find-out) or get a free eligibility assessment on [Contact](/contact-us).`;
 
   if (has(q, "blog", "article", "news"))
     return `You'll find guides on studying in Finland, Japan and more on the [Blog](/blogs).`;

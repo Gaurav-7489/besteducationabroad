@@ -95,7 +95,6 @@ export default function Cursor() {
   return (
     <motion.div
       aria-hidden
-      data-noprint
       className="pointer-events-none fixed left-0 top-0 z-[200] text-ink will-change-transform"
       style={{ x: sx, y: sy }}
       animate={{ opacity: show ? 1 : 0 }}
