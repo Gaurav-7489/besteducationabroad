@@ -3,7 +3,7 @@ import { existsSync } from "node:fs";
 import { test } from "node:test";
 import { courseLists } from "../lib/discovery/data/courses";
 import { details } from "../lib/discovery/data/universities";
-import { filterCourses, search } from "../lib/discovery/search";
+import { filterCourses, popular, search, suggest } from "../lib/discovery/search";
 import { allUniversities, findUniversity } from "../lib/discovery/universities";
 import { universities } from "../lib/site";
 
@@ -50,6 +50,14 @@ test("search: spelling, accents, short forms and part of a word", () => {
   assert.ok(slugs("Seinajoki").includes("seamk"));
 });
 
+test("search: other names for a university, and its own name, find it", () => {
+  for (const [q, slug] of [["TIU", "tokyo-international-university"], ["Diak", "diaconia"], ["Lapland University of Applied Sciences", "lapland-amk"], ["Seinäjoki UAS", "seamk"], ["University of Helsinki", "helsinki-university"], ["Helsinki University", "helsinki-university"]]) {
+    assert.equal(search(q).kind, "exact", q);
+    assert.equal(slugs(q)[0], slug, q);
+  }
+  for (const u of allUniversities) assert.ok(slugs(u.name).includes(u.slug), u.name);
+});
+
 test("search: level words choose the level", () => {
   assert.ok(search("master's in computer science").matches.every((m) => m.courses.every((c) => c.level === "master")));
   assert.ok(search("mba").matches.length > 0 && search("mba").matches.every((m) => m.courses.every((c) => c.level === "master")));
@@ -57,13 +65,34 @@ test("search: level words choose the level", () => {
   assert.ok(!slugs("bachelors in finland").includes("helsinki-university"));
 });
 
-test("search: no fit still leads somewhere, and says so", () => {
-  const none = search("zzqqxx");
-  assert.equal(none.kind, "close");
-  assert.ok(none.matches.length > 0);
-  const germany = search("mechanical engineering in germany");
-  assert.deepEqual([germany.kind, germany.country, germany.matches.length], ["close", "Germany", 0]);
+test("search: when nothing fits it says so and shows nothing else", () => {
+  for (const q of ["zzqqxx", "mechanical engineering in germany", "south korea", "animation in finland zz"]) {
+    assert.equal(search(q).kind, "nothing", q);
+    assert.equal(search(q).matches.length, 0, q);
+  }
   assert.equal(search("south korea").country, "South Korea");
+});
+
+test("suggestions: fit what is typed, and each one has results", () => {
+  const texts = (q: string) => suggest(q).map((s) => s.text);
+  assert.deepEqual(texts(""), popular);
+  assert.ok(texts("nur").includes("Nursing"));
+  assert.ok(texts("nursing in").includes("Nursing in Finland"));
+  assert.deepEqual(texts("nursing in fi"), ["Nursing in Finland"]);
+  assert.ok(texts("fin").includes("Finland"));
+  assert.ok(texts("haag").includes("Haaga-Helia"));
+  assert.ok(texts("computer sceince").some((t) => t.startsWith("Computer Science")));
+  assert.deepEqual(texts("zzqqxx"), []);
+  assert.deepEqual(texts("germany"), []);
+  for (const q of ["", "a", "b", "co", "eng", "ma", "mba", "it", "ai", "business", "bba in canada", "masters in data", "lim", "tokyo", "design", "nursing in", "phd"]) {
+    const list = texts(q);
+    assert.ok(list.length <= 7 && new Set(list).size === list.length, q);
+    for (const t of list) assert.equal(search(t).kind, "exact", `${q} -> ${t}`);
+  }
+});
+
+test("search: every course title finds its own university", () => {
+  for (const u of allUniversities) for (const c of u.courses) assert.ok(slugs(c.title).includes(u.slug), `${u.slug}: ${c.title}`);
 });
 
 test("course filter on a university page uses the same rules", () => {

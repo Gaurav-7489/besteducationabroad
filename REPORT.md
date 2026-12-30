@@ -212,7 +212,7 @@ Each university has a page with a photo, key facts and its full course list, cop
 
 Photos of Algoma, Diak, Helsinki, Karelia, Lapland, Limerick, Maynooth, Oulu, SeAMK, St. Clair, TIU and Xamk show the campus. The others show the campus city and say so.
 
-Checked in Chromium on a production build: 15 pages at 320 to 1920 px (no sideways scroll, one main heading each, 37 internal links working) and 10 student journeys.
+Checked in Chromium on a production build: 15 pages at 320 to 1920 px (no sideways scroll, one main heading each, 37 internal links working) and 11 student journeys.
 
 Still open:
 
