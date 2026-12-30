@@ -5,7 +5,14 @@ export const contact = {
   phoneHref: "tel:+919667716185",
   email: "info@besteducationabroad.in",
   whatsapp: "https://wa.me/919667716185",
-  address: "Gurugram, Haryana, India",
+  address: "First Floor, Enkay Tower, Plot No. B B1, Vanijya Nikunj, Udyog Vihar Phase V, Gurugram, Haryana, India 122016",
+  city: "Gurugram, Haryana, India",
+};
+
+const mapQuery = encodeURIComponent("Enkay Tower, Vanijya Nikunj, Udyog Vihar Phase V, Gurugram, Haryana 122016");
+export const maps = {
+  open: `https://www.google.com/maps/search/?api=1&query=${mapQuery}`,
+  embed: `https://www.google.com/maps?q=${mapQuery}&z=16&output=embed`,
 };
 
 export const socials = {
@@ -17,12 +24,15 @@ export const socials = {
 
 export const nav = [
   { href: "/", label: "Home" },
-  { href: "/go-global", label: "For Universities" },
-  { href: "/for-students", label: "For Students" },
-  { href: "/destination", label: "Destinations" },
-  { href: "/blogs", label: "Blogs" },
+  { href: "/for-students", label: "Study" },
+  { href: "/destination", label: "Destination" },
   { href: "/contact-us", label: "Contact" },
+  { href: "/blogs", label: "Blogs" },
 ];
+/** Shown as a highlighted item after the main menu. */
+export const findOut = { href: "/find-out", label: "Find Out" };
+/** The page for institutions: linked from the utility bar, the hero and the footer. */
+export const forUniversities = { href: "/go-global", label: "For Universities" };
 
 export const universityServices = [
   "India market development",
@@ -41,6 +51,7 @@ export const studentServices = [
   "Application support",
   "Scholarship information",
   "Documentation guidance",
+  "Residence permit and application guidance",
   "Pre-departure support",
   "Post-arrival guidance",
 ];
@@ -51,32 +62,37 @@ export const videos = {
 };
 
 export type University = {
+  slug: string;
   name: string;
-  country: "Finland" | "Ireland" | "Canada" | "Japan";
+  country: string;
   note: string;
   logo?: string;
-  official?: boolean;
+  /** Shows the "Recommended" tag. A BEA recommendation, not a statement about a partnership. */
+  recommended?: boolean;
 };
 
+/** Listed in the order BEA wants them shown within each country. */
 export const universities: University[] = [
-  { name: "University of Oulu", country: "Finland", note: "Business Bachelor's & Master's Degree", logo: "oulu", official: true },
-  { name: "Åbo Akademi University", country: "Finland", note: "Business Bachelor's & Master's Degree", logo: "abo-akademi", official: true },
-  { name: "Karelia University of Applied Sciences", country: "Finland", note: "Social and Health Care", logo: "karelia", official: true },
-  { name: "Diaconia University of Applied Sciences", country: "Finland", note: "", official: true },
-  { name: "Helsinki University", country: "Finland", note: "Bachelor's & Master's", logo: "helsinki", official: true },
-  { name: "Haaga-Helia", country: "Finland", note: "Business, Engineering, Bachelor's & Master's", logo: "haaga-helia", official: true },
-  { name: "Centria", country: "Finland", note: "Business Bachelor's & Master's Degree", logo: "centria", official: true },
-  { name: "XAMK", country: "Finland", note: "Engineering Automation, MBA, BBA, Tourism", logo: "xamk" },
-  { name: "SeAMK", country: "Finland", note: "Business Courses", logo: "seamk" },
-  { name: "Lapland AMK", country: "Finland", note: "Bachelor's International Relations & Business Economics", logo: "lapland" },
-  { name: "Maynooth University", country: "Ireland", note: "Employment rate 96%", logo: "maynooth" },
-  { name: "University of Limerick", country: "Ireland", note: "Bachelor of Business Administration, Accounting, Supply Chain", logo: "limerick" },
-  { name: "Yorkville University", country: "Canada", note: "Bachelor of Business Administration · Fastest admission", logo: "yorkville" },
-  { name: "Algoma University", country: "Canada", note: "Bachelor's Degree in Business" },
-  { name: "Conestoga College", country: "Canada", note: "Advanced College Diploma - Animation and others", logo: "conestoga" },
-  { name: "St. Clair College (W)", country: "Canada", note: "Post-Graduate Certificate - HRM", logo: "st-clair" },
-  { name: "Trent University - Durham", country: "Canada", note: "Bachelor's Degrees in Business & Engineering. Admission open", logo: "trent" },
-  { name: "Tokyo International University", country: "Japan", note: "Business Bachelor's & Master's Degree", logo: "tiu", official: true },
+  { slug: "up-level", name: "Up-Level", country: "Italy", note: "Professional Master's · 1-year programme" },
+  { slug: "tokyo-international-university", name: "Tokyo International University", country: "Japan", note: "Business Bachelor's & Master's Degree", logo: "tiu", recommended: true },
+  { slug: "haaga-helia", name: "Haaga-Helia", country: "Finland", note: "Adventure & Wellbeing Tourism, Business, Bachelor's & Master's", logo: "haaga-helia", recommended: true },
+  { slug: "seamk", name: "SeAMK", country: "Finland", note: "Business Courses, Engineering, Nursing", logo: "seamk", recommended: true },
+  { slug: "lapland-amk", name: "Lapland AMK", country: "Finland", note: "Bachelor's International Relations & Business Economics", logo: "lapland", recommended: true },
+  { slug: "humak", name: "Humak", country: "Finland", note: "Adventure and Outdoor Education", recommended: true },
+  { slug: "xamk", name: "XAMK", country: "Finland", note: "Engineering Automation, MBA, BBA, Tourism", logo: "xamk" },
+  { slug: "university-of-oulu", name: "University of Oulu", country: "Finland", note: "Business Bachelor's & Master's Degree", logo: "oulu", recommended: true },
+  { slug: "abo-akademi", name: "Åbo Akademi University", country: "Finland", note: "Business Bachelor's & Master's Degree", logo: "abo-akademi", recommended: true },
+  { slug: "karelia", name: "Karelia University of Applied Sciences", country: "Finland", note: "Social and Health Care", logo: "karelia", recommended: true },
+  { slug: "diaconia", name: "Diaconia University of Applied Sciences", country: "Finland", note: "", recommended: true },
+  { slug: "helsinki-university", name: "Helsinki University", country: "Finland", note: "Bachelor's & Master's", logo: "helsinki", recommended: true },
+  { slug: "centria", name: "Centria", country: "Finland", note: "Business Bachelor's & Master's Degree", logo: "centria", recommended: true },
+  { slug: "yorkville", name: "Yorkville University", country: "Canada", note: "Bachelor of Business Administration · Fastest admission", logo: "yorkville" },
+  { slug: "algoma", name: "Algoma University", country: "Canada", note: "Bachelor's Degree in Business" },
+  { slug: "conestoga", name: "Conestoga College", country: "Canada", note: "Advanced College Diploma - Animation and others", logo: "conestoga" },
+  { slug: "st-clair", name: "St. Clair College (W)", country: "Canada", note: "Post-Graduate Certificate - HRM", logo: "st-clair" },
+  { slug: "trent", name: "Trent University - Durham", country: "Canada", note: "Bachelor's Degrees in Business & Engineering. Admission open", logo: "trent" },
+  { slug: "maynooth", name: "Maynooth University", country: "Ireland", note: "Employment rate 96%", logo: "maynooth" },
+  { slug: "limerick", name: "University of Limerick", country: "Ireland", note: "Bachelor of Business Administration, Accounting, Supply Chain", logo: "limerick" },
 ];
 
 export const programmes = [
@@ -300,46 +316,112 @@ export const posts: Post[] = [
   },
 ];
 
+/** Order set by BEA: Italy first, Japan second, Ireland second last. */
 export const destinations = [
   {
-    country: "Finland",
-    flags: ["Finland"],
-    slug: "finland",
-    image: "/images/finland-campus.webp",
-    tagline: "Bachelor's and Master's degrees, Universities of Applied Sciences and vocational diplomas.",
-    highlights: ["Bachelor's & Master's degrees", "Universities of Applied Sciences", "Vocational diplomas", "Application fee introduced for the 2026–27 intake"],
+    country: "Italy",
+    slug: "italy",
+    image: "/images/destinations/italy.webp",
+    tagline: "Public universities and 1-year professional Master's at private institutes.",
+    highlights: ["Public universities", "Professional programmes at private institutes", "Up-Level: 1-year professional Master's"],
   },
   {
-    country: "Ireland",
-    flags: ["Ireland"],
-    slug: "ireland",
-    image: "/images/prog-humanities.webp",
-    tagline: "Business, accounting and supply chain degrees.",
-    highlights: ["Maynooth University: 96% employment rate", "University of Limerick: Business, Accounting, Supply Chain"],
+    country: "Japan",
+    slug: "japan",
+    image: "/images/destinations/japan.webp",
+    tagline: "English-taught degrees at Tokyo International University.",
+    highlights: ["Tokyo International University: Recommended", "E-Track: fully English-taught programmes", "Business Bachelor's & Master's"],
+  },
+  {
+    country: "Finland",
+    slug: "finland",
+    image: "/images/destinations/finland.webp",
+    tagline: "Bachelor's and Master's degrees, Universities of Applied Sciences and vocational diplomas.",
+    highlights: ["Bachelor's & Master's degrees", "Universities of Applied Sciences", "Vocational diplomas", "€100 application fee for non-EU/EEA applicants"],
+  },
+  {
+    country: "Germany",
+    slug: "germany",
+    image: "/images/destinations/germany.webp",
+    tagline: "Universities and universities of applied sciences across the country.",
+    highlights: ["Bachelor's & Master's options", "Programme selection and eligibility check", "Application and document guidance"],
+  },
+  {
+    country: "Netherlands",
+    slug: "netherlands",
+    image: "/images/destinations/netherlands.webp",
+    tagline: "Research universities and universities of applied sciences.",
+    highlights: ["Bachelor's & Master's options", "Programme selection and eligibility check", "Application and document guidance"],
+  },
+  {
+    country: "UK",
+    slug: "uk",
+    image: "/images/destinations/uk.webp",
+    tagline: "Bachelor's degrees and one-year taught Master's.",
+    highlights: ["Bachelor's & Master's options", "Programme selection and eligibility check", "Student visa document guidance"],
+  },
+  {
+    country: "USA",
+    slug: "usa",
+    image: "/images/destinations/usa.webp",
+    tagline: "Bachelor's and Master's degrees across a wide choice of campuses.",
+    highlights: ["Bachelor's & Master's options", "Programme selection and eligibility check", "Scholarship information"],
   },
   {
     country: "Canada",
-    flags: ["Canada"],
     slug: "canada",
-    image: "/images/prog-eng-tech.webp",
+    image: "/images/destinations/canada.webp",
     tagline: "Bachelor's degrees, college diplomas and post-graduate certificates.",
     highlights: ["Bachelor's in Business & Engineering", "Advanced College Diplomas", "Post-Graduate Certificates"],
   },
   {
-    country: "Japan",
-    flags: ["Japan"],
-    slug: "japan",
-    image: "/images/prog-business.webp",
-    tagline: "English-taught degrees at Tokyo International University.",
-    highlights: ["Tokyo International University: Official Partner", "E-Track: fully English-taught programmes", "Business Bachelor's & Master's"],
+    country: "South Korea",
+    slug: "south-korea",
+    image: "/images/destinations/south-korea.webp",
+    tagline: "Degrees in one of Asia's leading technology economies.",
+    highlights: ["Bachelor's & Master's options", "Programme selection and eligibility check", "Scholarship information"],
   },
   {
-    country: "Europe & USA",
-    flags: ["Europe", "USA"],
-    slug: "europe-usa",
-    image: "/images/students-group.webp",
-    tagline: "Programme selection and application support beyond Finland.",
-    highlights: ["Programme selection", "Eligibility assessment and application support", "Scholarship information"],
+    country: "Malta",
+    slug: "malta",
+    image: "/images/destinations/malta.svg",
+    tagline: "An English-speaking study destination in the Mediterranean.",
+    highlights: ["English is an official language", "Programme selection and eligibility check", "Application and document guidance"],
+  },
+  {
+    country: "Latvia",
+    slug: "latvia",
+    image: "/images/destinations/latvia.webp",
+    tagline: "Study in the Baltics, with Riga as the main student city.",
+    highlights: ["Bachelor's & Master's options", "Programme selection and eligibility check", "Application and document guidance"],
+  },
+  {
+    country: "Cyprus",
+    slug: "cyprus",
+    image: "/images/destinations/cyprus.svg",
+    tagline: "Study in an EU member state in the eastern Mediterranean.",
+    highlights: ["Bachelor's & Master's options", "Programme selection and eligibility check", "Application and document guidance"],
+  },
+  {
+    country: "Georgia",
+    slug: "georgia",
+    image: "/images/destinations/georgia.webp",
+    tagline: "MBBS and medical degrees.",
+    highlights: ["MBBS admission guidance", "Eligibility and document check", "Application and document guidance"],
+  },
+  {
+    country: "Ireland",
+    slug: "ireland",
+    image: "/images/destinations/ireland.webp",
+    tagline: "Business, accounting and supply chain degrees.",
+    highlights: ["Maynooth University: 96% employment rate", "University of Limerick: Business, Accounting, Supply Chain"],
+  },
+  {
+    country: "Mauritius",
+    slug: "mauritius",
+    image: "/images/destinations/mauritius.webp",
+    tagline: "Study on an island in the Indian Ocean.",
+    highlights: ["Bachelor's & Master's options", "Programme selection and eligibility check", "Application and document guidance"],
   },
 ];
 

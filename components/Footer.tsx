@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { Star } from "lucide-react";
-import { contact, nav } from "@/lib/site";
+import { contact, findOut, forUniversities, maps, nav } from "@/lib/site";
 import { whatsappHello } from "@/lib/smartconnect/whatsapp";
 import UpdatesForm from "./forms/UpdatesForm";
 import { Socials } from "./Header";
@@ -47,7 +47,7 @@ export default function Footer() {
           <div className="xl:col-span-2">
             <h3 className="mb-4 text-xs uppercase tracking-[0.18em] text-white/40">Quick links</h3>
             <ul className="space-y-0.5">
-              {nav.map((n) => (
+              {[findOut, ...nav, forUniversities].map((n) => (
                 <li key={n.href}>
                   <Link href={n.href} className="group inline-flex min-h-11 items-center gap-2 text-white/80 transition-colors hover:text-sun">
                     <span className="h-px w-0 bg-sun transition-all duration-300 group-hover:w-3" />
@@ -61,7 +61,9 @@ export default function Footer() {
           <div className="xl:col-span-3">
             <h3 className="mb-4 text-xs uppercase tracking-[0.18em] text-white/40">Contact</h3>
             <ul className="space-y-2.5 text-white/80">
-              <li>{contact.address}</li>
+              <li>
+                <a href={maps.open} target="_blank" rel="noreferrer" className="inline-block py-1 leading-relaxed hover:text-sun">{contact.address}</a>
+              </li>
               <li>
                 <a href={contact.phoneHref} className="inline-flex min-h-10 items-center hover:text-sun">{contact.phoneDisplay}</a>
               </li>
@@ -93,7 +95,7 @@ export default function Footer() {
       <div className="relative z-10 border-t border-white/10">
         <div className="container-x flex flex-col gap-2 pb-24 pt-6 text-xs text-white/40 sm:flex-row sm:justify-between">
           <span>© {new Date().getFullYear()} Best Education Abroad. MSME Certified · GSTIN Compliant Enterprise.</span>
-          <span>Gurugram, Haryana, India</span>
+          <span>{contact.city}</span>
         </div>
       </div>
     </footer>

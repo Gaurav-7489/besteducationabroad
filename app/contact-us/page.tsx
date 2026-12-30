@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
-import { contact } from "@/lib/site";
+import { contact, maps } from "@/lib/site";
 import { whatsappHello } from "@/lib/smartconnect/whatsapp";
 import PageHero from "@/components/sections/PageHero";
 import EnquiryForm from "@/components/forms/EnquiryForm";
@@ -51,7 +51,7 @@ const cards = [
     label: "Office",
     value: contact.address,
     action: "Open in Maps",
-    href: "https://maps.google.com/?q=Gurugram,Haryana,India",
+    href: maps.open,
     card: "map-card text-ink ring-1 ring-line",
     badge: "bg-[#ea4335] text-white",
     sub: "text-muted",
@@ -105,12 +105,19 @@ export default function ContactUs() {
         <Reveal delay={0.1} className="flex flex-col gap-6 lg:col-span-2">
           <div className="relative min-h-80 flex-1 overflow-hidden rounded-[36px] ring-1 ring-line">
             <iframe
-              title="Best Education Abroad, Gurugram"
-              src="https://www.google.com/maps?q=Gurugram,Haryana,India&output=embed"
+              title="Map: Best Education Abroad, Enkay Tower, Gurugram"
+              src={maps.embed}
               className="absolute inset-0 size-full grayscale-[0.4]"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />
+          </div>
+          <div className="rounded-[28px] bg-white p-7 ring-1 ring-line">
+            <p className="text-sm text-muted">Visit our office</p>
+            <address className="mt-2 text-lg font-medium not-italic leading-snug">{contact.address}</address>
+            <a href={maps.open} target="_blank" rel="noreferrer" className="mt-3 inline-flex min-h-11 items-center gap-1.5 font-medium underline decoration-sun decoration-2 underline-offset-4">
+              Get directions <ArrowUpRight className="size-4" />
+            </a>
           </div>
           <div className="rounded-[28px] bg-ink p-7 text-paper">
             <p className="text-sm text-white/60">Follow our updates</p>

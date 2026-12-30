@@ -12,7 +12,7 @@ const csp = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline' https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://www.gstatic.com",
   "style-src 'self' 'unsafe-inline' https://www.gstatic.com https://translate.googleapis.com",
-  "img-src 'self' data: blob: https://i.ytimg.com https://www.gstatic.com https://www.google.com https://translate.google.com https://translate.googleapis.com https://fonts.gstatic.com",
+  "img-src 'self' data: blob: https://*.public.blob.vercel-storage.com https://i.ytimg.com https://www.gstatic.com https://www.google.com https://translate.google.com https://translate.googleapis.com https://fonts.gstatic.com",
   "font-src 'self' data: https://fonts.gstatic.com",
   "connect-src 'self' https://translate.googleapis.com https://translate-pa.googleapis.com https://translate.google.com",
   "frame-src 'self' https://www.youtube-nocookie.com https://www.google.com https://maps.google.com https://translate.google.com",
@@ -40,7 +40,10 @@ const nextConfig: NextConfig = {
     // Images in /public are already compressed WebP. Serving them straight from
     // the CDN avoids the on-demand optimiser's first-request delay and quota.
     unoptimized: true,
-    remotePatterns: [{ protocol: "https", hostname: "i.ytimg.com" }],
+    remotePatterns: [
+      { protocol: "https", hostname: "i.ytimg.com" },
+      { protocol: "https", hostname: "*.public.blob.vercel-storage.com" },
+    ],
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];

@@ -203,3 +203,16 @@ Automated checks on **26 routes** (all pages, every blog post, the redirect and 
 - While an expert or success-story card is open, or the assistant panel or the language picker, the page behind stays still. When it closes, scrolling works normally again. Scrolling inside the assistant and the picker works.
 - The mobile menu opens and closes without leaving the page locked.
 - No console errors. The only network errors in testing were for Google Translate and YouTube, which this test machine cannot reach.
+
+## 10. Find Out and student-first update
+
+New: the `/find-out` platform (hub and eight tools), a page per university and per country, the weekly country panel editor, `sitemap.xml` and `robots.txt`. README explains the data files and settings.
+
+Checked in Chromium on a production build: 20 routes at 320, 390, 768, 1024, 1440 and 1920 px (no sideways scroll, one main heading each, 59 internal links working), and 15 student journeys covering search, shortlist, compare, eligibility, budget, roadmap, enquiries, reduced motion, phone use and the panel editor.
+
+Still open:
+
+- Set `BEA_ADMIN_PASSWORD` and connect Blob storage before staff can use the panel editor.
+- Entries labelled "Listed by BEA" need an official page. Haaga-Helia's, St. Clair's and Up-Level's fees are unconfirmed.
+- The home banner picture still contains the words "Official university partner".
+- Fees, dates and entry rules change each intake, so recheck them before each one.

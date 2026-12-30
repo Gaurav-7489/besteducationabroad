@@ -22,10 +22,11 @@ export default function JourneyPopup() {
   }, [open, lenis]);
 
   // Show once per session, only after the visitor has scrolled a good way into
-  // a page and then paused (never mid-scroll, never on the contact page, and
+  // a page and then paused (never mid-scroll, never on the contact page, the
+  // Find Out tools or a university page, and
   // never on top of another open overlay).
   useEffect(() => {
-    if (sessionStorage.getItem("bea-popup") || pathname.startsWith("/contact-us")) return;
+    if (sessionStorage.getItem("bea-popup") || pathname.startsWith("/contact-us") || pathname.startsWith("/find-out") || pathname.startsWith("/universities")) return;
     let pause = 0;
     const check = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;

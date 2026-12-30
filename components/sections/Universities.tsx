@@ -1,14 +1,14 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "motion/react";
-import { BadgeCheck } from "lucide-react";
-import { universities, type University } from "@/lib/site";
+import { ArrowUpRight, BadgeCheck } from "lucide-react";
+import { destinations, universities, type University } from "@/lib/site";
 import { Reveal, SplitHeading } from "../ui/Reveal";
 import Flag from "../Flag";
-import { EnquiryOverlay } from "../smartconnect/EnquiryButton";
 
-const order: University["country"][] = ["Finland", "Ireland", "Canada", "Japan"];
+const order = destinations.map((d) => d.country).filter((c) => universities.some((u) => u.country === c));
 
 export function LogoMarquee() {
   const withLogos = universities.filter((u) => u.logo);
@@ -34,9 +34,12 @@ function Logo({ u, size }: { u: University; size: number }) {
   );
 }
 
-const AskAbout = ({ u }: { u: University }) => <EnquiryOverlay enquiry={{ kind: "university", values: { university: u.name } }} label={`Ask about ${u.name}`} />;
+/** The whole card opens the university's own page (details, courses, contact). */
+const OpenPage = ({ u }: { u: University }) => (
+  <Link href={`/universities/${u.slug}`} data-label={u.name} aria-label={`${u.name}: details and courses`} className="absolute inset-0 z-10 rounded-[inherit]" />
+);
 
-function PartnerCard({ u, i }: { u: University; i: number }) {
+function RecommendedCard({ u, i }: { u: University; i: number }) {
   return (
     <motion.li
       initial={{ opacity: 0, y: 24 }}
@@ -47,7 +50,7 @@ function PartnerCard({ u, i }: { u: University; i: number }) {
       className="group relative flex w-full flex-col justify-between gap-6 rounded-[26px] bg-white p-5 ring-1 ring-line sm:w-[calc(50%-0.5rem)]"
     >
       <span className="absolute right-4 top-4 inline-flex items-center gap-1 rounded-full bg-sun px-2.5 py-1 text-[11px] font-semibold text-ink">
-        <BadgeCheck className="size-3.5" /> Official partner
+        <BadgeCheck className="size-3.5" /> Recommended
       </span>
       <motion.div
         initial={{ opacity: 0, scale: 0.7 }}
@@ -62,7 +65,10 @@ function PartnerCard({ u, i }: { u: University; i: number }) {
         <h4 className="font-display text-xl font-bold leading-snug">{u.name}</h4>
         {u.note && <p className="mt-1 text-sm text-muted">{u.note}</p>}
       </div>
-      <AskAbout u={u} />
+      <span className="inline-flex items-center gap-1 text-sm font-medium">
+        Details and courses <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+      </span>
+      <OpenPage u={u} />
     </motion.li>
   );
 }
@@ -85,7 +91,8 @@ function Chip({ u, i }: { u: University; i: number }) {
         <span className="block font-display font-bold leading-snug sm:truncate">{u.name}</span>
         {u.note && <span className="mt-0.5 block text-[13px] leading-snug text-muted sm:truncate sm:text-xs">{u.note}</span>}
       </span>
-      <AskAbout u={u} />
+      <ArrowUpRight className="ml-auto size-4 shrink-0 text-muted transition-colors group-hover:text-ink" aria-hidden />
+      <OpenPage u={u} />
     </motion.li>
   );
 }
@@ -109,8 +116,8 @@ export default function Universities() {
       <div className="container-x mt-10 space-y-6">
         {order.map((country, gi) => {
           const list = universities.filter((u) => u.country === country);
-          const partners = list.filter((u) => u.official);
-          const others = list.filter((u) => !u.official);
+          const recommended = list.filter((u) => u.recommended);
+          const others = list.filter((u) => !u.recommended);
           return (
             <div
               key={country}
@@ -130,20 +137,25 @@ export default function Universities() {
                   <h3 className="mt-5 text-4xl font-bold sm:text-5xl">{country}</h3>
                   <p className="mt-1 text-muted">
                     {list.length} universit{list.length === 1 ? "y" : "ies"}
-                    {partners.length > 0 && ` · ${partners.length} official partner${partners.length === 1 ? "" : "s"}`}
+                    {recommended.length > 0 && ` · ${recommended.length} recommended`}
+                  </p>
+                  <p className="mt-4">
+                    <Link href={`/find-out/universities?destination=${destinations.find((d) => d.country === country)?.slug}`} data-label="University finder" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium underline decoration-sun-deep decoration-2 underline-offset-4">
+                      Find out more <ArrowUpRight className="size-4" />
+                    </Link>
                   </p>
                 </div>
               </div>
               <div className="min-w-0 lg:col-span-8">
-                {partners.length > 0 && (
+                {recommended.length > 0 && (
                   <ul className="flex flex-wrap gap-4">
-                    {partners.map((u, i) => (
-                      <PartnerCard key={u.name} u={u} i={i} />
+                    {recommended.map((u, i) => (
+                      <RecommendedCard key={u.name} u={u} i={i} />
                     ))}
                   </ul>
                 )}
                 {others.length > 0 && (
-                  <ul className={`flex flex-wrap gap-3 ${partners.length ? "mt-5" : ""}`}>
+                  <ul className={`flex flex-wrap gap-3 ${recommended.length ? "mt-5" : ""}`}>
                     {others.map((u, i) => (
                       <Chip key={u.name} u={u} i={i} />
                     ))}

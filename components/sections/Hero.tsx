@@ -1,9 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
-import { Building2, GraduationCap } from "lucide-react";
+import { Compass, GraduationCap } from "lucide-react";
 import { Button } from "../ui/Button";
 
 const BANNER_BG = "#e5e5e5"; // the banner's own background, so it blends edge to edge
@@ -99,15 +100,18 @@ export default function Hero() {
       <div className="container-x relative pb-8 pt-4 md:pb-24 md:pt-2">
         <div className="grid items-end gap-5 border-t border-ink/10 pt-5 md:gap-6 md:pt-6 lg:grid-cols-12">
           <p className="rise max-w-[46ch] text-[17px] font-semibold leading-snug tracking-[-0.015em] text-ink/80 sm:text-xl lg:col-span-6" style={d(0.45)}>
-            We help universities build their presence, partnerships and student pipeline in India, and guide students to the right programme abroad.
+            Find the right country, university and course, check your eligibility and plan your budget, with a counsellor beside you at every step.
           </p>
           <div className="rise grid grid-cols-1 gap-3 sm:flex sm:flex-wrap sm:items-center lg:col-span-6 lg:justify-end" style={d(0.55)}>
-            <Button href="/go-global" size="lg" icon={<Building2 className="size-4" />} mobileFull>
-              For Universities
+            <Button href="/find-out" variant="sun" size="lg" icon={<Compass className="size-4" />} mobileFull>
+              Find my university
             </Button>
-            <Button href="/for-students" variant="sun" size="lg" icon={<GraduationCap className="size-4" />} mobileFull>
+            <Button href="/for-students" size="lg" icon={<GraduationCap className="size-4" />} mobileFull>
               For Students
             </Button>
+            <Link href="/go-global" className="inline-flex min-h-11 items-center justify-center px-2 font-medium text-ink/70 underline decoration-ink/25 underline-offset-4 hover:text-ink">
+              For Universities
+            </Link>
           </div>
         </div>
       </div>

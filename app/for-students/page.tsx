@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { howBeaWorks, studentServices, videos } from "@/lib/site";
 import ConsultationCTA, { TrustedBy } from "@/components/sections/ConsultationCTA";
-import FinlandSpotlight from "@/components/sections/FinlandSpotlight";
+import Spotlight from "@/components/sections/Spotlight";
 import SuccessStories from "./SuccessStories";
 import PageHero from "@/components/sections/PageHero";
 import Programmes from "@/components/sections/Programmes";
@@ -15,7 +15,7 @@ import StepsTimeline from "./StepsTimeline";
 import VideoBand from "@/components/VideoBand";
 
 export const metadata: Metadata = {
-  title: "For Students: Study in Finland, Europe, USA & Japan",
+  title: "Study Abroad: Guidance for Students",
   description: "Transparent, personalised guidance for choosing programmes, preparing applications and planning your international education journey.",
 };
 
@@ -24,10 +24,11 @@ export default function ForStudents() {
     <>
       <PageHero
         eyebrow="Student's Zone"
-        title="Plan your Finland, Europe, USA and Japan education."
+        title="Plan your education abroad."
         intro="Transparent, personalised guidance for choosing programmes, preparing applications and planning your international education journey."
         image="/images/students-group.webp"
       >
+        <Button href="/find-out" variant="sun" size="lg">Find Out what suits you</Button>
         <EnquiryButton enquiry={{ kind: "assessment" }} size="lg">Get your eligibility assessment</EnquiryButton>
         <Button href="/destination" variant="outline" size="lg">Explore destinations</Button>
       </PageHero>
@@ -71,7 +72,7 @@ export default function ForStudents() {
       <Universities />
       <SuccessStories />
       <div className="mx-3 overflow-hidden rounded-[40px]">
-        <FinlandSpotlight />
+        <Spotlight />
       </div>
       <ConsultationCTA />
       <TrustedBy />

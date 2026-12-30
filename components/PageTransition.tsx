@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { play } from "@/lib/sound";
-import { nav, posts } from "@/lib/site";
+import { destinations, findOut, forUniversities, nav, posts } from "@/lib/site";
 
 const COVER_MS = 340; // time until the screen is fully covered (fast, but eased)
 const sweep = [0.65, 0, 0.35, 1] as const;
@@ -17,11 +17,11 @@ function labelFor(url: URL, a: HTMLAnchorElement) {
     const post = posts.find((p) => p.slug === path.slice(7));
     return { kicker: "Opening article", title: post?.title ?? "Article" };
   }
-  const page = nav.find((n) => n.href === path)?.label;
+  const page = a.dataset.label ?? [...nav, findOut, forUniversities].find((n) => n.href === path)?.label;
   const hash = url.hash.slice(1);
   if (path === "/destination" && hash) {
-    const place = hash === "europe-usa" ? "Europe & USA" : hash.charAt(0).toUpperCase() + hash.slice(1);
-    return { kicker: "Loading", title: `Destinations · ${place}` };
+    const place = destinations.find((d) => d.slug === hash)?.country;
+    if (place) return { kicker: "Loading", title: `Destination · ${place}` };
   }
   return { kicker: "Loading", title: page ?? (a.textContent?.trim() || "Page") };
 }

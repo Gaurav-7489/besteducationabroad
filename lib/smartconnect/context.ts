@@ -4,6 +4,7 @@ const topics: Record<string, string> = {
   "/go-global": "a university partnership",
   "/for-students": "studying abroad",
   "/destination": "study destinations",
+  "/find-out": "finding the right university",
 };
 export const pageTopic = (path: string): string | undefined => topics[path];
 

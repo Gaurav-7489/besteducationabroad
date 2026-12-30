@@ -2,19 +2,20 @@
 
 import Image from "next/image";
 import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
-import { BadgeCheck, Check } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, BadgeCheck, Check } from "lucide-react";
 import { useRef } from "react";
 import { destinations, universities } from "@/lib/site";
 import { EnquiryButton } from "@/components/smartconnect/EnquiryButton";
-import Flag from "@/components/Flag";
+import Flag, { flagCode } from "@/components/Flag";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
 function Card({ d, i, total, progress }: { d: (typeof destinations)[number]; i: number; total: number; progress: MotionValue<number> }) {
   const start = i / total;
-  const scale = useTransform(progress, [start, 1], [1, 1 - (total - i) * 0.035]);
+  const scale = useTransform(progress, [start, Math.min(1, (i + 3) / total)], [1, i === total - 1 ? 1 : 0.92]);
   // Cards that have been covered dim a little, so the stack reads as a pile.
-  const dim = useTransform(progress, [Math.min(1, (i + 1) / total), 1], [0, i === total - 1 ? 0 : 0.18]);
+  const dim = useTransform(progress, [i / total, Math.min(1, (i + 1.5) / total)], [0, i === total - 1 ? 0 : 0.18]);
   const imgScale = useTransform(progress, [Math.max(0, (i - 1) / total), start], [1.18, 1]);
   const unis = universities.filter((u) => u.country === d.country);
 
@@ -42,7 +43,7 @@ function Card({ d, i, total, progress }: { d: (typeof destinations)[number]; i: 
           </motion.div>
           <div className="absolute inset-0 bg-gradient-to-t from-ink/60 to-transparent" />
           <div className="absolute bottom-4 left-5 flex gap-3 md:bottom-6 md:left-6">
-            {d.flags.map((f, k) => (
+            {[d.country].map((f, k) => (
               <motion.span
                 key={f}
                 initial={{ opacity: 0, scale: 0.4, rotate: -12 }}
@@ -81,17 +82,18 @@ function Card({ d, i, total, progress }: { d: (typeof destinations)[number]; i: 
             // Phones: one swipeable row. Larger screens: wrap.
             <div className="-mx-5 mt-4 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:mt-6 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
               {unis.map((u) => (
-                <span key={u.name} className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-paper px-3 py-1.5 text-sm ring-1 ring-line">
-                  {u.official && <BadgeCheck className="size-3.5 text-leaf" />}
+                <Link key={u.slug} href={`/universities/${u.slug}`} data-label={u.name} className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-paper px-3 py-1.5 text-sm ring-1 ring-line transition-colors hover:bg-sun">
+                  {u.recommended && <BadgeCheck className="size-3.5 text-leaf" aria-label="Recommended" />}
                   {u.name}
-                </span>
+                </Link>
               ))}
             </div>
           )}
-          <div className="mt-auto pt-5 sm:pt-8">
-            <EnquiryButton enquiry={{ kind: "destination", values: { country: d.country === "Europe & USA" ? "" : d.country } }} mobileFull>
-              Plan {d.country === "Europe & USA" ? "my options" : `${d.country}`}
-            </EnquiryButton>
+          <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 pt-5 sm:pt-8">
+            <EnquiryButton enquiry={{ kind: "destination", values: { country: d.country } }}>Plan {d.country}</EnquiryButton>
+            <Link href={`/find-out/destinations/${d.slug}`} data-label={d.country} className="inline-flex min-h-11 items-center gap-1.5 font-medium underline decoration-sun-deep decoration-2 underline-offset-4">
+              Find out more <ArrowUpRight className="size-4" />
+            </Link>
           </div>
         </div>
         {/* darkens once the next card covers this one */}
@@ -119,15 +121,11 @@ function FlagLayer({ d, i, n, progress }: { d: (typeof destinations)[number]; i:
   const scale = useTransform(progress, [Math.max(0, a), Math.min(1, e)], [1.12, 1]);
   return (
     <motion.div className="absolute inset-0 flex will-change-transform" style={{ opacity, scale }}>
-      {d.flags.map((f) => (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img key={f} src={`/flags/${flagFile[f]}.svg`} alt="" className="h-full min-w-0 flex-1 object-cover" />
-      ))}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={`/flags/${flagCode[d.country]}.svg`} alt="" className="h-full min-w-0 flex-1 object-cover" />
     </motion.div>
   );
 }
-
-const flagFile: Record<string, string> = { Finland: "fi", Ireland: "ie", Canada: "ca", Japan: "jp", Europe: "eu", USA: "us" };
 
 export default function DestinationStack() {
   const ref = useRef<HTMLDivElement>(null);
@@ -149,7 +147,7 @@ export default function DestinationStack() {
         <div className="absolute inset-x-0 top-0 h-[260px] bg-gradient-to-b from-paper to-transparent" />
         <div className="absolute inset-x-0 bottom-0 h-[260px] bg-gradient-to-t from-paper to-transparent" />
       </div>
-      <section ref={ref} className="container-x relative py-16 [--stack-step:10px] md:py-24 md:[--stack-step:18px]">
+      <section ref={ref} className="container-x relative py-16 [--stack-step:2px] md:py-24 md:[--stack-step:4px]">
         {destinations.map((d, i) => (
           <Card key={d.slug} d={d} i={i} total={n} progress={scrollYProgress} />
         ))}

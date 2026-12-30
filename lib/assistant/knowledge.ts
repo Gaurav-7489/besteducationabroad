@@ -20,11 +20,11 @@ import {
  * (no dates, stable order) keeps the prompt cache warm.
  */
 export function siteKnowledge(): string {
-  const byCountry = ["Finland", "Ireland", "Canada", "Japan"]
+  const byCountry = [...new Set(universities.map((u) => u.country))]
     .map((c) => {
       const list = universities
         .filter((u) => u.country === c)
-        .map((u) => `  - ${u.name}${u.official ? " (official BEA partner)" : ""}${u.note ? `: ${u.note}` : ""}`)
+        .map((u) => `  - ${u.name}${u.recommended ? " (recommended by BEA)" : ""}${u.note ? `: ${u.note}` : ""}`)
         .join("\n");
       return `${c}:\n${list}`;
     })
@@ -35,7 +35,7 @@ export function siteKnowledge(): string {
 ## Who BEA is
 Finland–India market development & student recruitment, based in Gurugram, Haryana, India. MSME certified, GSTIN compliant.
 BEA works with universities and higher education institutions to develop the Indian market through local representation, institutional partnerships, student recruitment, digital marketing, events and market intelligence.
-For students, BEA provides transparent, personalised guidance for choosing programmes, preparing applications and planning their international education journey (Finland, Europe, USA, Japan, Canada, Ireland).
+For students, BEA provides transparent, personalised guidance for choosing programmes, preparing applications and planning their international education journey (${destinations.map((d) => d.country).join(", ")}).
 ${howBeaWorks.tagline} ${howBeaWorks.intro}
 ${howBeaWorks.blocks.map((b) => `${b.title}: ${b.text}`).join("\n")}
 
@@ -48,7 +48,10 @@ Admissions are open for the 2026 and 2027 intakes. An application fee has been i
 
 ## Pages (link with these paths)
 ${nav.map((n) => `- ${n.label}: ${n.href}`).join("\n")}
-- Destinations by country: /destination#finland, /destination#ireland, /destination#canada, /destination#japan, /destination#europe-usa
+- For Universities: /go-global
+- Find Out, tools for students (university finder, destinations, courses, eligibility, budget, scholarships, compare, roadmap): /find-out
+- Each university has a page: /universities/<slug>: ${universities.map((u) => u.slug).join(", ")}
+- Destinations by country: ${destinations.map((d) => `/destination#${d.slug}`).join(", ")}
 - Universities list on the home page: /#universities ; degree programmes: /#programmes
 
 ## Services for universities (/go-global)
@@ -58,7 +61,7 @@ A university representative office in India is offered from €450/month (see /b
 ## Services for students (/for-students)
 ${studentServices.map((s) => `- ${s}`).join("\n")}
 Also: ${journeySupport.join("; ")}.
-Step-by-step support (/destination): ${destinationServices.join(", ")}.
+Step-by-step support: ${destinationServices.join(", ")}.
 
 ## Destinations
 ${destinations.map((d) => `- ${d.country}: ${d.tagline} ${d.highlights.join("; ")}.`).join("\n")}

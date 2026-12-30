@@ -10,6 +10,15 @@ export const flagCode: Record<string, string> = {
   USA: "us",
   India: "in",
   Italy: "it",
+  Germany: "de",
+  Netherlands: "nl",
+  UK: "gb",
+  "South Korea": "kr",
+  Malta: "mt",
+  Latvia: "lv",
+  Cyprus: "cy",
+  Georgia: "ge",
+  Mauritius: "mu",
 };
 
 /** Real country flag (SVG). `round` gives a circular badge. */

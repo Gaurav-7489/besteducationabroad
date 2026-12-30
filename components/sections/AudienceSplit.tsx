@@ -58,7 +58,41 @@ export default function AudienceSplit() {
       </div>
 
       <div className="grid items-start gap-5 lg:grid-cols-12">
-        <Reveal className="min-w-0 lg:col-span-7">
+        <Reveal className="relative min-w-0 lg:col-span-7">
+          <div className="relative isolate h-full overflow-hidden rounded-[32px] bg-paper-2 p-5 pt-7 ring-1 ring-line sm:p-10">
+            <FlagBackdrop from="in" to="fi" overlay="rgba(239,236,227,0.7)" />
+            <div className="relative flex flex-wrap items-center justify-between gap-3">
+              <p className="text-xs uppercase tracking-[0.2em] text-leaf">For students & parents</p>
+              <RouteChip from="India" to="Finland" />
+            </div>
+            <h3 className="relative mt-3 text-3xl font-bold sm:text-4xl [text-shadow:0_1px_12px_rgba(239,236,227,1),0_0_2px_rgba(239,236,227,1)]">Plan your education abroad</h3>
+            <ul className="relative mt-8 grid grid-cols-1 gap-x-6 gap-y-3.5 sm:grid-cols-2">
+              {studentServices.map((s, i) => (
+                <motion.li
+                  key={s}
+                  initial={{ opacity: 0, x: -12 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.05 * i, duration: 0.5 }}
+                  className="flex items-center gap-3"
+                >
+                  <IconBadge Icon={studentServiceIcons[i]} tone="leaf" />
+                  {s}
+                </motion.li>
+              ))}
+            </ul>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Button href="/find-out" variant="sun">Find Out</Button>
+              <EnquiryButton enquiry={{ kind: "assessment" }}>Get your eligibility assessment</EnquiryButton>
+            </div>
+            {/* Phones: the player runs to the card's edges, so it is as wide as it can be. */}
+            <div className="-mx-5 -mb-5 mt-8 sm:mx-0 sm:mb-0 sm:mt-10">
+              <YouTube id={videos.students} title="BEA for students" bleed />
+            </div>
+          </div>
+        </Reveal>
+
+        <Reveal delay={0.1} className="min-w-0 lg:col-span-5 lg:mt-16">
           <div className="relative isolate h-full overflow-hidden rounded-[32px] bg-ink p-5 pt-7 text-paper sm:p-10">
             <FlagBackdrop from="fi" to="in" overlay="rgba(13,13,15,0.58)" />
             <div className="relative flex flex-wrap items-center justify-between gap-3">
@@ -66,7 +100,7 @@ export default function AudienceSplit() {
               <RouteChip from="Finland" to="India" dark />
             </div>
             <h3 className="relative mt-3 text-3xl font-bold [text-shadow:0_2px_14px_rgba(0,0,0,0.65)] sm:text-4xl">Build your India market</h3>
-            <ul className="relative mt-8 grid grid-cols-1 gap-x-6 gap-y-3.5 sm:grid-cols-2">
+            <ul className="relative mt-8 grid grid-cols-1 gap-x-6 gap-y-3.5 sm:grid-cols-2 lg:grid-cols-1">
               {universityServices.map((s, i) => (
                 <motion.li
                   key={s}
@@ -87,39 +121,6 @@ export default function AudienceSplit() {
             {/* Phones: the player runs to the card's edges, so it is as wide as it can be. */}
             <div className="-mx-5 -mb-5 mt-8 sm:mx-0 sm:mb-0 sm:mt-10">
               <YouTube id={videos.universities} title="BEA for universities" bleed />
-            </div>
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.1} className="relative min-w-0 lg:col-span-5 lg:mt-16">
-          <div className="relative isolate h-full overflow-hidden rounded-[32px] bg-paper-2 p-5 pt-7 ring-1 ring-line sm:p-10">
-            <FlagBackdrop from="in" to="fi" overlay="rgba(239,236,227,0.7)" />
-            <div className="relative flex flex-wrap items-center justify-between gap-3">
-              <p className="text-xs uppercase tracking-[0.2em] text-leaf">For students & parents</p>
-              <RouteChip from="India" to="Finland" />
-            </div>
-            <h3 className="relative mt-3 text-3xl font-bold sm:text-4xl [text-shadow:0_1px_12px_rgba(239,236,227,1),0_0_2px_rgba(239,236,227,1)]">Plan your Finland education</h3>
-            <ul className="relative mt-8 grid grid-cols-1 gap-x-6 gap-y-3.5 sm:grid-cols-2 lg:grid-cols-1">
-              {studentServices.map((s, i) => (
-                <motion.li
-                  key={s}
-                  initial={{ opacity: 0, x: -12 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.05 * i, duration: 0.5 }}
-                  className="flex items-center gap-3"
-                >
-                  <IconBadge Icon={studentServiceIcons[i]} tone="leaf" />
-                  {s}
-                </motion.li>
-              ))}
-            </ul>
-            <div className="mt-9">
-              <EnquiryButton enquiry={{ kind: "assessment" }}>Get your eligibility assessment</EnquiryButton>
-            </div>
-            {/* Phones: the player runs to the card's edges, so it is as wide as it can be. */}
-            <div className="-mx-5 -mb-5 mt-8 sm:mx-0 sm:mb-0 sm:mt-10">
-              <YouTube id={videos.students} title="BEA for students" bleed />
             </div>
           </div>
         </Reveal>

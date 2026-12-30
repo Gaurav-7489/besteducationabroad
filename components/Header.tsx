@@ -4,11 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
-import { ArrowUpRight, Mail, Phone } from "lucide-react";
+import { ArrowUpRight, Compass, Mail, Phone } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useLenis } from "lenis/react";
 import clsx from "clsx";
-import { contact, nav, socials } from "@/lib/site";
+import { contact, findOut, forUniversities, nav, socials } from "@/lib/site";
 import { whatsappHello } from "@/lib/smartconnect/whatsapp";
 import { EnquiryButton } from "./smartconnect/EnquiryButton";
 import LanguageSwitcher from "./LanguageSwitcher";
@@ -84,6 +84,8 @@ export default function Header() {
             </a>
           </div>
           <div className="flex items-center gap-2">
+            <Link href={forUniversities.href} className="inline-flex h-10 items-center transition-colors hover:text-ink">{forUniversities.label}</Link>
+            <span aria-hidden>·</span>
             <span>MSME Certified · Gurugram, India</span>
             <Socials size="size-5" />
           </div>
@@ -127,6 +129,13 @@ export default function Header() {
                 )}
               </Link>
             ))}
+            <Link
+              href={findOut.href}
+              aria-current={isActive(findOut.href) ? "page" : undefined}
+              className="ml-1.5 inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-full bg-sun px-4 text-base font-semibold text-ink transition-colors hover:bg-ink hover:text-paper"
+            >
+              <Compass className="size-4" /> {findOut.label}
+            </Link>
           </nav>
 
           <div className="flex items-center gap-1">
@@ -163,7 +172,11 @@ export default function Header() {
             >
               <nav className="flex flex-1 flex-col justify-between px-6 pb-[max(1rem,env(safe-area-inset-bottom))] pt-[clamp(0.5rem,2dvh,1.5rem)] sm:px-10">
                 <div>
-                  {nav.map((item, i) => (
+                  <Link href={findOut.href} className="mb-1 flex items-center justify-between rounded-2xl bg-sun px-4 py-[clamp(0.55rem,1.8dvh,1rem)] font-display text-[clamp(1.35rem,4.1dvh,2.1rem)] font-bold leading-tight text-ink">
+                    <span className="inline-flex items-center gap-3"><Compass className="size-6" /> {findOut.label}</span>
+                    <ArrowUpRight className="size-5" />
+                  </Link>
+                  {[...nav, forUniversities].map((item, i) => (
                     <motion.div
                       key={item.href}
                       initial={{ opacity: 0, y: 24 }}

@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import Hero from "@/components/sections/Hero";
-import FinlandSpotlight from "@/components/sections/FinlandSpotlight";
+import Spotlight from "@/components/sections/Spotlight";
 import AudienceSplit from "@/components/sections/AudienceSplit";
 import DestinationsStrip from "@/components/sections/DestinationsStrip";
 import Announcement from "@/components/sections/Announcement";
@@ -14,13 +14,13 @@ import StickyFit from "@/components/StickyFit";
 export default function Home() {
   return (
     <>
-      {/* The hero stays put while the Finland spotlight slides up over it. */}
+      {/* The hero stays put while the featured country slides up over it. */}
       <div className="relative">
         <StickyFit>
           <Hero />
         </StickyFit>
         <Suspense>
-          <FinlandSpotlight />
+          <Spotlight />
         </Suspense>
       </div>
       {/* Each section is its own Suspense boundary, so React hydrates them one at a

@@ -1,10 +1,10 @@
-import { programmes, studentServices, team, universities, universityServices } from "../site";
+import { destinations, programmes, studentServices, team, universities, universityServices } from "../site";
 
 /** Choices offered in the forms. All of them come from services and content already on the site. */
 export const NOT_SURE = "Not sure yet";
 export const OTHER_PROGRAMME = "Other / not sure";
 
-export const countries = ["Finland", "Ireland", "Canada", "Japan", "Europe (other)", "USA", "Another country", NOT_SURE];
+export const countries = [...destinations.map((d) => d.country), "Europe (other)", "Another country", NOT_SURE];
 export const programmeNames = [...programmes.map((p) => p.title), OTHER_PROGRAMME];
 export const universityNames = [...universities.map((u) => u.name), "Another university", NOT_SURE];
 export const counsellors = [...team.map((m) => m.name), "Anyone / not sure"];
