@@ -1,12 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import clsx from "clsx";
 import { BadgeCheck } from "lucide-react";
 import type { FullUniversity } from "@/lib/discovery/universities";
 import Flag from "../Flag";
 
-/** A university shown by its campus photo. `courses` are the ones that match a search. `dark` is for dark backgrounds. */
-export default function UniversityCard({ u, courses = [], find, dark, priority }: { u: FullUniversity; courses?: string[]; find?: string; dark?: boolean; priority?: boolean }) {
+/** A university shown by its campus photo. `courses` are the ones that match a search. */
+export default function UniversityCard({ u, courses = [], find, priority }: { u: FullUniversity; courses?: string[]; find?: string; priority?: boolean }) {
   return (
     <Link href={`/universities/${u.slug}${find ? `?find=${encodeURIComponent(find)}` : ""}`} className="group block">
       {/* data-photo: this picture travels to the university's own page (see PageTransition) */}
@@ -18,7 +17,7 @@ export default function UniversityCard({ u, courses = [], find, dark, priority }
         </span>
       </span>
       <span className="mt-3 block font-display text-lg font-bold leading-snug tracking-tight sm:text-xl">{u.name}</span>
-      <span className={clsx("mt-1 flex items-center gap-2 text-[15px]", dark ? "text-white/75" : "text-muted")}>
+      <span className="mt-1 flex items-center gap-2 text-[15px] text-muted">
         <Flag country={u.country} round size={18} /> {[u.city, u.country].filter(Boolean).join(", ")}
       </span>
       {courses.length > 0 && (

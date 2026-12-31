@@ -30,7 +30,8 @@ function RouteScroll() {
   useEffect(() => {
     if (!lenis) return;
     const save = () => {
-      positions.current[current.current] = lenis.scroll;
+      // While a page is closing the browser may nudge the scroll: that is not where the visitor was.
+      if (location.pathname === current.current) positions.current[current.current] = lenis.scroll;
     };
     lenis.on("scroll", save);
     return () => lenis.off("scroll", save);

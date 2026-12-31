@@ -10,7 +10,6 @@ import { destinations, universities } from "@/lib/site";
 import { EnquiryButton } from "@/components/smartconnect/EnquiryButton";
 import Flag, { flagCode } from "@/components/Flag";
 
-const countries = destinations.filter((d) => d.region === "Europe");
 const ease = [0.16, 1, 0.3, 1] as const;
 
 /**
@@ -102,7 +101,7 @@ const Card = memo(function Card({ d, i, total, progress, moving, gone }: { d: (t
           )}
           <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 pt-5 sm:pt-8">
             <EnquiryButton enquiry={{ kind: "destination", values: { country: d.country } }}>Plan {d.country}</EnquiryButton>
-                        <Link href={`/destination/${d.slug}`} className="inline-flex min-h-11 items-center gap-1.5 font-medium underline decoration-sun-deep decoration-2 underline-offset-4">
+            <Link href={`/destination/${d.slug}`} className="inline-flex min-h-11 items-center gap-1.5 font-medium underline decoration-sun-deep decoration-2 underline-offset-4">
                 See {d.country} <ArrowUpRight className="size-4" />
               </Link>
           </div>
@@ -141,7 +140,7 @@ function FlagLayer({ d, i, n, progress }: { d: (typeof destinations)[number]; i:
 export default function DestinationStack() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const n = countries.length;
+  const n = destinations.length;
   // The card on top. Everything costly (full-screen flags, moving cards) only exists next to it.
   const [top, setTop] = useState(0);
   useMotionValueEvent(scrollYProgress, "change", (v) => setTop(Math.min(n - 1, Math.floor(v * n))));
@@ -151,7 +150,7 @@ export default function DestinationStack() {
       {/* flag backdrop: sticks to the viewport while the cards scroll */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="sticky top-0 h-[100svh] overflow-hidden">
-          {countries.map((d, i) => Math.abs(i - top) < 2 && <FlagLayer key={d.slug} d={d} i={i} n={n} progress={scrollYProgress} />)}
+          {destinations.map((d, i) => Math.abs(i - top) < 2 && <FlagLayer key={d.slug} d={d} i={i} n={n} progress={scrollYProgress} />)}
           {/* gentle wash so the flags stay vivid but calm behind the white cards */}
           <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/20" />
         </div>
@@ -159,8 +158,8 @@ export default function DestinationStack() {
         <div className="absolute inset-x-0 top-0 h-[260px] bg-gradient-to-b from-paper to-transparent" />
         <div className="absolute inset-x-0 bottom-0 h-[260px] bg-gradient-to-t from-paper to-transparent" />
       </div>
-      <section ref={ref} className="container-x relative py-16 [--stack-step:2px] md:py-24 md:[--stack-step:4px]">
-        {countries.map((d, i) => (
+      <section ref={ref} className="container-x relative py-16 [--stack-step:1.5px] md:py-24 md:[--stack-step:3px]">
+        {destinations.map((d, i) => (
           <Card key={d.slug} d={d} i={i} total={n} progress={scrollYProgress} moving={Math.abs(i - top) < 2} gone={i < top - 1} />
         ))}
       </section>

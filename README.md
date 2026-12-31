@@ -19,7 +19,7 @@ Import the repo in Vercel; it detects Next.js automatically. The site runs witho
 
 | Route | Content |
 | --- | --- |
-| `/` | Hero, weekly country panel, Finnish universities, destinations (Finland, Europe, then the rest), more universities, services, degree programmes, blog, enquiry form |
+| `/` | Hero, weekly country panel, brand film, services, destinations map and tiles, universities by country, degree programmes, blog, enquiry form |
 | `/find-out` | One smart search over every university and course, with BEA's recommendations shown first |
 | `/universities/[slug]` | One page per university: campus photo, key facts, all courses to select, WhatsApp and contact |
 | `/go-global` | For Universities — India market development |

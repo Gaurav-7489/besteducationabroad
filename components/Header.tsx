@@ -48,7 +48,7 @@ export default function Header() {
   return (
     <>
       {/* Utility bar */}
-      <div className={clsx("hidden border-b border-line text-sm text-muted lg:block", pathname === "/" ? "bg-[#e5e5e5]" : "bg-paper")}>
+      <div className={"hidden border-b border-line bg-paper text-sm text-muted lg:block"}>
         <div className="container-x flex h-10 items-center justify-between">
           <div className="flex items-center gap-6">
             <a href={contact.phoneHref} className="inline-flex h-10 items-center gap-1.5 transition-colors hover:text-ink">

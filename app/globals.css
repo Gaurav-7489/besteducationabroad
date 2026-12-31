@@ -147,7 +147,11 @@ html[data-morph]::view-transition-group(site-header) { z-index: 2; }
 }
 @keyframes word-up { from { transform: translate3d(0, 110%, 0); } }
 
-/* Hero photo: rises into place */
+/* Destination photos behind the headline: cross-fade with a slow zoom */
+.hero-photo { opacity: 0; transform: scale(1.08); transition: opacity 1.2s ease, transform 0s 1.2s; }
+.hero-photo.is-on { opacity: 1; transform: none; transition: opacity 1.2s ease, transform 7s cubic-bezier(0.2, 0.6, 0.3, 1); }
+
+/* Hero panel: rises into place */
 .hero-pop {
   animation: hero-pop 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
   animation-delay: calc(var(--intro-wait) + var(--d, 0s));

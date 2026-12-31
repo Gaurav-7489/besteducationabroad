@@ -29,5 +29,4 @@ export const allUniversities: FullUniversity[] = universities.map((u) => ({
 
 export const findUniversity = (slug: string) => allUniversities.find((u) => u.slug === slug);
 
-export const inRegion = (region: Region) => allUniversities.filter((u) => u.region === region);
 export const inCountry = (country: string) => allUniversities.filter((u) => u.country === country);

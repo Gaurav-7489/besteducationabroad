@@ -13,6 +13,8 @@ import { MoreButton } from "@/components/ui/ShowMore";
 const TAGS = ["lapland university of applied sciences", "post study work finland"];
 
 const STEP = 6;
+// Two cards per column on large screens; each pair adds up to about the same height.
+const ASPECTS = ["aspect-[4/5]", "aspect-[4/3]", "aspect-square", "aspect-square", "aspect-[4/3]", "aspect-[4/5]"];
 
 export default function BlogIndex({ posts }: { posts: Post[] }) {
   const [q, setSearch] = useState("");
@@ -24,6 +26,8 @@ export default function BlogIndex({ posts }: { posts: Post[] }) {
   const list = useMemo(() => posts.filter((p) => (p.title + p.excerpt).toLowerCase().includes(q.toLowerCase())), [q, posts]);
   const [featured, ...rest] = posts;
   const cards = q ? list : rest;
+  const visible = cards.slice(0, shown);
+  const batches = Array.from({ length: Math.ceil(visible.length / STEP) }, (_, b) => visible.slice(b * STEP, (b + 1) * STEP));
 
   return (
     <section className="container-x py-16">
@@ -80,15 +84,20 @@ export default function BlogIndex({ posts }: { posts: Post[] }) {
         </p>
       )}
 
-      <motion.div layout className="mt-8 grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
-        <AnimatePresence mode="popLayout">
-          {cards.slice(0, shown).map((p) => (
-            <motion.div key={p.slug} className="mb-12" layout initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.95 }} transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}>
-              <BlogCard post={p} />
-            </motion.div>
-          ))}
-        </AnimatePresence>
-      </motion.div>
+      {/* Staggered heights. Each batch is its own set of columns, so "Show more" never moves the cards above it. */}
+      <div className="mt-8">
+      {batches.map((batch, b) => (
+        <motion.div key={b} layout className="gap-6 sm:columns-2 lg:columns-3">
+          <AnimatePresence mode="popLayout">
+            {batch.map((p, i) => (
+              <motion.div key={p.slug} className="mb-12 break-inside-avoid" layout initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.95 }} transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}>
+                <BlogCard post={p} aspect={ASPECTS[i % ASPECTS.length]} />
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </motion.div>
+      ))}
+      </div>
       <MoreButton left={cards.length - shown} step={STEP} onClick={() => setShown(shown + STEP)} />
     </section>
   );
