@@ -4,40 +4,38 @@ import { AnimatePresence, motion } from "motion/react";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { play } from "@/lib/sound";
-import { destinations, findOut, forUniversities, nav, posts } from "@/lib/site";
+import { findOut, forUniversities, nav } from "@/lib/site";
 
 const COVER_MS = 340; // time until the screen is fully covered (fast, but eased)
 const sweep = [0.65, 0, 0.35, 1] as const;
 const MIN_SHOW_MS = 750; // keep the label on screen long enough to read
 
-/** Words for what is loading: menu name, blog title, or destination + country. */
-function labelFor(url: URL, a: HTMLAnchorElement) {
-  const path = url.pathname;
-  if (path.startsWith("/blogs/")) {
-    const post = posts.find((p) => p.slug === path.slice(7));
-    return { kicker: "Opening article", title: post?.title ?? "Article" };
-  }
-  const page = a.dataset.label ?? [...nav, findOut, forUniversities].find((n) => n.href === path)?.label;
-  const hash = url.hash.slice(1);
-  if (path === "/destination" && hash) {
-    const place = destinations.find((d) => d.slug === hash)?.country;
-    if (place) return { kicker: "Loading", title: `Destination · ${place}` };
-  }
-  return { kicker: "Loading", title: page ?? (a.textContent?.trim() || "Page") };
-}
+/** The menu pages. Only these get the full-screen change. */
+const menu = [...nav, findOut, forUniversities];
+
+const MORPH_CAP_MS = 700; // give up waiting for a slow page rather than hold the screen still
+const PHOTO = "page-photo";
+
+const name = (el: HTMLElement | null | undefined, value: string) => {
+  if (el) el.style.viewTransitionName = value;
+};
 
 /**
- * "Magician's hand" route change: colour sweeps down from the top to cover the
- * page, the page is swapped underneath, then the colour keeps travelling down
- * and the new page appears in its wake, top to bottom, with a label saying
- * what is loading.
+ * Two kinds of page change:
+ *  - menu pages: colour sweeps down from the top to cover the page, the page is
+ *    swapped underneath, then the colour travels on and uncovers the new one.
+ *  - every other page: the old page sinks back and the new one rises over it.
+ *    If the link has a photo marked `data-photo` and the new page has one too,
+ *    the photo itself travels to its new place. Drawn by the browser (View
+ *    Transitions), so it stays smooth; browsers without it get a plain fade.
  */
 export default function PageTransition() {
   const router = useRouter();
   const pathname = usePathname();
-  const [cover, setCover] = useState<{ id: number; kicker: string; title: string } | null>(null);
+  const [cover, setCover] = useState<{ id: number; title: string } | null>(null);
   const pending = useRef<{ id: number; href: string } | null>(null);
   const startedAt = useRef(0);
+  const arrived = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
@@ -47,12 +45,43 @@ export default function PageTransition() {
       const url = new URL(a.href, location.href);
       if (url.origin !== location.origin || url.pathname === location.pathname) return;
       if (pending.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      e.preventDefault();
+      const href = url.pathname + url.search + url.hash;
+      const item = menu.find((n) => n.href === url.pathname);
 
+      if (!item) {
+        if (!document.startViewTransition || arrived.current) return; // the link works as usual
+        e.preventDefault();
+        const root = document.documentElement;
+        const photo = a.querySelector<HTMLElement>("[data-photo]");
+        name(photo, PHOTO);
+        root.dataset.morph = "";
+        let next: HTMLElement | null = null;
+        const change = document.startViewTransition(async () => {
+          const ok = await new Promise<boolean>((done) => {
+            arrived.current = () => done(true);
+            setTimeout(() => done(false), MORPH_CAP_MS);
+            router.push(href, { scroll: false });
+          });
+          name(photo, "");
+          if (!ok) return change.skipTransition();
+          next = document.querySelector<HTMLElement>("main [data-photo-main]");
+          name(next, PHOTO);
+        });
+        change.ready.catch(() => {});
+        change.updateCallbackDone.catch(() => {});
+        change.finished.catch(() => {}).finally(() => {
+          name(next, "");
+          delete root.dataset.morph;
+          arrived.current = null;
+        });
+        return;
+      }
+
+      e.preventDefault();
       const id = Date.now();
-      pending.current = { id, href: url.pathname + url.search + url.hash };
+      pending.current = { id, href };
       startedAt.current = performance.now();
-      setCover({ id, ...labelFor(url, a) });
+      setCover({ id, title: item.label });
       play("whoosh");
       setTimeout(() => pending.current?.id === id && router.push(pending.current.href, { scroll: false }), COVER_MS);
       // Never leave the screen covered if navigation stalls.
@@ -66,6 +95,8 @@ export default function PageTransition() {
   }, [router]);
 
   useEffect(() => {
+    // The new page is in place. A task later its scroll position is set too, and the browser can take its picture.
+    if (arrived.current) setTimeout(arrived.current, 0);
     if (!pending.current) return;
     const { id } = pending.current;
     pending.current = null;
@@ -105,7 +136,7 @@ export default function PageTransition() {
               animate={{ opacity: 1, y: 0, transition: { delay: 0.18, duration: 0.3 } }}
               className="text-xs font-medium uppercase tracking-[0.2em] text-white/55"
             >
-              {cover.kicker}
+              Loading
             </motion.span>
             <span className="mt-3 overflow-hidden pb-1">
               <motion.span

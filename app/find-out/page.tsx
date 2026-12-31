@@ -2,7 +2,7 @@ import JsonLd from "@/components/JsonLd";
 import SmartSearch from "@/components/universities/SmartSearch";
 import { breadcrumbs, pageMeta } from "@/lib/discovery/seo";
 
-export const metadata = pageMeta("/find-out", "Find Out: search universities and courses", "Search courses at universities in Finland, Japan, Ireland, Canada and Italy, and see which ones BEA recommends.");
+export const metadata = pageMeta("/find-out", "Find Out: search universities and courses", "Search courses at universities in Finland, Italy, Ireland, Japan, Canada and more, and see which ones BEA recommends.");
 
 export default function FindOut() {
   return (

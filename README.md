@@ -19,12 +19,13 @@ Import the repo in Vercel; it detects Next.js automatically. The site runs witho
 
 | Route | Content |
 | --- | --- |
-| `/` | Hero, services for universities & students (with videos), Finland application-fee update, popular universities, degree programmes, blog, enquiry form |
+| `/` | Hero, weekly country panel, Finnish universities, destinations (Finland, Europe, then the rest), more universities, services, degree programmes, blog, enquiry form |
 | `/find-out` | One smart search over every university and course, with BEA's recommendations shown first |
 | `/universities/[slug]` | One page per university: campus photo, key facts, all courses to select, WhatsApp and contact |
 | `/go-global` | For Universities — India market development |
 | `/for-students` | Student services, programmes, universities |
-| `/destination` | 15 countries, Italy first |
+| `/destination` | 21 countries: Finland first, then Europe, then the rest |
+| `/destination/[slug]` | One page per country: what you can study there and every university |
 | `/blogs`, `/blogs/[slug]` | All articles (old `/other/<slug>` links redirect here) |
 | `/contact-us` | Contact details, enquiry form, map |
 
@@ -38,10 +39,18 @@ All text, universities, programmes and blog posts live in **`lib/site.ts`**. Ima
 
 - `lib/discovery/data/courses.ts`: every course, one per line, under its university and level. Add or remove a line to change the site.
 - `lib/discovery/data/universities.ts`: description, campus photo and key facts, each with its official page. Change `CHECKED` when you check them again.
+- `lib/discovery/data/italy.ts` and `guide.ts`: the Italian universities, and the ones from BEA's 2026–27 fee guide.
+- `lib/discovery/data/topics.ts`: what a word stands for ("cooking" finds culinary and hospitality degrees). If a search misses something, add the word here.
 - `lib/discovery/search.ts`: the search rules (countries, levels, short forms such as "AI" or "MBA", and spelling mistakes). Tests are in `tests/discovery.test.ts` (`npm test`).
-- `public/images/campuses/`: campus photos from Wikimedia Commons. Most licences ask for the photographer's name, so keep `credit` when you change one.
+- `public/images/campuses/`: photos from Wikimedia Commons, Unsplash and BEA's posters. Most licences ask for the photographer's name, so keep `credit` when you change one.
 
 A link can carry a search, for example `/find-out?q=nursing+in+finland`.
+
+The order of countries, and which group each belongs to (`region`), is set by `destinations` in `lib/site.ts`; universities show in the order they are listed there.
+
+## Page changes
+
+Menu pages use the full-screen change. Every other link lets the photo travel to the new page: mark the photo in the link with `data-photo` and the one on the new page with `data-photo-main`. Both are in `components/PageTransition.tsx`.
 
 ## Weekly country panel
 

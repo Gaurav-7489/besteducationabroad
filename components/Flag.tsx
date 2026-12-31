@@ -19,6 +19,12 @@ export const flagCode: Record<string, string> = {
   Cyprus: "cy",
   Georgia: "ge",
   Mauritius: "mu",
+  Serbia: "rs",
+  UAE: "ae",
+  Singapore: "sg",
+  Malaysia: "my",
+  Kazakhstan: "kz",
+  Russia: "ru",
 };
 
 /** Real country flag (SVG). `round` gives a circular badge. */

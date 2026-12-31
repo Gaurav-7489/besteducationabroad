@@ -1,7 +1,7 @@
 import type { EnquiryKind, EnquiryRequest, FormValues } from "./types";
 
 const topics: Record<string, string> = {
-  "/go-global": "a university partnership",
+  "/go-global": "developing our university's presence in India",
   "/for-students": "studying abroad",
   "/destination": "study destinations",
   "/find-out": "finding the right university",

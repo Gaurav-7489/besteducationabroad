@@ -117,9 +117,9 @@ export const forms: Record<EnquiryKind, FieldDef[]> = {
     { name: "institutionCountry", label: "Country", type: "text", required: true, autoComplete: "country-name", maxLength: 60 },
     { name: "designation", label: "Your designation", type: "text", required: true, autoComplete: "organization-title", maxLength: 100 },
     { ...name, label: "Your name" },
-    { ...email, label: "Official email" },
+    { ...email, label: "Work email" },
     { ...phone, label: "Contact number" },
-    { name: "partnership", label: "Partnership interests", type: "chips", options: o.partnershipInterests, wide: true },
+    { name: "partnership", label: "What you need", type: "chips", options: o.partnershipInterests, wide: true },
     { ...message, label: "What would you like to achieve in India?" },
   ],
 };
@@ -133,7 +133,7 @@ export const kindChoices: { kind: EnquiryKind; label: string; hint: string }[] =
   { kind: "scholarship", label: "Scholarship information", hint: "Funding, scholarships and loans" },
   { kind: "visa", label: "Visa assistance", hint: "Documents, application and travel" },
   { kind: "callback", label: "Request a callback", hint: "We call you" },
-  { kind: "partnership", label: "University partnership", hint: "For institutions entering India" },
+  { kind: "partnership", label: "For universities", hint: "For institutions entering India" },
   { kind: "other", label: "Something else / not sure", hint: "Tell us in your own words" },
 ];
 
@@ -147,7 +147,7 @@ export const kindTitles: Record<EnquiryKind, string> = {
   scholarship: "Ask about scholarships",
   visa: "Get visa assistance",
   callback: "Request a callback",
-  partnership: "Discuss a partnership",
+  partnership: "Talk to BEA",
   other: "How can we help?",
 };
 
@@ -162,6 +162,6 @@ export const kindSubjects: Record<EnquiryKind, string> = {
   scholarship: "New Scholarship Enquiry",
   visa: "New Visa Assistance Enquiry",
   callback: "New Callback Request",
-  partnership: "New University Partnership",
+  partnership: "New Institution Enquiry",
   other: "New General Enquiry",
 };

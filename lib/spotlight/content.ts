@@ -37,6 +37,12 @@ export const countryColour: Record<string, string> = {
   Georgia: "#a30f14",
   Ireland: "#0b5c38",
   Mauritius: "#1a206d",
+  Serbia: "#0c4076",
+  UAE: "#00562b",
+  Singapore: "#a8172a",
+  Malaysia: "#010066",
+  Kazakhstan: "#00616e",
+  Russia: "#1d3d8f",
 };
 export const spotlightCountries = destinations.map((d) => d.country);
 

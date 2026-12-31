@@ -1,14 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
+import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "motion/react";
 import Link from "next/link";
 import { ArrowUpRight, BadgeCheck, Check } from "lucide-react";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { destinations, universities } from "@/lib/site";
 import { EnquiryButton } from "@/components/smartconnect/EnquiryButton";
 import Flag, { flagCode } from "@/components/Flag";
 
+const countries = destinations.filter((d) => d.region === "Europe");
 const ease = [0.16, 1, 0.3, 1] as const;
 
 function Card({ d, i, total, progress }: { d: (typeof destinations)[number]; i: number; total: number; progress: MotionValue<number> }) {
@@ -37,7 +38,7 @@ function Card({ d, i, total, progress }: { d: (typeof destinations)[number]; i: 
         transition={{ duration: 0.8, ease }}
         className="relative grid w-full grid-cols-1 origin-top overflow-hidden rounded-[28px] bg-white shadow-[0_-20px_60px_-30px_rgba(13,13,15,0.35)] ring-1 ring-line md:h-full md:grid-cols-2 md:rounded-[36px]"
       >
-        <div className="relative h-[clamp(130px,21svh,190px)] overflow-hidden md:h-auto md:min-h-48">
+        <div data-photo className="relative h-[clamp(130px,21svh,190px)] overflow-hidden md:h-auto md:min-h-48">
           <motion.div style={{ scale: imgScale }} className="absolute inset-0">
             <Image src={d.image} alt="" fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />
           </motion.div>
@@ -81,21 +82,20 @@ function Card({ d, i, total, progress }: { d: (typeof destinations)[number]; i: 
           {unis.length > 0 && (
             // Phones: one swipeable row. Larger screens: wrap.
             <div className="-mx-5 mt-4 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:mt-6 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
-              {unis.map((u) => (
-                <Link key={u.slug} href={`/universities/${u.slug}`} data-label={u.name} className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-paper px-3 py-1.5 text-sm ring-1 ring-line transition-colors hover:bg-sun">
+              {unis.slice(0, 6).map((u) => (
+                <Link key={u.slug} href={`/universities/${u.slug}`} className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-paper px-3 py-1.5 text-sm ring-1 ring-line transition-colors hover:bg-sun">
                   {u.recommended && <BadgeCheck className="size-3.5 text-leaf" aria-label="Recommended" />}
                   {u.name}
                 </Link>
               ))}
+              {unis.length > 6 && <Link href={`/destination/${d.slug}`} className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-paper px-3 py-1.5 text-sm font-medium ring-1 ring-line transition-colors hover:bg-sun">and {unis.length - 6} more</Link>}
             </div>
           )}
           <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 pt-5 sm:pt-8">
             <EnquiryButton enquiry={{ kind: "destination", values: { country: d.country } }}>Plan {d.country}</EnquiryButton>
-            {unis.length > 0 && (
-              <Link href={`/find-out?q=${encodeURIComponent(d.country)}`} data-label="Find Out" className="inline-flex min-h-11 items-center gap-1.5 font-medium underline decoration-sun-deep decoration-2 underline-offset-4">
-                See universities <ArrowUpRight className="size-4" />
+                        <Link href={`/destination/${d.slug}`} className="inline-flex min-h-11 items-center gap-1.5 font-medium underline decoration-sun-deep decoration-2 underline-offset-4">
+                See {d.country} <ArrowUpRight className="size-4" />
               </Link>
-            )}
           </div>
         </div>
         {/* darkens once the next card covers this one */}
@@ -132,16 +132,17 @@ function FlagLayer({ d, i, n, progress }: { d: (typeof destinations)[number]; i:
 export default function DestinationStack() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const n = destinations.length;
+  const n = countries.length;
+  // Full-screen flags are costly for a phone's GPU, so only the ones about to show exist.
+  const [top, setTop] = useState(0);
+  useMotionValueEvent(scrollYProgress, "change", (v) => setTop(Math.min(n - 1, Math.floor(v * n))));
 
   return (
     <div className="relative">
       {/* flag backdrop: sticks to the viewport while the cards scroll */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="sticky top-0 h-[100svh] overflow-hidden">
-          {destinations.map((d, i) => (
-            <FlagLayer key={d.slug} d={d} i={i} n={n} progress={scrollYProgress} />
-          ))}
+          {countries.map((d, i) => Math.abs(i - top) < 2 && <FlagLayer key={d.slug} d={d} i={i} n={n} progress={scrollYProgress} />)}
           {/* gentle wash so the flags stay vivid but calm behind the white cards */}
           <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/20" />
         </div>
@@ -150,7 +151,7 @@ export default function DestinationStack() {
         <div className="absolute inset-x-0 bottom-0 h-[260px] bg-gradient-to-t from-paper to-transparent" />
       </div>
       <section ref={ref} className="container-x relative py-16 [--stack-step:2px] md:py-24 md:[--stack-step:4px]">
-        {destinations.map((d, i) => (
+        {countries.map((d, i) => (
           <Card key={d.slug} d={d} i={i} total={n} progress={scrollYProgress} />
         ))}
       </section>

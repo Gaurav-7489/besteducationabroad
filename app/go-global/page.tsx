@@ -5,7 +5,7 @@ import { whatsappHello } from "@/lib/smartconnect/whatsapp";
 import PageHero from "@/components/sections/PageHero";
 import { Button } from "@/components/ui/Button";
 import { Reveal, SplitHeading, Stagger, StaggerItem } from "@/components/ui/Reveal";
-import { LogoMarquee } from "@/components/sections/Universities";
+import LogoMarquee from "@/components/sections/LogoMarquee";
 import EnquirySection from "@/components/sections/EnquirySection";
 
 export const metadata: Metadata = {
@@ -26,11 +26,11 @@ export default function GoGlobal() {
       <PageHero
         eyebrow="Your international team in India"
         title="Expand your university presence in India."
-        intro="Best Education Abroad: India market development for universities. A partnership built on trust."
+        intro="Best Education Abroad: India market development for universities. Built on trust."
         image="/images/prog-engineering.webp"
       >
         <Button href="#discuss" size="lg">Request a discussion</Button>
-        <Button href={whatsappHello("a university partnership")} variant="outline" size="lg">WhatsApp {contact.phoneDisplay}</Button>
+        <Button href={whatsappHello("developing our university's presence in India")} variant="outline" size="lg">WhatsApp {contact.phoneDisplay}</Button>
       </PageHero>
 
       <section className="container-x grid gap-10 py-16 md:py-24 lg:grid-cols-12">
@@ -93,14 +93,14 @@ export default function GoGlobal() {
       </section>
 
       <section className="py-14 md:py-20">
-        <p className="container-x text-center text-xs uppercase tracking-[0.2em] text-muted">Institutions we work with</p>
+        <p className="container-x text-center text-xs uppercase tracking-[0.2em] text-muted">Trusted universities</p>
         <LogoMarquee />
       </section>
 
       <div className="container-x text-center">
         <SplitHeading text="Let's build your India pipeline together" className="mx-auto max-w-3xl text-4xl font-bold sm:text-5xl" />
         <Reveal className="mx-auto mt-5 max-w-xl text-muted">
-          If your institution is ready to develop the Indian market, we would welcome a conversation about a structured partnership. Get in touch: WhatsApp {contact.phoneDisplay} or {contact.email}.
+          If your institution is ready to develop the Indian market, we would welcome a conversation about working together. Get in touch: WhatsApp {contact.phoneDisplay} or {contact.email}.
         </Reveal>
       </div>
       <EnquirySection id="discuss" kind="partnership" title="Request an India market development discussion" />

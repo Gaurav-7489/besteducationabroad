@@ -10,7 +10,7 @@ export default function BlogCard({ post, priority, aspect = "aspect-[4/3]" }: { 
   return (
     <motion.article whileHover="hover" className="group h-full">
       <Link href={`/blogs/${post.slug}`} draggable={false} className="flex h-full flex-col">
-        <div className={`relative overflow-hidden rounded-[24px] bg-paper-2 ${aspect}`}>
+        <div data-photo className={`relative overflow-hidden rounded-[24px] bg-paper-2 ${aspect}`}>
           <motion.div variants={{ hover: { scale: 1.06 } }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }} className="absolute inset-0">
             <Image src={post.image} alt="" fill priority={priority} draggable={false} sizes="(min-width:1024px) 400px, 80vw" className="object-cover" />
           </motion.div>

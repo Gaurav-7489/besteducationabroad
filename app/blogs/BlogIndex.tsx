@@ -20,7 +20,7 @@ export default function BlogIndex() {
       {!q && (
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}>
           <Link href={`/blogs/${featured.slug}`} className="group grid overflow-hidden rounded-[36px] bg-ink text-paper md:grid-cols-2">
-            <div className="relative min-h-72 overflow-hidden">
+            <div data-photo className="relative min-h-72 overflow-hidden">
               <Image src={featured.image} alt="" fill priority sizes="(min-width:768px) 50vw, 100vw" className="object-cover transition duration-[1.2s] ease-out-expo group-hover:scale-105" />
             </div>
             <div className="flex flex-col justify-between gap-8 p-8 sm:p-12">

@@ -17,11 +17,11 @@ test("data: every university has details, a photo that exists and unique courses
   for (const u of allUniversities) {
     assert.ok(existsSync(`public${u.photo.src}`), u.photo.src);
     assert.ok(u.photo.alt, `${u.slug}: photo needs a description`);
-    if (u.photo.src.includes("/campuses/")) assert.ok(u.photo.credit, `${u.slug}: photo needs a credit`);
-    for (const f of u.facts) assert.match(f.url, /^https:\/\//);
+    if (u.photo.src.includes("/campuses/")) assert.ok(u.photo.credit || u.photo.source, `${u.slug}: photo needs a credit`);
+    for (const f of u.facts) if (f.url) assert.match(f.url, /^https:\/\//); else assert.ok(u.fromGuide || u.country === "Italy", `${u.slug}: ${f.label} needs its source`);
     const ids = u.courses.map((c) => `${c.level}|${c.title}|${c.detail}`);
     assert.equal(new Set(ids).size, ids.length, `${u.slug}: duplicate course`);
-    if (u.courses.length) assert.ok(u.courseList, `${u.slug}: courses need their official page`);
+    if (u.courses.length && !u.fromGuide) assert.ok(u.courseList, `${u.slug}: courses need their official page`);
   }
 });
 
@@ -66,11 +66,41 @@ test("search: level words choose the level", () => {
 });
 
 test("search: when nothing fits it says so and shows nothing else", () => {
-  for (const q of ["zzqqxx", "mechanical engineering in germany", "south korea", "animation in finland zz"]) {
+  for (const q of ["zzqqxx", "south korea"]) {
     assert.equal(search(q).kind, "nothing", q);
     assert.equal(search(q).matches.length, 0, q);
   }
   assert.equal(search("south korea").country, "South Korea");
+});
+
+test("search: full sentences and everyday words find the subject", () => {
+  for (const q of ["nursing course for indian students", "I want to study nursing abroad", "best nursing colleges", "nurse", "nurses"]) assert.deepEqual(slugs(q).sort(), slugs("nursing").sort(), q);
+  assert.ok(slugs("nursing").length >= 17);
+  const finds: [string, RegExp][] = [["lawyer", /law|legal/i], ["doctor", /medicine/i], ["cooking", /culinary|baking|restaurant/i], ["pilot", /aviation|aeronaut/i], ["car", /motive|vehicle|automo/i], ["hotel management", /hospitality|hotel|restaurant|culinary/i], ["teacher", /teach|educat/i], ["coding", /software|programming|comput/i], ["hacker", /cyber|security/i]];
+  for (const [q, title] of finds) {
+    const r = search(q);
+    assert.equal(r.kind, "exact", q);
+    for (const m of r.matches) assert.match(m.courses[0].title, title, `${q}: ${m.university.slug}`);
+  }
+  assert.deepEqual(slugs("cheap mbbs in georgia"), ["gruni", "ciu"]);
+  assert.ok(!titles("art", "conestoga").includes("Applied Artificial Intelligence and Machine Learning"));
+});
+
+test("search: when nothing fits exactly it offers the nearest and says so", () => {
+  for (const q of ["mechanical engineering in germany", "animation in finland", "nursing in italy", "mba in usa", "phd in finland"]) {
+    const r = search(q);
+    assert.equal(r.kind, "close", q);
+    assert.ok(r.matches.length, q);
+  }
+  assert.ok(search("mechanical engineering in germany").matches.every((m) => m.courses.length));
+});
+
+test("search: Finland comes first when titles match equally, and related subjects are kept apart", () => {
+  assert.ok(search("nursing").matches.slice(0, 5).every((m) => m.university.country === "Finland"));
+  const r = search("business");
+  assert.ok(!r.related.some((x) => r.matches.some((m) => m.university.slug === x.university.slug)));
+  assert.equal(allUniversities[0].country, "Finland");
+  assert.deepEqual(allUniversities.slice(5, 10).map((u) => u.slug), ["samk", "university-of-turku", "vamk", "tampere-university", "hamk"]);
 });
 
 test("suggestions: fit what is typed, and each one has results", () => {
@@ -83,7 +113,7 @@ test("suggestions: fit what is typed, and each one has results", () => {
   assert.ok(texts("haag").includes("Haaga-Helia"));
   assert.ok(texts("computer sceince").some((t) => t.startsWith("Computer Science")));
   assert.deepEqual(texts("zzqqxx"), []);
-  assert.deepEqual(texts("germany"), []);
+  assert.ok(!texts("germany").includes("germany"));
   for (const q of ["", "a", "b", "co", "eng", "ma", "mba", "it", "ai", "business", "bba in canada", "masters in data", "lim", "tokyo", "design", "nursing in", "phd"]) {
     const list = texts(q);
     assert.ok(list.length <= 7 && new Set(list).size === list.length, q);

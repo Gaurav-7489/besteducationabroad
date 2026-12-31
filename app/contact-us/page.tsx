@@ -11,7 +11,7 @@ import Team from "./Team";
 
 export const metadata: Metadata = {
   title: "Contact Us",
-  description: "Contact Best Education Abroad in Gurugram. Call, WhatsApp or email for free counselling and university partnership enquiries.",
+  description: "Contact Best Education Abroad in Gurugram. Call, WhatsApp or email for free counselling and university enquiries.",
 };
 
 // Each card uses the colour people already associate with that action.

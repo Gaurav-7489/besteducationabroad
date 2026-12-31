@@ -41,9 +41,9 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
             <span>· Best Education Abroad</span>
           </div>
         </Reveal>
-        <Reveal delay={0.1} className="relative mt-10 aspect-[16/9] overflow-hidden rounded-[36px] bg-paper-2">
+        <div data-photo-main className="relative mt-10 aspect-[16/9] overflow-hidden rounded-[36px] bg-paper-2">
           <Image src={post.image} alt="" fill priority sizes="(min-width:1240px) 1180px, 100vw" className="object-contain" />
-        </Reveal>
+        </div>
         <Reveal className="mx-auto mt-14 max-w-2xl">
           {/* Full article text: paste the original article body here (only the summary was available in the saved pages). */}
           <p className="font-display text-xl leading-relaxed sm:text-2xl">{post.excerpt}</p>

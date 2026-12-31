@@ -1,4 +1,6 @@
 import type { Level } from "../types";
+import { guideCourses } from "./guide";
+import { italyCourses } from "./italy";
 
 /**
  * Every course on each university's own list, one per line: `Title` or `Title | detail`.
@@ -921,4 +923,87 @@ Urban Design and Climate Resilience | MSc
 Work and Organisational Psychology / Work and Organisational Behaviour | MSc
 `,
   },
+  samk: {
+    bachelor: `
+Artificial Intelligence | Bachelor of Engineering
+International Business | Rauma
+International Tourism Management | Pori
+Logistics | Bachelor of Engineering
+Mechanical Engineering and Mechatronics | Bachelor of Engineering
+Nursing | Pori, 3.5 years
+Physiotherapy | Bachelor of Health Care
+`,
+    master: `
+Sustainable Business Management
+Tourism and Business Management
+`,
+  },
+  "university-of-turku": {
+    bachelor: `
+Information and Communication Technology
+Sustainable and Social Entrepreneurship
+`,
+    master: `
+East Asian Studies
+Education and Learning
+Futures Studies
+Immunology
+Inequalities, Interventions and New Welfare State
+`,
+  },
+  vamk: {
+    bachelor: `
+Energy Technology
+Industrial Engineering
+Information Technology
+International Business
+Nursing | 3.5 years
+`,
+    master: `
+Crisis Leadership and Innovation
+Energy Storage Systems
+International Business Management | 1.5 years
+Project Management | 1.5 years
+`,
+  },
+  "tampere-university": {
+    bachelor: `
+Computing Sciences and Electrical Engineering | Science and Engineering
+Materials Science | Science and Engineering
+Natural Sciences and Mathematics | Science and Engineering
+`,
+    master: `
+Civil Engineering, AI in Civil Engineering
+Civil Engineering, Urban Systems Engineering
+Data Science
+Embedded Systems
+Game Studies
+Human-Technology Interaction
+Information Security
+International Security
+Peace, Mediation and Conflict Research
+Public and Global Health
+Security Governance
+Sustainable Architecture
+Sustainable Business Management
+Teaching, Learning and Media Education
+Transformative Urban and Regional Governance
+Transforming Societies
+`,
+  },
+  hamk: {
+    bachelor: `
+Early Childhood Education and Care
+International Business | Valkeakoski or online
+Mechanical Engineering and Production Technology
+Nursing | Bachelor of Health Care
+Smart and Sustainable Design
+`,
+    master: `
+Management in Sustainable Business
+Sustainable Urban Design
+`,
+  },
+  ...italyCourses,
+  ...guideCourses,
 };

@@ -3,7 +3,7 @@ import { whatsappHello } from "@/lib/smartconnect/whatsapp";
 import { EnquiryButton } from "../smartconnect/EnquiryButton";
 import { Button } from "../ui/Button";
 import { Reveal } from "../ui/Reveal";
-import { LogoMarquee } from "./Universities";
+import LogoMarquee from "./LogoMarquee";
 
 /** "Book your consultation now" block from the original For Students / Destination pages. */
 export default function ConsultationCTA() {
@@ -32,7 +32,7 @@ export default function ConsultationCTA() {
 export function TrustedBy() {
   return (
     <section className="pb-20">
-      <p className="container-x text-center text-sm font-bold uppercase tracking-[0.16em] text-muted">Trusted by Students &amp; Universities</p>
+      <p className="container-x text-center text-sm font-bold uppercase tracking-[0.16em] text-muted">Trusted universities</p>
       <LogoMarquee />
     </section>
   );

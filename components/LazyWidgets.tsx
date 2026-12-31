@@ -16,7 +16,7 @@ export default function LazyWidgets() {
   useEffect(() => {
     let idle = 0;
     // Wait for the intro to finish (if it is playing), then for a quiet moment.
-    const intro = document.documentElement.dataset.intro === "done" ? 300 : 2600;
+    const intro = document.documentElement.dataset.intro === "done" ? 300 : 2300;
     const t = window.setTimeout(() => {
       const ric = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 200));
       idle = ric(() => setReady(true), { timeout: 2000 }) as number;

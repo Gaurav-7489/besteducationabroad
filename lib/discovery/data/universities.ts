@@ -1,4 +1,6 @@
 import type { UniversityDetails } from "../types";
+import { guideDetails } from "./guide";
+import { italyDetails } from "./italy";
 
 /** The day the facts and course lists below were last read on the official pages. */
 export const CHECKED = "30 December 2026";
@@ -187,4 +189,53 @@ export const details: Record<string, UniversityDetails> = {
       { label: "Class 12", value: "70% average", url: "https://ul.ie/courses/india" },
     ],
   },
+  samk: {
+    city: "Pori and Rauma", website: "https://www.samk.fi/en/", courseList: "https://www.samk.fi/en/apply-to-study/tuition-fees-and-scholarships/", partial: true,
+    about: "Satakunta University of Applied Sciences, on Finland's west coast.",
+    photo: { src: "/images/destinations/finland.webp", alt: "Helsinki, Finland" },
+    facts: [
+      { label: tuition, value: "€9,500 to €10,500 (Bachelor's)", url: "https://www.samk.fi/en/apply-to-study/tuition-fees-and-scholarships/" },
+      { label: apply, value: "By 21 January 2027 (Physiotherapy)", url: "https://www.samk.fi/en/degree/physiotherapy-bachelor-of-health-care/" },
+    ],
+  },
+  "university-of-turku": {
+    city: "Turku", website: "https://www.utu.fi/en", courseList: "https://www.utu.fi/en/study-at-utu/FAQ", partial: true,
+    about: "A research university in Finland's oldest city.",
+    photo: { src: "/images/campuses/abo-akademi.webp", alt: "Turku, Finland", credit: { by: "Ninara", licence: "CC BY 2.0", url: "https://commons.wikimedia.org/wiki/File:Turku_Cathedral_Park_2020.jpg" } },
+    facts: [
+      { label: tuition, value: "€10,000 or €12,000", url: "https://www.utu.fi/en/study-at-utu/scholarships-and-tuition-fees" },
+      { label: apply, value: "January 2027", url: "https://www.utu.fi/en/study-at-utu/masters-degree-programme-in-education-and-learning" },
+      { label: save, value: "€2,000 early bird discount (Master's)", url: "https://www.utu.fi/en/study-at-utu/scholarships-and-tuition-fees" },
+    ],
+  },
+  vamk: {
+    city: "Vaasa", website: "https://www.vamk.fi/en/", courseList: "https://www.vamk.fi/en/applicant/programmes", partial: true,
+    about: "A university of applied sciences in Vaasa, a centre for energy technology.",
+    photo: { src: "/images/finland-campus.webp", alt: "A waterside campus in Finland" },
+    facts: [
+      { label: tuition, value: "€10,500 (Bachelor's), €12,000 (Master's)", url: "https://www.vamk.fi/en/applicant/apply/tuitionfees" },
+      { label: apply, value: "1 October 2026 to 30 April 2027", url: "https://www.vamk.fi/en/ajankohtaista/applications-open-for-english-taught-degree-programmes-starting-in-autumn-2027" },
+    ],
+  },
+  "tampere-university": {
+    city: "Tampere", website: "https://www.tuni.fi/en", courseList: "https://www.tuni.fi/en/tau/masters-programmes", partial: true,
+    about: "One of Finland's largest universities, joining technology, health and society.",
+    photo: { src: "/images/blog/magic-finland-2.webp", alt: "Students walking to class" },
+    facts: [
+      { label: tuition, value: "€10,000 (Bachelor's), €12,000 (Master's)", url: "https://www.tuni.fi/en/tau/financial-matters/tuition-fees-and-scholarships" },
+      { label: apply, value: `${january} (Bachelor's)`, url: "https://www.tuni.fi/en/tau/bachelors-programmes/computing-sciences-and-electrical-engineering" },
+    ],
+  },
+  hamk: {
+    city: "Hämeenlinna and Valkeakoski", website: "https://www.hamk.fi/en/", courseList: "https://www.hamk.fi/en/come-to-study/", partial: true,
+    about: "Häme University of Applied Sciences, with seven campuses in southern Finland.",
+    photo: { src: "/images/blog/magic-finland.webp", alt: "Students with campus bikes" },
+    facts: [
+      { label: tuition, value: "€9,700 (Bachelor's), €11,700 (Master's)", url: "https://www.hamk.fi/en/come-to-study/tuition-fees-and-scholarships/" },
+      { label: apply, value: `${january}, or directly to HAMK`, url: "https://www.hamk.fi/en/how-do-i-apply-or-register-for-the-studies/" },
+      { label: save, value: "Early bird: €8,900 (Bachelor's), €10,700 (Master's)", url: "https://www.hamk.fi/en/come-to-study/tuition-fees-and-scholarships/" },
+    ],
+  },
+  ...italyDetails,
+  ...guideDetails,
 };
