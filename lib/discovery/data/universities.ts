@@ -190,11 +190,11 @@ export const details: Record<string, UniversityDetails> = {
     ],
   },
   samk: {
-    city: "Pori and Rauma", website: "https://www.samk.fi/en/", courseList: "https://www.samk.fi/en/apply-to-study/tuition-fees-and-scholarships/", partial: true,
+    city: "Pori and Rauma", website: "https://www.samk.fi/en/", courseList: "https://www.samk.fi/en/apply-to-study/tuition-fees-and-scholarships/",
     about: "Satakunta University of Applied Sciences, on Finland's west coast.",
     photo: { src: "/images/destinations/finland.webp", alt: "Helsinki, Finland" },
     facts: [
-      { label: tuition, value: "€9,500 to €10,500 (Bachelor's)", url: "https://www.samk.fi/en/apply-to-study/tuition-fees-and-scholarships/" },
+      { label: tuition, value: "€9,500 to €10,500 (Bachelor's), €9,500 (Master's)", url: "https://www.samk.fi/en/apply-to-study/tuition-fees-and-scholarships/" },
       { label: apply, value: "By 21 January 2027 (Physiotherapy)", url: "https://www.samk.fi/en/degree/physiotherapy-bachelor-of-health-care/" },
     ],
   },

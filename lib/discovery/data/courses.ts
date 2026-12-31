@@ -925,11 +925,12 @@ Work and Organisational Psychology / Work and Organisational Behaviour | MSc
   },
   samk: {
     bachelor: `
-Artificial Intelligence | Bachelor of Engineering
+Data Engineering (Artificial Intelligence) | Bachelor of Engineering
 International Business | Rauma
 International Tourism Management | Pori
 Logistics | Bachelor of Engineering
-Mechanical Engineering and Mechatronics | Bachelor of Engineering
+Mechanical Engineering | Bachelor of Engineering
+Mechatronics | Bachelor of Engineering
 Nursing | Pori, 3.5 years
 Physiotherapy | Bachelor of Health Care
 `,
