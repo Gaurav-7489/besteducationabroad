@@ -1,6 +1,11 @@
+"use client";
+
 import Link from "next/link";
+import { AnimatePresence, useMotionValue, useSpring } from "motion/react";
+import * as motion from "motion/react-m";
 import { ArrowUpRight } from "lucide-react";
 import clsx from "clsx";
+import { useRef, useState } from "react";
 
 type Variant = "dark" | "sun" | "light" | "outline" | "outline-light";
 
@@ -27,9 +32,42 @@ type Props = {
   mobileFull?: boolean;
 };
 
-/** Pill button: colour fills from the middle on hover, the arrow slides through, and it compresses on press. All CSS. */
+/**
+ * Magnetic pill button: drifts toward the cursor, fills from the entry point,
+ * arrow slides through on hover, compresses on press.
+ */
 export function Button({ children, href, onClick, variant = "dark", className, icon, type = "button", external, size = "md", disabled, mobileFull }: Props) {
+  const ref = useRef<HTMLDivElement>(null);
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const sx = useSpring(x, { stiffness: 220, damping: 15, mass: 0.4 });
+  const sy = useSpring(y, { stiffness: 220, damping: 15, mass: 0.4 });
+  const [origin, setOrigin] = useState({ x: "50%", y: "50%" });
+  const [ripples, setRipples] = useState<{ id: number; x: number; y: number }[]>([]);
   const s = styles[variant];
+
+  const move = (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse" || !ref.current) return;
+    const r = ref.current.getBoundingClientRect();
+    x.set((e.clientX - (r.left + r.width / 2)) * 0.22);
+    y.set((e.clientY - (r.top + r.height / 2)) * 0.32);
+  };
+  const enter = (e: React.PointerEvent) => {
+    if (!ref.current) return;
+    const r = ref.current.getBoundingClientRect();
+    setOrigin({ x: `${e.clientX - r.left}px`, y: `${e.clientY - r.top}px` });
+  };
+  const down = (e: React.PointerEvent) => {
+    if (!ref.current) return;
+    const r = ref.current.getBoundingClientRect();
+    const id = Date.now();
+    setRipples((rs) => [...rs, { id, x: e.clientX - r.left, y: e.clientY - r.top }]);
+    setTimeout(() => setRipples((rs) => rs.filter((p) => p.id !== id)), 700);
+  };
+  const leave = () => {
+    x.set(0);
+    y.set(0);
+  };
 
   const arrow =
     icon === false ? null : (
@@ -45,7 +83,24 @@ export function Button({ children, href, onClick, variant = "dark", className, i
 
   const inner = (
     <>
-      <span aria-hidden className={clsx("absolute inset-0 origin-center scale-0 rounded-full transition-transform duration-500 ease-out-expo group-hover:scale-110", s.fill)} />
+      <AnimatePresence>
+        {ripples.map((p) => (
+          <motion.span
+            key={p.id}
+            aria-hidden
+            initial={{ scale: 0, opacity: 0.45 }}
+            animate={{ scale: 1, opacity: 0 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            className="pointer-events-none absolute z-20 size-[260px] rounded-full bg-white"
+            style={{ left: p.x - 130, top: p.y - 130 }}
+          />
+        ))}
+      </AnimatePresence>
+      <span
+        aria-hidden
+        className={clsx("absolute size-[300%] scale-0 rounded-full transition-transform duration-[650ms] ease-out-expo group-hover:scale-100", s.fill)}
+        style={{ left: origin.x, top: origin.y, translate: "-50% -50%" }}
+      />
       <span className={clsx("relative z-10 inline-flex items-center gap-2 transition-colors duration-300", s.hoverText)}>
         {children}
         {arrow}
@@ -54,7 +109,7 @@ export function Button({ children, href, onClick, variant = "dark", className, i
   );
 
   const cls = clsx(
-    "group relative isolate inline-flex select-none items-center justify-center overflow-hidden rounded-full font-medium transition-transform duration-200 active:scale-95",
+    "group relative isolate inline-flex select-none items-center justify-center overflow-hidden rounded-full font-medium",
     size === "lg" ? "h-14 pl-7 pr-3 text-base" : "h-12 pl-5 pr-2.5 text-[15px]",
     icon === false && (size === "lg" ? "pr-7" : "pr-5"),
     s.base,
@@ -63,7 +118,17 @@ export function Button({ children, href, onClick, variant = "dark", className, i
   );
 
   return (
-    <div className={clsx("inline-block", mobileFull && "max-sm:block", className)}>
+    <motion.div
+      ref={ref}
+      style={{ x: sx, y: sy }}
+      onPointerMove={move}
+      onPointerEnter={enter}
+      onPointerLeave={leave}
+      onPointerDown={down}
+      whileTap={{ scale: 0.95 }}
+      transition={{ type: "spring", stiffness: 400, damping: 20 }}
+      className={clsx("inline-block", mobileFull && "max-sm:block", className)}
+    >
       {href ? (
         external || href.startsWith("http") || href.startsWith("tel:") || href.startsWith("mailto:") ? (
           <a href={href} className={cls} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer">
@@ -79,6 +144,6 @@ export function Button({ children, href, onClick, variant = "dark", className, i
           {inner}
         </button>
       )}
-    </div>
+    </motion.div>
   );
 }

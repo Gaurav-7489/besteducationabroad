@@ -1,5 +1,6 @@
 "use client";
 
+import * as motion from "motion/react-m";
 import { ChevronDown } from "lucide-react";
 import { useId, useState } from "react";
 import clsx from "clsx";
@@ -61,9 +62,9 @@ export default function FieldPicker({
         <ChevronDown className="size-4 text-muted" />
       </button>
       {error && (
-        <div className="shake">
+        <motion.div initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0, x: [0, -6, 6, -4, 4, 0] }}>
           <FieldNote id={note} error={error} />
-        </div>
+        </motion.div>
       )}
       <PickerSheet open={open} onClose={() => setOpen(false)} title={label} options={options} value={value} searchable={searchable} columns={columns} startAt={startAt} onSelect={onChange} />
     </div>

@@ -1,3 +1,6 @@
+"use client";
+
+import * as motion from "motion/react-m";
 import { universityServiceIcons, studentServiceIcons } from "@/lib/icons";
 import Flag from "../Flag";
 import { studentServices, universityServices, videos } from "@/lib/site";
@@ -8,7 +11,7 @@ import YouTube from "../YouTube";
 
 function IconBadge({ Icon, tone }: { Icon: React.ComponentType<{ className?: string }>; tone: "sun" | "leaf" }) {
   return (
-    <span
+    <motion.span
       className={
         tone === "sun"
           ? "inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-sun/15 text-sun"
@@ -16,7 +19,7 @@ function IconBadge({ Icon, tone }: { Icon: React.ComponentType<{ className?: str
       }
     >
       <Icon className="size-[18px]" />
-    </span>
+    </motion.span>
   );
 }
 
@@ -65,10 +68,17 @@ export default function AudienceSplit() {
             <h3 className="relative mt-3 text-3xl font-bold sm:text-4xl [text-shadow:0_1px_12px_rgba(239,236,227,1),0_0_2px_rgba(239,236,227,1)]">Plan your education abroad</h3>
             <ul className="relative mt-8 grid grid-cols-1 gap-x-6 gap-y-3.5 sm:grid-cols-2">
               {studentServices.map((s, i) => (
-                <li key={s} className="flex items-center gap-3">
+                <motion.li
+                  key={s}
+                  initial={{ opacity: 0, x: -12 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.05 * i, duration: 0.5 }}
+                  className="flex items-center gap-3"
+                >
                   <IconBadge Icon={studentServiceIcons[i]} tone="leaf" />
                   {s}
-                </li>
+                </motion.li>
               ))}
             </ul>
             <div className="mt-9 flex flex-wrap gap-3">
@@ -92,10 +102,17 @@ export default function AudienceSplit() {
             <h3 className="relative mt-3 text-3xl font-bold [text-shadow:0_2px_14px_rgba(0,0,0,0.65)] sm:text-4xl">Build your India market</h3>
             <ul className="relative mt-8 grid grid-cols-1 gap-x-6 gap-y-3.5 sm:grid-cols-2 lg:grid-cols-1">
               {universityServices.map((s, i) => (
-                <li key={s} className="flex items-center gap-3 text-white/85">
+                <motion.li
+                  key={s}
+                  initial={{ opacity: 0, x: -12 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.05 * i, duration: 0.5 }}
+                  className="flex items-center gap-3 text-white/85"
+                >
                   <IconBadge Icon={universityServiceIcons[i]} tone="sun" />
                   {s}
-                </li>
+                </motion.li>
               ))}
             </ul>
             <div className="mt-9">

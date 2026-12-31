@@ -2,7 +2,8 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Suspense } from "react";
 import "./globals.css";
-import RouteScroll from "@/components/RouteScroll";
+import MotionProvider from "@/components/MotionProvider";
+import SmoothScroll from "@/components/SmoothScroll";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingActions from "@/components/FloatingActions";
@@ -44,7 +45,7 @@ const WORDMARK = "Best Education Abroad";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={inter.variable} suppressHydrationWarning>
+    <html lang="en" className={inter.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: translateGuard + introScript }} />
         <noscript>
@@ -63,7 +64,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             ))}
           </span>
         </div>
-        <RouteScroll />
+        <MotionProvider>
+        <SmoothScroll>
           <Header />
           <main>{children}</main>
           <Suspense>
@@ -73,6 +75,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <PageTransition />
           <LazyWidgets />
           <SmartConnect />
+        </SmoothScroll>
+        </MotionProvider>
       </body>
     </html>
   );

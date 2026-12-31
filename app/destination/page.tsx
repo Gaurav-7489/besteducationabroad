@@ -5,7 +5,7 @@ import Flag from "@/components/Flag";
 import { Button } from "@/components/ui/Button";
 import { FinlandTile, RegionTiles } from "@/components/sections/DestinationsStrip";
 import { RegionUniversities } from "@/components/sections/Universities";
-import EuropeCards from "./EuropeCards";
+import DestinationStack from "./DestinationStack";
 import ConsultationCTA, { TrustedBy } from "@/components/sections/ConsultationCTA";
 import VideoBand from "@/components/VideoBand";
 import { destinations, type Region } from "@/lib/site";
@@ -55,7 +55,7 @@ export default function Destination() {
       <RegionUniversities region="Finland" />
       <VideoBand src="/videos/student-university.mp4" poster="/videos/student-university-poster.webp" label="A student studying at a university library" tall className="pt-14 md:pt-20" />
       <h2 className="container-x pt-14 text-4xl font-bold sm:text-6xl md:pt-20">Europe</h2>
-      <EuropeCards />
+      <DestinationStack />
       <section className="container-x pb-16 md:pb-24">
         <h2 className="mb-7 text-4xl font-bold sm:text-6xl">Beyond Europe</h2>
         <RegionTiles region="World" ids />

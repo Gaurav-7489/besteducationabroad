@@ -1,5 +1,7 @@
 "use client";
 
+import { useInView } from "motion/react";
+import * as motion from "motion/react-m";
 import { useEffect, useRef, useState } from "react";
 import { destinations } from "@/lib/site";
 import Flag from "./Flag";
@@ -50,15 +52,16 @@ function WorldMap({ active }: { active: string }) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/images/world-dots.webp" alt="" className="absolute inset-0 size-full opacity-[0.22]" loading="lazy" />
         <svg viewBox={`0 0 ${VB.w} ${VB.h}`} className="absolute inset-0 size-full overflow-visible">
-          <path
+          <motion.path
             key={active}
             d={arc(to)}
             fill="none"
             stroke="var(--color-sun-deep)"
             strokeWidth={0.45}
             strokeLinecap="round"
-            pathLength={1}
-            className="draw-line"
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 1 }}
+            transition={{ duration: 1.1, ease: [0.65, 0, 0.35, 1] }}
           />
         </svg>
         {/* Europe is crowded, so countries are dots until they are the active one. */}
@@ -71,10 +74,10 @@ function WorldMap({ active }: { active: string }) {
           <span className="absolute left-1/2 top-full mt-1 -translate-x-1/2 whitespace-nowrap rounded-full bg-ink px-2 py-0.5 text-[10px] font-bold text-paper">India</span>
         </span>
         <span key={active} className="absolute -translate-x-1/2 -translate-y-1/2" style={at(to)}>
-          <span className="pop-in block">
+          <motion.span initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", stiffness: 260, damping: 18 }} className="block">
             <Flag country={country} round size={30} className="size-6 ring-2 ring-white sm:size-[30px]" />
             <span className="absolute left-1/2 top-full mt-1 -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-2 py-0.5 text-[10px] font-bold text-ink shadow sm:text-xs">{country}</span>
-          </span>
+          </motion.span>
         </span>
       </div>
     </div>
@@ -89,13 +92,7 @@ export default function DestinationMap({ children }: { children: React.ReactNode
   const [active, setActive] = useState(destinations[0].slug);
   const [held, setHeld] = useState(false);
   const map = useRef<HTMLDivElement>(null);
-  const [inView, setInView] = useState(false);
-
-  useEffect(() => {
-    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.3 });
-    if (map.current) io.observe(map.current);
-    return () => io.disconnect();
-  }, []);
+  const inView = useInView(map, { amount: 0.3 });
 
   useEffect(() => {
     if (held || !inView || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;

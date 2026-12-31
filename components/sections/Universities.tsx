@@ -63,7 +63,7 @@ export function RegionUniversities({ region, id }: { region: Region; id?: string
 /** Every region: Finland first, then the rest of Europe, then everywhere else. */
 export default function Universities() {
   return (
-    <div id="universities">
+    <div id="universities" className="">
       <RegionUniversities region="Finland" />
       <RegionUniversities region="Europe" />
       <RegionUniversities region="World" />

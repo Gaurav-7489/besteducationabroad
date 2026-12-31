@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import * as motion from "motion/react-m";
 import { Star } from "lucide-react";
 import { contact, findOut, forUniversities, maps, nav } from "@/lib/nav";
 import { whatsappHello } from "@/lib/smartconnect/whatsapp";
@@ -71,7 +74,9 @@ export default function Footer() {
             <div className="mt-6 inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-white/5 px-4 py-2 text-sm ring-1 ring-white/10">
               <span className="flex">
                 {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} className="size-4 fill-sun text-sun" />
+                  <motion.span key={i} initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: i * 0.08, type: "spring", stiffness: 300 }}>
+                    <Star className="size-4 fill-sun text-sun" />
+                  </motion.span>
                 ))}
               </span>
               Student reviews: 5 stars

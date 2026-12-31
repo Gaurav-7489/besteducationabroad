@@ -10,13 +10,16 @@ import BlogRail from "@/components/sections/BlogRail";
 import EnquirySection from "@/components/sections/EnquirySection";
 import { posts } from "@/lib/site";
 import VideoBand from "@/components/VideoBand";
+import StickyFit from "@/components/StickyFit";
 
 export default function Home() {
   return (
     <>
-      <Hero />
-      {/* The hero's grey shows behind the panel's rounded corners. */}
-      <div className="bg-[#e5e5e5]">
+      {/* The hero stays put while the featured country slides up over it. */}
+      <div className="relative">
+        <StickyFit>
+          <Hero />
+        </StickyFit>
         <Suspense>
           <Spotlight />
         </Suspense>

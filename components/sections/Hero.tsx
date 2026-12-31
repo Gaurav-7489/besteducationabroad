@@ -1,5 +1,10 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useScroll, useTransform } from "motion/react";
+import * as motion from "motion/react-m";
+import { useRef } from "react";
 import { Compass, GraduationCap } from "lucide-react";
 import { Button } from "../ui/Button";
 
@@ -17,8 +22,12 @@ const d = (s: number) => ({ "--d": `${s}s` }) as React.CSSProperties;
  * page is still loading its JavaScript.
  */
 export default function Hero() {
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const shade = useTransform(scrollYProgress, [0, 1], [0, 0.35]);
+
   return (
-    <section className="relative -mt-[84px] flex flex-col overflow-hidden pt-[84px] md:landscape:min-h-[100svh] lg:landscape:min-h-[calc(100svh-40px)]" style={{ backgroundColor: PHOTO_BG }}>
+    <section ref={ref} className="relative -mt-[84px] flex flex-col overflow-hidden pt-[84px] md:landscape:min-h-[100svh] lg:landscape:min-h-[calc(100svh-40px)]" style={{ backgroundColor: PHOTO_BG }}>
       <div className="relative flex flex-col md:flex-1 md:justify-center">
         <div className="container-x relative z-10 w-full pt-4 md:py-16">
           <p className="rise text-[11px] font-bold uppercase tracking-[0.18em] sm:text-sm" style={{ ...d(0), color: BRAND_BLUE }}>
@@ -68,6 +77,9 @@ export default function Hero() {
           </div>
         </div>
       </div>
+
+      {/* darkens slightly as the Finland panel slides over */}
+      <motion.div aria-hidden className="pointer-events-none absolute inset-0 z-20 bg-black" style={{ opacity: shade }} />
     </section>
   );
 }

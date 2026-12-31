@@ -1,9 +1,11 @@
 "use client";
 
 import Image from "next/image";
+import { AnimatePresence } from "motion/react";
+import * as motion from "motion/react-m";
 import { X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { useScrollLock } from "@/lib/scrollLock";
+import { useLenis } from "lenis/react";
 import { usePathname } from "next/navigation";
 import EnquiryForm from "./forms/EnquiryForm";
 import { useDialog } from "./ui/useDialog";
@@ -11,10 +13,16 @@ import { useDialog } from "./ui/useDialog";
 /** The current site's "Start your study abroad journey" popup, shown once per session after the visitor scrolls into a page. */
 export default function JourneyPopup() {
   const [open, setOpen] = useState(false);
+  const lenis = useLenis();
   const panel = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
 
-  useScrollLock(open);
+  useEffect(() => {
+    // Only let go of a lock we took ourselves: another popup may be holding the page.
+    if (!open) return;
+    lenis?.stop();
+    return () => lenis?.start();
+  }, [open, lenis]);
 
   // Show once per session, only after the visitor has scrolled a good way into
   // a page and then paused (never mid-scroll, never on the contact page, Find Out
@@ -31,7 +39,7 @@ export default function JourneyPopup() {
       clearTimeout(pause);
       pause = window.setTimeout(() => {
         if (sessionStorage.getItem("bea-popup")) return;
-        if (document.documentElement.classList.contains("scroll-locked")) return; // another popup/menu is open
+        if (document.documentElement.classList.contains("lenis-stopped")) return; // another popup/menu is open
         sessionStorage.setItem("bea-popup", "1");
         setOpen(true);
         window.removeEventListener("scroll", check);
@@ -47,17 +55,28 @@ export default function JourneyPopup() {
   const close = () => setOpen(false);
   useDialog(panel, open, close);
 
-  if (!open) return null;
   return (
-        <div className="fade-in fixed inset-0 z-50 flex items-end justify-center p-3 sm:items-center">
-          <button tabIndex={-1} aria-label="Close" onClick={close} className="absolute inset-0 bg-ink/60" />
-          <div
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          className="fixed inset-0 z-50 flex items-end justify-center p-3 sm:items-center"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+        >
+          <motion.button tabIndex={-1} aria-label="Close" onClick={close} className="absolute inset-0 bg-ink/60" />
+          <motion.div
             ref={panel}
             tabIndex={-1}
             role="dialog"
             aria-modal
             aria-labelledby="popup-title"
-            className="sheet-in relative grid max-h-[calc(100dvh-1.5rem)] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-[28px] bg-paper shadow-2xl outline-none sm:grid-cols-2"
+            initial={{ y: 60, opacity: 0, scale: 0.96 }}
+            animate={{ y: 0, opacity: 1, scale: 1 }}
+            exit={{ y: 40, opacity: 0, scale: 0.97 }}
+            transition={{ type: "spring", stiffness: 260, damping: 26 }}
+            data-lenis-prevent
+            className="relative grid max-h-[calc(100dvh-1.5rem)] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-[28px] bg-paper shadow-2xl outline-none sm:grid-cols-2"
           >
             <div className="relative hidden min-h-80 sm:block">
               <Image src="/images/counselling.webp" alt="Student in a counselling session" fill sizes="400px" className="object-cover" />
@@ -75,7 +94,9 @@ export default function JourneyPopup() {
                 <EnquiryForm only={["name", "email", "phone", "country"]} />
               </div>
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }

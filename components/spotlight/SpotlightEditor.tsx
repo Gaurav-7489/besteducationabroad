@@ -1,10 +1,11 @@
 "use client";
 
 import Image from "next/image";
+import * as motion from "motion/react-m";
 import { ImagePlus, Lock, Plus, RotateCcw, Trash2, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { useScrollLock } from "@/lib/scrollLock";
+import { useLenis } from "lenis/react";
 import { countryColour, defaultSpotlight, limits, spotlightCountries, spotlightIcons, type Spotlight, type SpotlightIcon } from "@/lib/spotlight/content";
 import FieldPicker from "../forms/FieldPicker";
 import { Input } from "../forms/Field";
@@ -89,8 +90,12 @@ export default function SpotlightEditor({ current, onClose, onSaved }: { current
   const [error, setError] = useState("");
   const [saved, setSaved] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
+  const lenis = useLenis();
   useDialog(panel, true, onClose);
-  useScrollLock(true);
+  useEffect(() => {
+    lenis?.stop();
+    return () => lenis?.start();
+  }, [lenis]);
 
   const send = async (content?: Spotlight) => {
     setBusy(true);
@@ -114,15 +119,19 @@ export default function SpotlightEditor({ current, onClose, onSaved }: { current
     draft && <Input name={k} label={label} hint={hint} value={draft[k]} maxLength={limits[k]} onChange={(e) => set({ [k]: k === "keyword" ? e.target.value.toUpperCase() : e.target.value })} />;
 
   return createPortal(
-    <div className="fade-in fixed inset-0 z-[84] flex items-end justify-center text-ink sm:items-center sm:p-5">
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="fixed inset-0 z-[84] flex items-end justify-center text-ink sm:items-center sm:p-5">
       <div aria-hidden onClick={draft ? undefined : onClose} className="absolute inset-0 bg-ink/65" />
-      <div
+      <motion.div
         ref={panel}
         tabIndex={-1}
         role="dialog"
         aria-modal
         aria-labelledby="spotlight-editor"
-        className={`sheet-in relative flex max-h-[94dvh] w-full flex-col overflow-hidden rounded-t-[28px] bg-paper shadow-2xl outline-none sm:rounded-[32px] ${draft ? "sm:max-w-2xl" : "sm:max-w-md"}`}
+        data-lenis-prevent
+        initial={{ y: 60 }}
+        animate={{ y: 0 }}
+        transition={{ type: "spring", stiffness: 300, damping: 32 }}
+        className={`relative flex max-h-[94dvh] w-full flex-col overflow-hidden rounded-t-[28px] bg-paper shadow-2xl outline-none sm:rounded-[32px] ${draft ? "sm:max-w-2xl" : "sm:max-w-md"}`}
       >
         <div className="flex items-center justify-between gap-4 px-5 pb-3 pt-5 sm:px-8 sm:pt-7">
           <h2 id="spotlight-editor" className="text-2xl font-bold">{draft ? "This week's country" : "Staff sign-in"}</h2>
@@ -157,7 +166,7 @@ export default function SpotlightEditor({ current, onClose, onSaved }: { current
               }
             }}
           >
-            <div className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-5 pb-5 sm:px-8">
+            <div className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-5 pb-5 sm:px-8" data-lenis-prevent>
               <FieldPicker
                 label="Country (sets the colour and flag)"
                 searchable
@@ -224,8 +233,8 @@ export default function SpotlightEditor({ current, onClose, onSaved }: { current
             </div>
           </form>
         )}
-      </div>
-    </div>,
+      </motion.div>
+    </motion.div>,
     document.body,
   );
 }

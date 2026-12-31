@@ -1,5 +1,6 @@
 "use client";
 
+import * as motion from "motion/react-m";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useRef } from "react";
 import type { Post } from "@/lib/site";
@@ -20,14 +21,16 @@ export default function BlogRail({ posts }: { posts: Post[] }) {
         </div>
         <div className="flex items-center gap-2">
           {[-1, 1].map((d) => (
-            <button
+            <motion.button
               key={d}
               onClick={() => scroll(d)}
+              whileHover={{ scale: 1.08 }}
+              whileTap={{ scale: 0.9 }}
               aria-label={d < 0 ? "Previous" : "Next"}
               className="inline-flex size-12 items-center justify-center rounded-full ring-1 ring-ink/15 transition-colors hover:bg-ink hover:text-paper"
             >
               {d < 0 ? <ArrowLeft className="size-5" /> : <ArrowRight className="size-5" />}
-            </button>
+            </motion.button>
           ))}
           <Button href="/blogs" variant="outline" className="ml-2 shrink-0 whitespace-nowrap">All articles</Button>
         </div>

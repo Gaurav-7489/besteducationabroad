@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import * as motion from "motion/react-m";
 import { ArrowUpRight } from "lucide-react";
 import { openEnquiry } from "@/lib/smartconnect/context";
 import { whatsappHello } from "@/lib/smartconnect/whatsapp";
@@ -21,12 +22,14 @@ export default function ExpertCard({ name, role, photo, initials }: { name: stri
   return (
     <li className="overflow-hidden rounded-[24px] bg-white ring-1 ring-line">
       <div ref={ref as React.RefObject<HTMLDivElement>} className="group relative aspect-[6/5] cursor-pointer" aria-label={`More about ${name}`} {...trigger}>
-          <div className="absolute inset-0 overflow-hidden bg-paper-2">
+        {!open && (
+          <motion.div className="absolute inset-0 overflow-hidden bg-paper-2" transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>
             <Photo />
             <span className="absolute bottom-3 right-3 inline-flex size-9 items-center justify-center rounded-full bg-white/90 text-ink opacity-0 transition-opacity group-hover:opacity-100">
               <ArrowUpRight className="size-4" />
             </span>
-          </div>
+          </motion.div>
+        )}
       </div>
       <div className="p-5">
         <p className="text-lg font-bold">{name}</p>

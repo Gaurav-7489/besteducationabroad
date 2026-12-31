@@ -26,9 +26,6 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
-    scrollbar-gutter: stable; /* no sideways jump when a popup locks the page */
-    scroll-padding-top: 6rem;
     background: var(--color-paper);
     color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
@@ -135,35 +132,6 @@ html[data-morph]::view-transition-group(site-header) { z-index: 2; }
 @keyframes page-sink { to { opacity: 0; transform: scale(0.955); } }
 @keyframes page-rise { from { opacity: 0; transform: translate3d(0, 9vh, 0); } }
 
-/* Arriving on screen, menus and popups. One short move each, then nothing is left
-   for the graphics card to hold. No opacity on reveal-in: content is never invisible. */
-.reveal-in { animation: reveal-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
-@keyframes reveal-in { from { transform: translate3d(0, 26px, 0); } }
-.rise-in { animation: rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
-.fade-in { animation: fade-in 0.22s ease-out backwards; }
-@keyframes fade-in { from { opacity: 0; } }
-.sheet-in { animation: sheet-in 0.42s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
-@keyframes sheet-in { from { opacity: 0; transform: translate3d(0, 48px, 0); } }
-.menu-in { animation: menu-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
-@keyframes menu-in { from { opacity: 0; transform: translate3d(0, -20px, 0); } }
-.pop-in { animation: pop-in 0.45s cubic-bezier(0.34, 1.4, 0.64, 1) backwards; }
-@keyframes pop-in { from { opacity: 0; transform: scale(0.4); } }
-.draw-line { stroke-dasharray: 1; animation: draw-line 1.1s cubic-bezier(0.65, 0, 0.35, 1) backwards; }
-@keyframes draw-line { from { stroke-dashoffset: 1; } }
-.shake { animation: shake 0.35s ease-out; }
-@keyframes shake { 25% { transform: translateX(-6px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
-
-/* Full-screen change between menu pages: two sheets slide down over the page, then off the bottom. */
-.page-cover { position: fixed; inset: 0; z-index: 100; overflow: hidden; }
-.page-cover__panel { position: absolute; inset: 0; animation: cover-in 0.3s cubic-bezier(0.65, 0, 0.35, 1) backwards; }
-.page-cover__panel + .page-cover__panel { animation-delay: 0.04s; }
-.page-cover.is-leaving .page-cover__panel { animation: cover-out 0.42s cubic-bezier(0.65, 0, 0.35, 1) 0.06s forwards; }
-.page-cover.is-leaving .page-cover__panel + .page-cover__panel { animation-delay: 0s; }
-.page-cover__bar { animation: cover-bar 0.75s ease-in-out backwards; }
-@keyframes cover-in { from { transform: translate3d(0, -101%, 0); } }
-@keyframes cover-out { to { transform: translate3d(0, 101%, 0); } }
-@keyframes cover-bar { from { transform: scaleX(0); } }
-
 .rise {
   animation: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
   animation-delay: calc(var(--intro-wait) + var(--d, 0s));
@@ -188,13 +156,18 @@ html[data-morph]::view-transition-group(site-header) { z-index: 2; }
 
 /* Floating buttons step aside while the menu or a popup has the screen */
 [data-floating] { transition: opacity 0.25s ease, visibility 0.25s, translate 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
-html.scroll-locked [data-floating] { opacity: 0 !important; visibility: hidden; pointer-events: none; }
+/* !important: the buttons' entrance animations set opacity inline */
+html.lenis-stopped [data-floating] { opacity: 0 !important; visibility: hidden; pointer-events: none; }
 /* Phones and touch tablets: out of the way while scrolling down, back on scroll up (see FloatingActions) */
 @media (width < 1024px), (hover: none) {
   html.floating-away [data-floating] { opacity: 0 !important; visibility: hidden; pointer-events: none; translate: 0 24px; }
 }
 
-html.scroll-locked { overflow: hidden; }
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
 
 @utility container-x {
   width: 100%;
@@ -212,6 +185,5 @@ body { top: 0 !important; }
 
 @media (prefers-reduced-motion: reduce) {
   .preloader { display: none; }
-  html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }

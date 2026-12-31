@@ -6,7 +6,7 @@ import PageHero from "@/components/sections/PageHero";
 import LazyEnquiryForm from "@/components/forms/LazyEnquiryForm";
 import { Socials } from "@/components/Socials";
 import { WhatsappIcon } from "@/components/icons";
-import { Reveal } from "@/components/ui/Reveal";
+import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
 import Team from "./Team";
 
 export const metadata: Metadata = {
@@ -71,9 +71,9 @@ export default function ContactUs() {
       <PageHero eyebrow="Contact us" title="Book a Career Strategy Consultation" intro="Admission open for 2026 & 2027 intakes. Students, parents and universities can reach us by phone, WhatsApp or email." />
 
       <section className="container-x py-16">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1.35fr_1fr]">
+        <Stagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1.35fr_1fr]">
           {cards.map(({ Icon, label, value, href, action, card, badge, mark, sub }) => (
-            <Reveal key={label}>
+            <StaggerItem key={label}>
               <a
                 href={href}
                 target={href.startsWith("http") ? "_blank" : undefined}
@@ -96,9 +96,9 @@ export default function ContactUs() {
                   </span>
                 </span>
               </a>
-            </Reveal>
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
       </section>
 
       <Team />

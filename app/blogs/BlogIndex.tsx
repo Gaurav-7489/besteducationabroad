@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { AnimatePresence } from "motion/react";
+import * as motion from "motion/react-m";
 import { ArrowUpRight, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import type { Post } from "@/lib/site";
@@ -26,6 +28,7 @@ export default function BlogIndex({ posts }: { posts: Post[] }) {
   return (
     <section className="container-x py-16">
       {!q && (
+        <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}>
           <Link href={`/blogs/${featured.slug}`} className="group grid overflow-hidden rounded-[36px] bg-ink text-paper md:grid-cols-2">
             <div data-photo className="relative min-h-72 overflow-hidden">
               <Image src={featured.image} alt="" fill priority sizes="(min-width:768px) 50vw, 100vw" className="object-cover transition duration-[1.2s] ease-out-expo group-hover:scale-105" />
@@ -41,6 +44,7 @@ export default function BlogIndex({ posts }: { posts: Post[] }) {
               </span>
             </div>
           </Link>
+        </motion.div>
       )}
 
       <div className="mt-14 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
@@ -76,12 +80,15 @@ export default function BlogIndex({ posts }: { posts: Post[] }) {
         </p>
       )}
 
-      {/* Rows, not columns: columns would reshuffle every card when more are added. */}
-      <ul className="mt-8 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-        {cards.slice(0, shown).map((p) => (
-          <li key={p.slug}><BlogCard post={p} /></li>
-        ))}
-      </ul>
+      <motion.div layout className="mt-8 grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
+        <AnimatePresence mode="popLayout">
+          {cards.slice(0, shown).map((p) => (
+            <motion.div key={p.slug} className="mb-12" layout initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.95 }} transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}>
+              <BlogCard post={p} />
+            </motion.div>
+          ))}
+        </AnimatePresence>
+      </motion.div>
       <MoreButton left={cards.length - shown} step={STEP} onClick={() => setShown(shown + STEP)} />
     </section>
   );

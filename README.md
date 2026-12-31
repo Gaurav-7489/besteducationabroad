@@ -1,6 +1,6 @@
 # Best Education Abroad — website redesign
 
-A redesign of [besteducationabroad.in](https://www.besteducationabroad.in/) built with **Next.js 16** and **Tailwind CSS v4**. Animations are plain CSS.
+A redesign of [besteducationabroad.in](https://www.besteducationabroad.in/) built with **Next.js 16**, **Tailwind CSS v4**, **Motion** and **Lenis** smooth scrolling.
 
 ## Run locally
 
@@ -92,7 +92,8 @@ Each visitor is limited to 20 messages per 5 minutes per server instance.
 
 ## Speed
 
-- Animations are plain CSS and never follow the scroll position. Cards that shrank and faded while scrolling made browsers draw blank or black areas, so please don't bring them back.
+- The stacked country cards (`app/destination/DestinationStack.tsx`) only animate and draw the two or three cards in play. Keep it that way: with all of them moving at once, browsers drew blank or black cards.
+- Write `import * as motion from "motion/react-m"` for animated elements; the animation engine then loads in its own file (`components/MotionProvider.tsx`).
 - Drop new photos into `public/images` as WebP, about 1400 px wide. `npm run dev` and `npm run build` make the smaller copies phones use.
 - Pictures, flags and videos are cached for a month in the browser. When you replace one, give it a new file name.
 - The enquiry form, popups and chat bubble load after the page, the chat bubble last.

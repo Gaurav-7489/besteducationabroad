@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
+import * as motion from "motion/react-m";
 import { useState } from "react";
 import { updatesUrl } from "@/lib/smartconnect/whatsapp";
 
@@ -33,9 +34,9 @@ export default function UpdatesForm() {
           aria-describedby="updates-note"
           className="h-full min-w-0 flex-1 bg-transparent text-base text-paper outline-none placeholder:text-white/40 sm:text-[15px]"
         />
-        <button type="submit" aria-label="Request updates on WhatsApp" className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-sun text-ink transition-transform hover:scale-105 active:scale-95">
+        <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.92 }} type="submit" aria-label="Request updates on WhatsApp" className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-sun text-ink">
           <ArrowRight className="size-4" />
-        </button>
+        </motion.button>
       </div>
       <p id="updates-note" role="status" className="mt-2 pl-5 text-xs leading-relaxed text-white/60">
         {link ? (
