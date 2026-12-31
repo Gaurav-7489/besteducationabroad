@@ -2,7 +2,6 @@
 
 import Form from "next/form";
 import Image from "next/image";
-import Link from "next/link";
 import { useInView, useScroll, useTransform } from "motion/react";
 import * as motion from "motion/react-m";
 import { useEffect, useRef, useState } from "react";
@@ -59,8 +58,8 @@ export default function Hero() {
   };
 
   return (
-    <section ref={ref} className="relative bg-paper px-3 pb-3 md:pb-14">
-      <div className="hero-pop relative isolate flex min-h-[calc(100svh-96px)] flex-col justify-end overflow-hidden rounded-[28px] bg-ink text-white md:min-h-[max(540px,calc(100svh-190px))] md:rounded-[40px]">
+    <section ref={ref} className="relative bg-ink">
+      <div className="hero-pop relative isolate flex min-h-[calc(100svh-96px)] flex-col justify-end overflow-hidden bg-ink text-white">
         {PLACES.slice(0, ready).map((p, i) => (
           <div key={p.slug} aria-hidden className={clsx("hero-photo absolute inset-0 -z-10", i === active && "is-on")}>
             <Image src={`/images/destinations/${p.slug}.webp`} alt="" fill sizes="100vw" priority={!i} fetchPriority={i ? undefined : "high"} loading={i ? "eager" : undefined} className="object-cover" style={{ objectPosition: p.at }} />
@@ -80,7 +79,7 @@ export default function Hero() {
             ))}
           </h1>
           <p className="rise mt-4 max-w-[46ch] text-[17px] leading-snug text-white/90 md:mt-5 md:text-xl" style={d(0.45)}>
-            Find the right country, university and course, with a counsellor beside you at every step.
+            Find your course, your country, your counsellor.
           </p>
 
           <div className="rise mt-6 flex flex-col gap-3 md:mt-8 lg:flex-row lg:items-center" style={d(0.55)}>
@@ -93,7 +92,6 @@ export default function Hero() {
             </Form>
             <div className="flex items-center gap-3 whitespace-nowrap sm:gap-4">
               <Button href="/for-students" variant="outline-light" size="lg" icon={<GraduationCap className="size-4" />}>For Students</Button>
-              <Link href="/go-global" className="inline-flex min-h-11 items-center font-medium text-white/85 max-[379px]:hidden underline decoration-white/40 underline-offset-4 hover:text-white">For Universities</Link>
             </div>
           </div>
 
