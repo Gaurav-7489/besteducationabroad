@@ -24,11 +24,16 @@ export default function Header() {
   const [hovered, setHovered] = useState<string | null>(null);
   const scrolledRef = useRef(false);
   const hiddenRef = useRef(false);
+  // Home opens as a clean full-screen photo with just the logo. The rest of the bar
+  // arrives with the first scroll (or when pointed at or tabbed to) and then stays.
+  const [revealed, setRevealed] = useState(false);
+  const isHome = pathname === "/";
 
   useMotionValueEvent(scrollY, "change", (v) => {
     const prev = scrollY.getPrevious() ?? 0;
     const nextScrolled = v > 40;
-    const nextHidden = v > 400 && v > prev && !open;
+    const nextHidden = v > (isHome ? window.innerHeight * 1.2 : 400) && v > prev && !open;
+    if (v > 8) setRevealed(true);
     // Only touch React state when something actually flips, not on every scroll frame.
     if (nextScrolled !== scrolledRef.current) setScrolled((scrolledRef.current = nextScrolled));
     if (nextHidden !== hiddenRef.current) setHidden((hiddenRef.current = nextHidden));
@@ -44,10 +49,11 @@ export default function Header() {
   }, [open, lenis]);
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
-  // On the home page the header floats over the full-screen photo in white until
-  // the visitor scrolls, then it reveals its paper background.
-  const isHome = pathname === "/";
+  // Over the photo the bar is white; it gets its paper background after a short scroll.
   const overHero = isHome && !scrolled && !open;
+
+  const bare = isHome && !revealed && !open;
+  const reveal = clsx("transition-[opacity,translate] duration-700 ease-out-expo", bare && "-translate-y-3 opacity-0");
 
   return (
     <>
@@ -72,6 +78,9 @@ export default function Header() {
       </div>
 
       <motion.header
+        data-site-header
+        onPointerEnter={() => setRevealed(true)}
+        onFocus={() => setRevealed(true)}
         animate={{ y: hidden ? -110 : 0 }}
         transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
         className={clsx("z-40 px-3 pt-3 will-change-transform", isHome ? "fixed inset-x-0 top-0" : "sticky top-0")}
@@ -92,7 +101,7 @@ export default function Header() {
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-0.5 lg:flex" onMouseLeave={() => setHovered(null)}>
+          <nav className={clsx("hidden items-center gap-0.5 lg:flex", reveal)} onMouseLeave={() => setHovered(null)}>
             {nav.map((item) => (
               <Link
                 key={item.href}
@@ -124,11 +133,13 @@ export default function Header() {
           </nav>
 
           <div className="flex items-center gap-1">
-            <SoundToggle light={overHero} />
-            <LanguageSwitcher dark={overHero} />
-            <span className="hidden md:block">
-              <EnquiryButton enquiry={{ kind: "assessment" }} className="whitespace-nowrap">Free assessment</EnquiryButton>
-            </span>
+            <div className={clsx("flex items-center gap-1", reveal)}>
+              <SoundToggle light={overHero} />
+              <LanguageSwitcher dark={overHero} />
+              <span className="hidden md:block">
+                <EnquiryButton enquiry={{ kind: "assessment" }} className="whitespace-nowrap">Free assessment</EnquiryButton>
+              </span>
+            </div>
             <button
               onClick={() => setOpen((o) => !o)}
               aria-label={open ? "Close menu" : "Open menu"}

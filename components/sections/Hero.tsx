@@ -6,9 +6,8 @@ import { useInView, useScroll, useTransform } from "motion/react";
 import * as motion from "motion/react-m";
 import { useEffect, useRef, useState } from "react";
 import clsx from "clsx";
-import { ArrowRight, GraduationCap, Search } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Flag from "../Flag";
-import { Button } from "../ui/Button";
 
 const HEADLINE = ["Your", "Dream", "University", "Abroad", "Starts", "Here."];
 /** Photos behind the headline, in order. `at` keeps the landmark in view on narrow screens. */
@@ -59,16 +58,19 @@ export default function Hero() {
 
   return (
     <section ref={ref} className="relative bg-ink">
-      <div className="hero-pop relative isolate flex min-h-svh flex-col justify-end overflow-hidden bg-ink text-white">
+      <div className="relative isolate flex min-h-svh flex-col justify-end overflow-hidden bg-ink text-white">
         {PLACES.slice(0, ready).map((p, i) => (
           <div key={p.slug} aria-hidden className={clsx("hero-photo absolute inset-0 -z-10", i === active && "is-on")}>
             <Image src={`/images/destinations/${p.slug}.webp`} alt="" fill sizes="100vw" priority={!i} fetchPriority={i ? undefined : "high"} loading={i ? "eager" : undefined} className="object-cover" style={{ objectPosition: p.at }} />
           </div>
         ))}
-        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/90 via-ink/45 to-ink/5 md:bg-gradient-to-tr md:from-ink/90 md:via-ink/45 md:to-transparent" />
+        {/* Dark only where words sit: the foot of the photo, and a breath behind the menu */}
+        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/90 via-ink/30 to-transparent" />
+        <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-44 bg-gradient-to-b from-ink/55 to-transparent" />
 
-        <div className="px-5 pb-6 pt-[clamp(2rem,calc(38svh-190px),10rem)] sm:px-10 md:px-14 md:pb-12 md:pt-28">
-          <h1 className="max-w-[11.5em] text-[clamp(2.75rem,12.4vw,4rem)] font-bold leading-[0.98] tracking-[-0.04em] md:text-[clamp(3.5rem,6.6vw,6.5rem)]">
+        {/* Same width as the header, so the headline starts under the logo. The space below keeps clear of the chat buttons. */}
+        <div className="mx-auto w-full max-w-[1344px] px-5 pb-24 pt-32 md:pb-28">
+          <h1 className="max-w-[11.5em] text-[clamp(2.75rem,12.4vw,4rem)] font-bold leading-[0.98] tracking-[-0.045em] md:text-[clamp(3.5rem,6.4vw,6.75rem)]">
             {HEADLINE.map((w, i) => (
               <span key={w} className="word-mask">
                 <span style={d(0.15 + i * 0.07)}>
@@ -78,30 +80,28 @@ export default function Hero() {
               </span>
             ))}
           </h1>
-          <p className="rise mt-4 max-w-[46ch] text-[17px] leading-snug text-white/90 md:mt-5 md:text-xl" style={d(0.45)}>
-            Find your course, your country, your counsellor.
-          </p>
 
-          <div className="rise mt-6 flex flex-col gap-3 md:mt-8 lg:flex-row lg:items-center" style={d(0.55)}>
-            <Form action="/find-out" role="search" className="flex h-16 w-full items-center gap-3 rounded-full bg-white p-2 pl-5 text-ink focus-within:ring-4 focus-within:ring-sun lg:max-w-[540px]">
-              <Search aria-hidden className="size-5 shrink-0 text-muted" />
-              <input name="q" type="search" maxLength={80} autoComplete="off" aria-label="Search courses, universities or countries" placeholder="Try “nursing in Finland”" className="h-full min-w-0 flex-1 bg-transparent text-[17px] outline-none placeholder:text-muted" />
-              <button type="submit" className="inline-flex h-12 shrink-0 items-center gap-2 rounded-full bg-sun px-4 font-semibold transition-colors hover:bg-ink hover:text-white sm:px-6">
-                <span className="max-sm:sr-only">Search</span> <ArrowRight aria-hidden className="size-5 sm:size-4" />
+          <div className="rise mt-7 flex flex-col gap-5 md:mt-10 lg:flex-row lg:items-center lg:justify-between" style={d(0.5)}>
+            <Form action="/find-out" role="search" className="flex h-16 w-full items-center gap-3 rounded-full bg-white p-2 pl-6 text-ink focus-within:ring-4 focus-within:ring-sun lg:max-w-[520px]">
+              <input name="q" type="search" maxLength={80} autoComplete="off" aria-label="Search courses, universities or countries" placeholder="What will you study?" className="h-full min-w-0 flex-1 bg-transparent text-[17px] outline-none placeholder:text-muted" />
+              <button type="submit" aria-label="Search" className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-sun transition-colors hover:bg-ink hover:text-white">
+                <ArrowRight aria-hidden className="size-5" />
               </button>
             </Form>
-            <div className="flex items-center gap-3 whitespace-nowrap sm:gap-4">
-              <Button href="/for-students" variant="outline-light" size="lg" icon={<GraduationCap className="size-4" />}>For Students</Button>
-            </div>
-          </div>
 
-          <div role="group" aria-label="Show a destination" className="rise mt-6 flex gap-2 max-md:pr-16 md:mt-9" style={d(0.65)}>
-            {PLACES.map((p, i) => (
-              <button key={p.slug} type="button" onClick={() => pick(i)} aria-pressed={i === active} aria-label={p.country} className={clsx("inline-flex h-11 items-center gap-2 rounded-full p-1.5 text-[15px] font-medium transition-colors", i === active ? "bg-white pr-4 text-ink" : "bg-white/15 hover:bg-white/30 lg:pr-4", i > 3 && "max-sm:hidden")}>
-                <Flag country={p.country} round size={30} />
-                <span className={i === active ? "" : "max-lg:hidden"}>{p.country}</span>
-              </button>
-            ))}
+            <div role="group" aria-label="Show a destination" className="-ml-1.5 flex items-center sm:gap-1 lg:ml-0">
+              {PLACES.map((p, i) => (
+                <button key={p.slug} type="button" onClick={() => pick(i)} aria-pressed={i === active} aria-label={p.country} className="group inline-flex h-11 shrink-0 items-center p-1.5">
+                  <span className={clsx("inline-flex shrink-0 rounded-full transition-[opacity,box-shadow] duration-500", i === active ? "shadow-[0_0_0_2px_var(--color-sun)]" : "opacity-65 group-hover:opacity-100")}>
+                    <Flag country={p.country} round size={28} />
+                  </span>
+                  {/* the name of the place on screen slides open next to its flag */}
+                  <span aria-hidden className={clsx("grid max-sm:hidden transition-[grid-template-columns,opacity] duration-700 ease-out-expo", i === active ? "grid-cols-[1fr] opacity-100" : "grid-cols-[0fr] opacity-0")}>
+                    <span className="overflow-hidden whitespace-nowrap text-[15px] font-medium"><span className="pl-2.5 pr-1">{p.country}</span></span>
+                  </span>
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </div>

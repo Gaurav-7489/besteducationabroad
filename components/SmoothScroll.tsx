@@ -53,7 +53,7 @@ function RouteScroll() {
         lenis.scrollTo(y, { immediate: true, force: true });
         if (Math.abs(lenis.scroll - y) > 2 && performance.now() - start < 2000) raf = requestAnimationFrame(restore);
       };
-      raf = requestAnimationFrame(restore);
+      restore(); // at once, so the page change already shows the right place
       return () => cancelAnimationFrame(raf);
     }
     lenis.scrollTo(0, { immediate: true, force: true });

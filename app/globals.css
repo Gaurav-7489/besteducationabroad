@@ -110,27 +110,27 @@ html[data-intro="done"] .preloader { display: none; }
    --------------------------------------------------------------------------- */
 /* Scoped to the animated elements only: toggling a variable on <html> itself
    would restyle every element on the page. */
-.rise, .word-mask > span, .hero-pop { --intro-wait: 0s; }
-html[data-intro-play] :is(.rise, .word-mask > span, .hero-pop) { --intro-wait: 1.3s; }
+.rise, .word-mask > span { --intro-wait: 0s; }
+html[data-intro-play] :is(.rise, .word-mask > span) { --intro-wait: 1.3s; }
 
-/* "backwards", not "both": an animation that keeps holding transform after it ends
-   makes the page the containing block for position: fixed, so popups opened
-   inside the page would be placed against the whole page instead of the screen. */
-.page-in { animation: page-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
-@keyframes page-in { from { opacity: 0; transform: translate3d(0, 16px, 0); } }
-
-/* Page changes outside the menu (see PageTransition). The old page sinks back,
-   the new one rises over it, and a shared photo travels between the two. */
-html[data-morph] .page-in { animation: none; }
-html[data-morph] header.sticky { view-transition-name: site-header; }
-html[data-morph]::view-transition-group(*) { animation-duration: 0.55s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
-html[data-morph]::view-transition-old(root) { animation: page-sink 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
-html[data-morph]::view-transition-new(root) { animation: page-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+/* Page changes (see PageTransition). The old page stays put, fully visible, and
+   the new one fades in over it: no empty frame. A shared photo travels between the two. */
+html[data-morph] [data-site-header] { view-transition-name: site-header; }
+html[data-morph]::view-transition-group(*) { animation-duration: 0.5s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+html[data-morph]::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+html[data-morph]::view-transition-new(root) { animation: page-fade 0.5s cubic-bezier(0.4, 0, 0.2, 1) both; mix-blend-mode: normal; }
 html[data-morph]::view-transition-group(page-photo) { z-index: 1; overflow: hidden; border-radius: 26px; }
 html[data-morph]::view-transition-old(page-photo), html[data-morph]::view-transition-new(page-photo) { width: 100%; height: 100%; object-fit: cover; }
 html[data-morph]::view-transition-group(site-header) { z-index: 2; }
-@keyframes page-sink { to { opacity: 0; transform: scale(0.955); } }
-@keyframes page-rise { from { opacity: 0; transform: translate3d(0, 9vh, 0); } }
+@keyframes page-fade { from { opacity: 0; } }
+
+/* "backwards", not "both": an animation that keeps holding transform after it ends
+   makes the page the containing block for position: fixed. Only for browsers that
+   cannot draw the page change above; elsewhere it would fade the page twice. */
+@supports not (view-transition-name: none) {
+  .page-in { animation: page-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+}
+@keyframes page-in { from { opacity: 0.35; transform: translate3d(0, 10px, 0); } }
 
 .rise {
   animation: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -150,13 +150,6 @@ html[data-morph]::view-transition-group(site-header) { z-index: 2; }
 /* Destination photos behind the headline: cross-fade with a slow zoom */
 .hero-photo { opacity: 0; transform: scale(1.08); transition: opacity 1.2s ease, transform 0s 1.2s; }
 .hero-photo.is-on { opacity: 1; transform: none; transition: opacity 1.2s ease, transform 7s cubic-bezier(0.2, 0.6, 0.3, 1); }
-
-/* Hero panel: rises into place */
-.hero-pop {
-  animation: hero-pop 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: calc(var(--intro-wait) + var(--d, 0s));
-}
-@keyframes hero-pop { from { opacity: 0; transform: translate3d(0, 40px, 0) scale(0.96); } }
 
 /* Floating buttons step aside while the menu or a popup has the screen */
 [data-floating] { transition: opacity 0.25s ease, visibility 0.25s, translate 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
