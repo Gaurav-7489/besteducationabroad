@@ -59,7 +59,7 @@ export default function Hero() {
 
   return (
     <section ref={ref} className="relative bg-ink">
-      <div className="hero-pop relative isolate flex min-h-[calc(100svh-96px)] flex-col justify-end overflow-hidden bg-ink text-white">
+      <div className="hero-pop relative isolate flex min-h-svh flex-col justify-end overflow-hidden bg-ink text-white">
         {PLACES.slice(0, ready).map((p, i) => (
           <div key={p.slug} aria-hidden className={clsx("hero-photo absolute inset-0 -z-10", i === active && "is-on")}>
             <Image src={`/images/destinations/${p.slug}.webp`} alt="" fill sizes="100vw" priority={!i} fetchPriority={i ? undefined : "high"} loading={i ? "eager" : undefined} className="object-cover" style={{ objectPosition: p.at }} />
