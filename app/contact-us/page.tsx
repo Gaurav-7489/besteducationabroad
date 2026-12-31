@@ -14,7 +14,10 @@ export const metadata: Metadata = {
   description: "Contact Best Education Abroad in Gurugram. Call, WhatsApp or email for free counselling and university enquiries.",
 };
 
-// Each card uses the colour people already associate with that action.
+// Call, WhatsApp and Email step down through BEA's golden yellow. The map card keeps its own look.
+const gold = "text-[#211e17] ring-1 ring-[#806321]/15 shadow-[0_18px_40px_-26px_rgba(128,99,33,0.45)] hover:shadow-[0_28px_50px_-26px_rgba(128,99,33,0.55)]";
+const goldBadge = "bg-white text-[#806321]";
+const goldMark = "text-[#806321]";
 const cards = [
   {
     Icon: Phone,
@@ -22,9 +25,10 @@ const cards = [
     value: contact.phoneDisplay,
     action: "Tap to call",
     href: contact.phoneHref,
-    card: "bg-[#1a73e8] text-white",
-    badge: "bg-white text-[#1a73e8]",
-    sub: "text-white/75",
+    card: `bg-[#f5df98] ${gold}`,
+    badge: goldBadge,
+    mark: goldMark,
+    sub: "text-[#72613e]", // a touch darker than the other two, to stay readable on the deepest gold
   },
   {
     Icon: WhatsappIcon,
@@ -32,9 +36,10 @@ const cards = [
     value: "Chat with a counsellor",
     action: "Open chat",
     href: whatsappHello(),
-    card: "bg-[#25D366] text-white",
-    badge: "bg-white text-[#25D366]",
-    sub: "text-white/85",
+    card: `bg-[#f8e9b9] ${gold}`,
+    badge: goldBadge,
+    mark: goldMark,
+    sub: "text-[#756440]",
   },
   {
     Icon: Mail,
@@ -42,9 +47,10 @@ const cards = [
     value: contact.email,
     action: "Send an email",
     href: `mailto:${contact.email}`,
-    card: "bg-[#ea4335] text-white",
-    badge: "bg-white text-[#ea4335]",
-    sub: "text-white/80",
+    card: `bg-[#fcf3d9] ${gold}`,
+    badge: goldBadge,
+    mark: goldMark,
+    sub: "text-[#756440]",
   },
   {
     Icon: MapPin,
@@ -52,8 +58,9 @@ const cards = [
     value: contact.address,
     action: "Open in Maps",
     href: maps.open,
-    card: "map-card text-ink ring-1 ring-line",
+    card: "map-card text-ink ring-1 ring-line shadow-[0_18px_40px_-24px_rgba(13,13,15,0.45)] hover:shadow-[0_28px_50px_-24px_rgba(13,13,15,0.55)]",
     badge: "bg-[#ea4335] text-white",
+    mark: "",
     sub: "text-muted",
   },
 ];
@@ -65,16 +72,16 @@ export default function ContactUs() {
 
       <section className="container-x py-16">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1.35fr_1fr]">
-          {cards.map(({ Icon, label, value, href, action, card, badge, sub }) => (
+          {cards.map(({ Icon, label, value, href, action, card, badge, mark, sub }) => (
             <Reveal key={label}>
               <a
                 href={href}
                 target={href.startsWith("http") ? "_blank" : undefined}
                 rel="noreferrer"
-                className={`group relative flex h-full min-h-48 flex-col justify-between gap-8 overflow-hidden rounded-[28px] p-6 shadow-[0_18px_40px_-24px_rgba(13,13,15,0.45)] transition-all duration-500 ease-out-expo hover:-translate-y-1.5 hover:shadow-[0_28px_50px_-24px_rgba(13,13,15,0.55)] ${card}`}
+                className={`group relative flex h-full min-h-48 flex-col justify-between gap-8 overflow-hidden rounded-[28px] p-6 transition-all duration-500 ease-out-expo hover:-translate-y-1.5 ${card}`}
               >
                 {/* oversized icon watermark */}
-                <Icon className="pointer-events-none absolute -bottom-6 -right-6 size-36 opacity-15 transition-transform duration-700 ease-out-expo group-hover:-rotate-6 group-hover:scale-110" />
+                <Icon className={`pointer-events-none absolute -bottom-6 -right-6 size-36 opacity-15 transition-transform duration-700 ease-out-expo group-hover:-rotate-6 group-hover:scale-110 ${mark}`} />
                 <span className="flex items-center justify-between">
                   <span className={`inline-flex size-14 items-center justify-center rounded-2xl shadow-md ${badge}`}>
                     <Icon className="size-7" />
