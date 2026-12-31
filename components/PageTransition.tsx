@@ -1,13 +1,12 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { play } from "@/lib/sound";
-import { findOut, forUniversities, nav } from "@/lib/site";
+import { findOut, forUniversities, nav } from "@/lib/nav";
 
 const COVER_MS = 340; // time until the screen is fully covered (fast, but eased)
-const sweep = [0.65, 0, 0.35, 1] as const;
+const UNCOVER_MS = 520;
 const MIN_SHOW_MS = 750; // keep the label on screen long enough to read
 
 /** The menu pages. Only these get the full-screen change. */
@@ -32,10 +31,15 @@ const name = (el: HTMLElement | null | undefined, value: string) => {
 export default function PageTransition() {
   const router = useRouter();
   const pathname = usePathname();
-  const [cover, setCover] = useState<{ id: number; title: string } | null>(null);
+  const [cover, setCover] = useState<{ id: number; title: string; leaving?: boolean } | null>(null);
   const pending = useRef<{ id: number; href: string } | null>(null);
   const startedAt = useRef(0);
   const arrived = useRef<(() => void) | null>(null);
+
+  const uncover = useCallback((id: number) => {
+    setCover((c) => (c?.id === id ? { ...c, leaving: true } : c));
+    setTimeout(() => setCover((c) => (c?.id === id ? null : c)), UNCOVER_MS);
+  }, []);
 
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
@@ -65,6 +69,9 @@ export default function PageTransition() {
           name(photo, "");
           if (!ok) return change.skipTransition();
           next = document.querySelector<HTMLElement>("main [data-photo-main]");
+          // The picture from the link is already loaded, so the new page shows it until the larger one arrives.
+          const small = photo?.querySelector("img")?.currentSrc;
+          if (next && small) next.style.background = `center / cover url("${small}")`;
           name(next, PHOTO);
         });
         change.ready.catch(() => {});
@@ -86,13 +93,14 @@ export default function PageTransition() {
       setTimeout(() => pending.current?.id === id && router.push(pending.current.href, { scroll: false }), COVER_MS);
       // Never leave the screen covered if navigation stalls.
       setTimeout(() => {
-        if (pending.current?.id === id) pending.current = null;
-        setCover((c) => (c?.id === id ? null : c));
+        if (pending.current?.id !== id) return;
+        pending.current = null;
+        uncover(id);
       }, 4000);
     };
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);
-  }, [router]);
+  }, [router, uncover]);
 
   useEffect(() => {
     // The new page is in place. A task later its scroll position is set too, and the browser can take its picture.
@@ -101,62 +109,21 @@ export default function PageTransition() {
     const { id } = pending.current;
     pending.current = null;
     const wait = Math.max(40, MIN_SHOW_MS - (performance.now() - startedAt.current));
-    const t = setTimeout(() => setCover((c) => (c?.id === id ? null : c)), wait);
+    const t = setTimeout(() => uncover(id), wait);
     return () => clearTimeout(t);
-  }, [pathname]);
+  }, [pathname, uncover]);
 
+  if (!cover) return null;
   return (
-    <AnimatePresence>
-      {cover && (
-        <motion.div key={cover.id} role="status" aria-live="polite" className="pointer-events-auto fixed inset-0 z-[100]" exit={{ opacity: 1, transition: { duration: 0.5 } }}>
-          {/* leading colour */}
-          {/* Solid panels wipe with scaleY (GPU-composited) rather than clip-path, which repaints the full screen every frame. */}
-          <motion.div
-            className="absolute inset-0 bg-sun will-change-transform"
-            initial={{ scaleY: 0, originY: 0 }}
-            animate={{ scaleY: 1, originY: 0, transition: { duration: 0.3, ease: sweep } }}
-            exit={{ scaleY: 0, originY: 1, transition: { scaleY: { duration: 0.4, ease: sweep, delay: 0.05 }, originY: { duration: 0 } } }}
-          />
-          {/* the "hand": follows the colour down, then leads the reveal */}
-          <motion.div
-            className="absolute inset-0 bg-ink will-change-transform"
-            initial={{ scaleY: 0, originY: 0 }}
-            animate={{ scaleY: 1, originY: 0, transition: { duration: 0.3, ease: sweep, delay: 0.04 } }}
-            exit={{ scaleY: 0, originY: 1, transition: { scaleY: { duration: 0.4, ease: sweep }, originY: { duration: 0 } } }}
-          />
-          {/* what is loading: swept in and out by the same wipe */}
-          <motion.div
-            className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center"
-            initial={{ clipPath: "inset(0 0 100% 0)" }}
-            animate={{ clipPath: "inset(0 0 0% 0)", transition: { duration: 0.3, ease: sweep, delay: 0.04 } }}
-            exit={{ clipPath: "inset(100% 0 0 0)", transition: { duration: 0.4, ease: sweep } }}
-          >
-            <motion.span
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0, transition: { delay: 0.18, duration: 0.3 } }}
-              className="text-xs font-medium uppercase tracking-[0.2em] text-white/55"
-            >
-              Loading
-            </motion.span>
-            <span className="mt-3 overflow-hidden pb-1">
-              <motion.span
-                initial={{ y: "105%" }}
-                animate={{ y: "0%", transition: { delay: 0.2, duration: 0.45, ease: [0.16, 1, 0.3, 1] } }}
-                className="block max-w-4xl font-display text-4xl font-bold leading-tight text-sun sm:text-6xl"
-              >
-                {cover.title}
-              </motion.span>
-            </span>
-            <span className="mt-6 h-0.5 w-40 overflow-hidden rounded-full bg-white/15">
-              <motion.span
-                className="block h-full origin-left bg-sun"
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: 1, transition: { duration: MIN_SHOW_MS / 1000, ease: "easeInOut" } }}
-              />
-            </span>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <div key={cover.id} role="status" aria-live="polite" className={`page-cover ${cover.leaving ? "is-leaving" : ""}`}>
+      <div className="page-cover__panel bg-sun" />
+      <div className="page-cover__panel flex flex-col items-center justify-center bg-ink px-6 text-center">
+        <span className="text-xs font-medium uppercase tracking-[0.2em] text-white/55">Loading</span>
+        <span className="mt-3 block max-w-4xl font-display text-4xl font-bold leading-tight text-sun sm:text-6xl">{cover.title}</span>
+        <span className="mt-6 h-0.5 w-40 overflow-hidden rounded-full bg-white/15">
+          <span className="page-cover__bar block h-full origin-left bg-sun" />
+        </span>
+      </div>
+    </div>
   );
 }

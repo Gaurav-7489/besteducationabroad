@@ -33,7 +33,7 @@ export default function ForStudents() {
         <Button href="/destination" variant="outline" size="lg">Explore destinations</Button>
       </PageHero>
 
-      <VideoBand src="/videos/students-walking.mp4" poster="/videos/students-walking-poster.jpg" label="International students on a university campus" tall className="pt-16 md:pt-24" />
+      <VideoBand src="/videos/students-walking.mp4" poster="/videos/students-walking-poster.webp" label="International students on a university campus" tall className="pt-16 md:pt-24" />
 
       <section className="container-x pt-16 md:pt-24">
         <div className="grid gap-10 rounded-[36px] bg-white p-8 ring-1 ring-line sm:p-12 lg:grid-cols-12">

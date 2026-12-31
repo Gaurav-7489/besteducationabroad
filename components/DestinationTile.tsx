@@ -11,7 +11,7 @@ export default function DestinationTile({ d, big, className, id }: { d: Destinat
   return (
     <Link id={id} href={`/destination/${d.slug}`} data-country={d.slug} className={clsx("group relative block overflow-hidden rounded-[24px] bg-ink", className)}>
       <span data-photo className="absolute inset-0 overflow-hidden">
-        <Image src={d.image} alt="" fill className="object-cover transition-transform duration-[900ms] ease-out-expo group-hover:scale-105" />
+        <Image src={d.image} alt="" fill sizes={big ? "(min-width:768px) 620px, 62vw" : "300px"} className="object-cover transition-transform duration-[900ms] ease-out-expo group-hover:scale-105" />
       </span>
       <span className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/20 to-transparent" />
       <Flag country={d.country} round size={big ? 38 : 30} className="absolute left-4 top-4 ring-2 ring-white" />

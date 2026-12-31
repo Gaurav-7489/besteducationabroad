@@ -5,7 +5,7 @@ import Flag from "@/components/Flag";
 import { Button } from "@/components/ui/Button";
 import { FinlandTile, RegionTiles } from "@/components/sections/DestinationsStrip";
 import { RegionUniversities } from "@/components/sections/Universities";
-import DestinationStack from "./DestinationStack";
+import EuropeCards from "./EuropeCards";
 import ConsultationCTA, { TrustedBy } from "@/components/sections/ConsultationCTA";
 import VideoBand from "@/components/VideoBand";
 import { destinations, type Region } from "@/lib/site";
@@ -51,11 +51,11 @@ export default function Destination() {
           </div>
         ))}
       </nav>
-      <section id="finland" className="container-x scroll-mt-24 pb-14 pt-14 md:pb-20 md:pt-20"><FinlandTile /></section>
+      <section id="finland" className="container-x pb-14 pt-14 md:pb-20 md:pt-20"><FinlandTile /></section>
       <RegionUniversities region="Finland" />
-      <VideoBand src="/videos/student-university.mp4" poster="/videos/student-university-poster.jpg" label="A student studying at a university library" tall className="pt-14 md:pt-20" />
+      <VideoBand src="/videos/student-university.mp4" poster="/videos/student-university-poster.webp" label="A student studying at a university library" tall className="pt-14 md:pt-20" />
       <h2 className="container-x pt-14 text-4xl font-bold sm:text-6xl md:pt-20">Europe</h2>
-      <DestinationStack />
+      <EuropeCards />
       <section className="container-x pb-16 md:pb-24">
         <h2 className="mb-7 text-4xl font-bold sm:text-6xl">Beyond Europe</h2>
         <RegionTiles region="World" ids />

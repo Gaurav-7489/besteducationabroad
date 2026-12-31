@@ -2,23 +2,30 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Search } from "lucide-react";
 import { useMemo, useState } from "react";
-import { posts } from "@/lib/site";
+import type { Post } from "@/lib/site";
 import BlogCard from "@/components/BlogCard";
+import { MoreButton } from "@/components/ui/ShowMore";
 
 const TAGS = ["lapland university of applied sciences", "post study work finland"];
 
-export default function BlogIndex() {
-  const [q, setQ] = useState("");
-  const list = useMemo(() => posts.filter((p) => (p.title + p.excerpt).toLowerCase().includes(q.toLowerCase())), [q]);
+const STEP = 6;
+
+export default function BlogIndex({ posts }: { posts: Post[] }) {
+  const [q, setSearch] = useState("");
+  const [shown, setShown] = useState(STEP);
+  const setQ = (next: string) => {
+    setSearch(next);
+    setShown(STEP);
+  };
+  const list = useMemo(() => posts.filter((p) => (p.title + p.excerpt).toLowerCase().includes(q.toLowerCase())), [q, posts]);
   const [featured, ...rest] = posts;
+  const cards = q ? list : rest;
 
   return (
     <section className="container-x py-16">
       {!q && (
-        <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}>
           <Link href={`/blogs/${featured.slug}`} className="group grid overflow-hidden rounded-[36px] bg-ink text-paper md:grid-cols-2">
             <div data-photo className="relative min-h-72 overflow-hidden">
               <Image src={featured.image} alt="" fill priority sizes="(min-width:768px) 50vw, 100vw" className="object-cover transition duration-[1.2s] ease-out-expo group-hover:scale-105" />
@@ -34,7 +41,6 @@ export default function BlogIndex() {
               </span>
             </div>
           </Link>
-        </motion.div>
       )}
 
       <div className="mt-14 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
@@ -70,15 +76,13 @@ export default function BlogIndex() {
         </p>
       )}
 
-      <motion.div layout className="mt-8 gap-6 sm:columns-2 lg:columns-3">
-        <AnimatePresence mode="popLayout">
-          {(q ? list : rest).map((p, i) => (
-            <motion.div key={p.slug} className="mb-12 break-inside-avoid" layout initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.95 }} transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}>
-              <BlogCard post={p} aspect={["aspect-[4/5]", "aspect-[4/3]", "aspect-square", "aspect-[3/4]", "aspect-[16/10]"][i % 5]} />
-            </motion.div>
-          ))}
-        </AnimatePresence>
-      </motion.div>
+      {/* Rows, not columns: columns would reshuffle every card when more are added. */}
+      <ul className="mt-8 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        {cards.slice(0, shown).map((p) => (
+          <li key={p.slug}><BlogCard post={p} /></li>
+        ))}
+      </ul>
+      <MoreButton left={cards.length - shown} step={STEP} onClick={() => setShown(shown + STEP)} />
     </section>
   );
 }

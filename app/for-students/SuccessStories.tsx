@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "motion/react";
 import Link from "next/link";
 import { ArrowUpRight, BadgeCheck, Check, Quote } from "lucide-react";
 import { ExpandPanel, useExpand } from "@/components/ExpandPanel";
@@ -13,27 +12,17 @@ const initials = (n: string) => n.split(" ").map((w) => w[0]).slice(0, 2).join("
 type Story = (typeof successStories)[number] & { quote?: string; quoteBy?: string };
 
 /** One success story: tap/click to expand it into a 70% side panel. */
-function StoryCard({ st, i }: { st: Story; i: number }) {
+function StoryCard({ st }: { st: Story }) {
   const { open, ref, close, trigger } = useExpand();
-  const ease = [0.16, 1, 0.3, 1] as const;
 
   return (
-    <motion.li
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.5, delay: (i % 3) * 0.06 }}
-      className={st.quote ? "sm:col-span-2 lg:col-span-1 lg:row-span-2" : ""}
-    >
+    <li data-reveal="" className={st.quote ? "sm:col-span-2 lg:col-span-1 lg:row-span-2" : ""}>
       <div ref={ref as React.RefObject<HTMLDivElement>} className="h-full cursor-pointer" aria-label={`Read ${st.name}'s story`} {...trigger}>
-        {!open ? (
-          <motion.div
-            transition={{ duration: 0.6, ease }}
-            whileHover={{ y: -4 }}
+          <div
             className={
               st.quote
-                ? "flex h-full flex-col justify-between gap-6 rounded-[28px] bg-[#003580] p-6 text-white"
-                : "flex h-full items-center gap-4 rounded-[24px] bg-white p-5 ring-1 ring-line"
+                ? "transition-transform duration-300 hover:-translate-y-1 flex h-full flex-col justify-between gap-6 rounded-[28px] bg-[#003580] p-6 text-white"
+                : "transition-transform duration-300 hover:-translate-y-1 flex h-full items-center gap-4 rounded-[24px] bg-white p-5 ring-1 ring-line"
             }
           >
             {st.quote ? (
@@ -72,10 +61,7 @@ function StoryCard({ st, i }: { st: Story; i: number }) {
                 <ArrowUpRight className="size-5 shrink-0 text-muted" />
               </>
             )}
-          </motion.div>
-        ) : (
-          <div className={st.quote ? "h-full min-h-64 rounded-[28px] bg-paper-2" : "h-[88px] rounded-[24px] bg-paper-2"} />
-        )}
+          </div>
       </div>
 
       <ExpandPanel
@@ -114,7 +100,7 @@ function StoryCard({ st, i }: { st: Story; i: number }) {
           Start your journey <ArrowUpRight className="size-4" />
         </Link>
       </ExpandPanel>
-    </motion.li>
+    </li>
   );
 }
 
@@ -140,8 +126,8 @@ export default function SuccessStories() {
       </div>
 
       <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {successStories.map((st, i) => (
-          <StoryCard key={st.name} st={st} i={i} />
+        {successStories.map((st) => (
+          <StoryCard key={st.name} st={st} />
         ))}
       </ul>
     </section>

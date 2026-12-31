@@ -8,6 +8,7 @@ import { destinations, type Region } from "@/lib/site";
 import { whatsappUrl } from "@/lib/smartconnect/whatsapp";
 import { WhatsappIcon } from "../icons";
 import { Button } from "../ui/Button";
+import { MoreButton } from "../ui/ShowMore";
 import DestinationTile from "../DestinationTile";
 import UniversityCard from "./UniversityCard";
 
@@ -18,7 +19,7 @@ const regions: { region: Region; label: string }[] = [
   { region: "Europe", label: "Rest of Europe" },
   { region: "World", label: "Beyond Europe" },
 ];
-const SHOWN = 18;
+const STEP = 9;
 
 function Cards({ list, subject, eager }: { list: Match[]; subject: string; eager?: boolean }) {
   return (
@@ -40,7 +41,7 @@ export default function SmartSearch() {
   const typed = useDeferredValue(query);
   const { kind, matches, related, programmes, subject, country } = useMemo(() => search(typed), [typed]);
   const [region, setRegion] = useState<Region>();
-  const [all, setAll] = useState(false);
+  const [count, setCount] = useState(STEP);
   const place = destinations.find((d) => d.country === country);
   const has = regions.filter((r) => matches.some((m) => m.university.region === r.region));
   const chosen = has.length > 1 && has.some((r) => r.region === region) ? region : undefined;
@@ -56,7 +57,7 @@ export default function SmartSearch() {
     setQuery(q);
     setActive(-1);
     setRegion(undefined);
-    setAll(false);
+    setCount(STEP);
     // Keeps the search in the address, so Back and shared links return to it.
     history.replaceState(history.state, "", q.trim() ? `?q=${encodeURIComponent(q.trim())}` : location.pathname);
   };
@@ -136,7 +137,7 @@ export default function SmartSearch() {
         {has.length > 1 && (
           <div role="group" aria-label="Region" className="mt-5 flex flex-wrap gap-2">
             {[{ region: undefined, label: "All" }, ...has].map((r) => (
-              <button key={r.label} type="button" aria-pressed={chosen === r.region} onClick={() => setRegion(r.region)} className={clsx("h-11 rounded-full px-4 text-[15px] font-medium transition-colors", chosen === r.region ? "bg-ink text-paper" : "bg-white ring-1 ring-inset ring-line hover:bg-paper-2")}>
+              <button key={r.label} type="button" aria-pressed={chosen === r.region} onClick={() => { setRegion(r.region); setCount(STEP); }} className={clsx("h-11 rounded-full px-4 text-[15px] font-medium transition-colors", chosen === r.region ? "bg-ink text-paper" : "bg-white ring-1 ring-inset ring-line hover:bg-paper-2")}>
                 {r.label} <span className="opacity-60">{r.region ? matches.filter((m) => m.university.region === r.region).length : matches.length}</span>
               </button>
             ))}
@@ -144,10 +145,8 @@ export default function SmartSearch() {
         )}
 
         {place && (kind === "nothing" || !subject) && <DestinationTile d={place} big className="mt-6 h-56 sm:h-72" />}
-        {inPlace.length > 0 && <Cards list={all ? inPlace : inPlace.slice(0, SHOWN)} subject={subject} eager />}
-        {!all && inPlace.length > SHOWN && (
-          <button type="button" onClick={() => setAll(true)} className="mt-8 inline-flex h-12 items-center rounded-full bg-ink px-6 font-medium text-paper hover:bg-sun hover:text-ink">Show all {inPlace.length}</button>
-        )}
+        {inPlace.length > 0 && <Cards list={inPlace.slice(0, count)} subject={subject} eager />}
+        <MoreButton left={inPlace.length - count} step={STEP} onClick={() => setCount(count + STEP)} />
         {programmes.length > 0 && (
           <div className="mt-14 rounded-[26px] bg-sun p-6 sm:p-9">
             <h3 className="text-2xl font-bold">Also through BEA</h3>

@@ -14,7 +14,7 @@ export function FinlandTile() {
   return (
     <Link href="/destination/finland" data-country="finland" className="group relative block min-h-[340px] overflow-hidden rounded-[28px] bg-[#003580] text-white md:min-h-[420px] md:rounded-[36px]">
       <span data-photo className="absolute inset-0 overflow-hidden md:left-[36%]">
-        <Image src={finland.image} alt="" fill className="object-cover transition-transform duration-[900ms] ease-out-expo group-hover:scale-[1.03]" />
+        <Image src={finland.image} alt="" fill sizes="(min-width:768px) 800px, 100vw" className="object-cover transition-transform duration-[900ms] ease-out-expo group-hover:scale-[1.03]" />
       </span>
       <span className="absolute inset-0 bg-gradient-to-t from-[#003580] via-[#003580]/60 to-transparent md:bg-gradient-to-r md:from-[36%] md:via-[#003580]/40 md:via-[62%]" />
       <span className="relative flex min-h-[inherit] flex-col justify-end p-6 md:max-w-[52%] md:justify-center md:p-14">
@@ -36,7 +36,7 @@ export function RegionTiles({ region, ids }: { region: Exclude<Region, "Finland"
   return (
     <ul className="-mx-5 flex snap-x scroll-px-5 gap-3 overflow-x-auto px-5 [scrollbar-width:none] md:mx-0 md:grid md:auto-rows-[190px] md:grid-cols-4 md:px-0 [&::-webkit-scrollbar]:hidden">
       {list.map((d, i) => (
-        <li key={d.slug} id={ids ? d.slug : undefined} className={`w-[62vw] shrink-0 snap-start scroll-mt-28 sm:w-[260px] md:w-auto ${i ? "" : first}`}>
+        <li key={d.slug} id={ids ? d.slug : undefined} className={`w-[62vw] shrink-0 snap-start sm:w-[260px] md:w-auto ${i ? "" : first}`}>
           <DestinationTile d={d} big={!i} className="h-[210px] md:h-full" />
         </li>
       ))}

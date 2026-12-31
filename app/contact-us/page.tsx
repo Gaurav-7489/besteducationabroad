@@ -3,10 +3,10 @@ import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { contact, maps } from "@/lib/site";
 import { whatsappHello } from "@/lib/smartconnect/whatsapp";
 import PageHero from "@/components/sections/PageHero";
-import EnquiryForm from "@/components/forms/EnquiryForm";
-import { Socials } from "@/components/Header";
+import LazyEnquiryForm from "@/components/forms/LazyEnquiryForm";
+import { Socials } from "@/components/Socials";
 import { WhatsappIcon } from "@/components/icons";
-import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
+import { Reveal } from "@/components/ui/Reveal";
 import Team from "./Team";
 
 export const metadata: Metadata = {
@@ -64,9 +64,9 @@ export default function ContactUs() {
       <PageHero eyebrow="Contact us" title="Book a Career Strategy Consultation" intro="Admission open for 2026 & 2027 intakes. Students, parents and universities can reach us by phone, WhatsApp or email." />
 
       <section className="container-x py-16">
-        <Stagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1.35fr_1fr]">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1.35fr_1fr]">
           {cards.map(({ Icon, label, value, href, action, card, badge, sub }) => (
-            <StaggerItem key={label}>
+            <Reveal key={label}>
               <a
                 href={href}
                 target={href.startsWith("http") ? "_blank" : undefined}
@@ -89,9 +89,9 @@ export default function ContactUs() {
                   </span>
                 </span>
               </a>
-            </StaggerItem>
+            </Reveal>
           ))}
-        </Stagger>
+        </div>
       </section>
 
       <Team />
@@ -100,7 +100,7 @@ export default function ContactUs() {
         <Reveal className="rounded-[36px] bg-white p-7 ring-1 ring-line sm:p-12 lg:col-span-3">
           <h2 className="text-3xl font-bold sm:text-4xl">Contact us</h2>
           <p className="mb-8 mt-2 text-muted">Admissions to universities are <span className="font-bold text-leaf">OPEN NOW</span>. Book your appointment.</p>
-          <EnquiryForm />
+          <LazyEnquiryForm />
         </Reveal>
         <Reveal delay={0.1} className="flex flex-col gap-6 lg:col-span-2">
           <div className="relative min-h-80 flex-1 overflow-hidden rounded-[36px] ring-1 ring-line">

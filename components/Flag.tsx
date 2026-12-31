@@ -42,13 +42,3 @@ export default function Flag({ country, round, className, size = 20 }: { country
     />
   );
 }
-
-export function FlagStack({ countries, size = 28 }: { countries: string[]; size?: number }) {
-  return (
-    <span className="inline-flex -space-x-2">
-      {countries.map((c) => (
-        <Flag key={c} country={c} round size={size} className="ring-2 ring-paper" />
-      ))}
-    </span>
-  );
-}

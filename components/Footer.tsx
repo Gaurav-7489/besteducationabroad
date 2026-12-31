@@ -1,13 +1,10 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "motion/react";
 import { Star } from "lucide-react";
-import { contact, findOut, forUniversities, maps, nav } from "@/lib/site";
+import { contact, findOut, forUniversities, maps, nav } from "@/lib/nav";
 import { whatsappHello } from "@/lib/smartconnect/whatsapp";
 import UpdatesForm from "./forms/UpdatesForm";
-import { Socials } from "./Header";
+import { Socials } from "./Socials";
 import { EnquiryButton } from "./smartconnect/EnquiryButton";
 import { Button } from "./ui/Button";
 
@@ -34,7 +31,7 @@ export default function Footer() {
           <div className="xl:col-span-4">
             <div className="flex items-center gap-3">
               <span className="relative block size-14 overflow-hidden rounded-full">
-                <Image src="/images/logo-sm.png" alt="Best Education Abroad logo" fill unoptimized className="object-cover" />
+                <Image src="/images/logo.webp" alt="Best Education Abroad logo" fill unoptimized className="object-cover" />
               </span>
               <span className="font-display text-lg font-bold">Best Education Abroad</span>
             </div>
@@ -74,9 +71,7 @@ export default function Footer() {
             <div className="mt-6 inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-white/5 px-4 py-2 text-sm ring-1 ring-white/10">
               <span className="flex">
                 {Array.from({ length: 5 }).map((_, i) => (
-                  <motion.span key={i} initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: i * 0.08, type: "spring", stiffness: 300 }}>
-                    <Star className="size-4 fill-sun text-sun" />
-                  </motion.span>
+                  <Star key={i} className="size-4 fill-sun text-sun" />
                 ))}
               </span>
               Student reviews: 5 stars

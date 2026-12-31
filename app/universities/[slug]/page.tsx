@@ -61,7 +61,7 @@ export default async function UniversityPage({ params }: Props) {
         </div>
       </header>
 
-      <section id="courses" className="container-x mt-14 scroll-mt-28 md:mt-20">
+      <section id="courses" className="container-x mt-14 md:mt-20">
         <h2 className="text-3xl font-bold sm:text-5xl">Courses</h2>
         <CourseSelect name={u.name} courses={u.courses} />
         {u.fromGuide && <p className="mt-4 text-sm leading-relaxed text-muted">From BEA&apos;s 2026–27 fee guide. Fees and dates change, so check with BEA before you apply.</p>}

@@ -11,7 +11,7 @@ export default function UniversityCard({ u, courses = [], find, dark, priority }
     <Link href={`/universities/${u.slug}${find ? `?find=${encodeURIComponent(find)}` : ""}`} className="group block">
       {/* data-photo: this picture travels to the university's own page (see PageTransition) */}
       <span data-photo className="relative block aspect-[4/3] overflow-hidden rounded-[22px] bg-paper-2">
-        <Image src={u.photo.src} alt="" fill priority={priority} className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105" />
+        <Image src={u.photo.src} alt="" fill priority={priority} sizes="(min-width:1024px) 400px, (min-width:640px) 50vw, 45vw" className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105" />
         <span className="absolute left-3 top-3 flex flex-wrap gap-1.5">
           {u.recommended && <span className="inline-flex items-center gap-1 rounded-full bg-sun px-2.5 py-1 text-xs font-semibold text-ink"><BadgeCheck className="size-3.5" /> Recommended</span>}
           {u.openFor && <span className="rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-ink">{u.openFor} intake open</span>}

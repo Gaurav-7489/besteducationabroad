@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, ArrowUp, Mic, MessageCircle, Square, Volume2, VolumeX, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import clsx from "clsx";
@@ -267,46 +266,33 @@ export default function Assistant() {
   return (
     <>
       {/* launcher */}
-      <AnimatePresence>
         {!open && (
-          <motion.button
+          <button
             type="button"
             onClick={() => setOpen(true)}
-            initial={{ opacity: 0, y: 20, scale: 0.9 }}
-            animate={{ opacity: 1, y: 0, scale: 1, transition: { delay: 1.2 } }}
-            exit={{ opacity: 0, y: 20, scale: 0.9 }}
-            whileHover={{ y: -3 }}
-            whileTap={{ scale: 0.94 }}
             aria-label="Open the BEA assistant"
             data-floating
-            className="group fixed bottom-4 left-4 z-40 inline-flex h-12 items-center rounded-full bg-ink p-1 md:bottom-5 md:left-5 md:h-14 md:p-2 text-paper shadow-[0_14px_34px_-12px_rgba(13,13,15,0.6)]"
+            className="rise-in group fixed bottom-4 left-4 z-40 inline-flex h-12 items-center rounded-full bg-ink p-1 md:bottom-5 md:left-5 md:h-14 md:p-2 text-paper shadow-[0_14px_34px_-12px_rgba(13,13,15,0.6)]"
           >
             <span className="relative inline-flex size-10 items-center justify-center rounded-full bg-sun text-ink">
               <MessageCircle className="size-5" />
               <span className="absolute -right-0.5 -top-0.5 size-3 rounded-full bg-leaf ring-2 ring-ink" />
             </span>
             <span className="max-w-0 overflow-hidden whitespace-nowrap text-sm font-bold transition-all duration-500 ease-out-expo group-hover:ml-2.5 group-hover:mr-3 group-hover:max-w-24 group-focus-visible:ml-2.5 group-focus-visible:mr-3 group-focus-visible:max-w-24">Ask BEA</span>
-          </motion.button>
+          </button>
         )}
-      </AnimatePresence>
 
       {/* panel */}
-      <AnimatePresence>
         {open && (
-          <motion.section
+          <section
             role="dialog"
             aria-label="BEA assistant"
-            initial={{ opacity: 0, y: 30, scale: 0.94 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 30, scale: 0.94 }}
-            transition={{ type: "spring", stiffness: 320, damping: 30 }}
-            style={{ transformOrigin: "bottom left" }}
-            className="notranslate fixed inset-x-2 bottom-2 z-[85] flex h-[82dvh] flex-col overflow-hidden rounded-[28px] bg-paper shadow-[0_30px_80px_-20px_rgba(13,13,15,0.5)] ring-1 ring-line md:inset-x-auto md:bottom-5 md:left-5 md:h-[min(640px,80vh)] md:w-[400px]"
+            className="sheet-in notranslate fixed inset-x-2 bottom-2 z-[85] flex h-[82dvh] flex-col overflow-hidden rounded-[28px] bg-paper shadow-[0_30px_80px_-20px_rgba(13,13,15,0.5)] ring-1 ring-line md:inset-x-auto md:bottom-5 md:left-5 md:h-[min(640px,80vh)] md:w-[400px]"
             translate="no"
           >
             <header className="flex items-center gap-3 bg-ink px-4 py-3 text-paper">
               <span className="relative block size-10 overflow-hidden rounded-full ring-2 ring-sun/60">
-                <Image src="/images/logo-sm.png" alt="" fill unoptimized className="object-cover" />
+                <Image src="/images/logo.webp" alt="" fill unoptimized className="object-cover" />
               </span>
               <div className="min-w-0 flex-1">
                 <p className="font-bold leading-tight">BEA Assistant</p>
@@ -331,7 +317,7 @@ export default function Assistant() {
               </button>
             </header>
 
-            <div ref={scroller} data-lenis-prevent className="flex-1 space-y-3 overflow-y-auto overscroll-contain px-4 py-4 text-[15px] leading-relaxed">
+            <div ref={scroller} className="flex-1 space-y-3 overflow-y-auto overscroll-contain px-4 py-4 text-[15px] leading-relaxed">
               <div className="max-w-[88%] rounded-2xl rounded-tl-md bg-white px-4 py-3 ring-1 ring-line">
                 Hi! I&apos;m the BEA Assistant. Ask me about study destinations, universities, programmes or our services. You can also tap the mic and just talk.
               </div>
@@ -356,7 +342,7 @@ export default function Assistant() {
                     ) : (
                       <span className="inline-flex gap-1 py-1" aria-label="Thinking">
                         {[0, 1, 2].map((d) => (
-                          <motion.span key={d} className="size-2 rounded-full bg-ink/40" animate={{ y: [0, -4, 0] }} transition={{ repeat: Infinity, duration: 0.8, delay: d * 0.12 }} />
+                          <span key={d} className="size-2 animate-bounce rounded-full bg-ink/40" style={{ animationDelay: `${d * 0.12}s` }} />
                         ))}
                       </span>
                     )}
@@ -399,32 +385,29 @@ export default function Assistant() {
                   />
                 </label>
                 {micOk && (
-                  <motion.button
+                  <button
                     type="button"
                     onClick={toggleMic}
-                    whileTap={{ scale: 0.9 }}
                     aria-pressed={listening}
                     aria-label={listening ? "Stop listening" : "Speak your question"}
                     className={clsx("inline-flex size-12 shrink-0 items-center justify-center rounded-full transition-colors", listening ? "bg-leaf text-white" : "bg-paper-2 text-ink hover:bg-sun")}
                   >
                     {listening ? <Square className="size-4 fill-current" /> : <Mic className="size-5" />}
-                  </motion.button>
+                  </button>
                 )}
-                <motion.button
+                <button
                   type="submit"
-                  whileTap={{ scale: 0.9 }}
                   disabled={!input.trim() || busy}
                   aria-label="Send"
                   className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-ink text-paper transition-opacity disabled:opacity-40"
                 >
                   <ArrowUp className="size-5" />
-                </motion.button>
+                </button>
               </div>
               <p className="mt-2 px-1 text-[11px] text-muted">AI answers can be wrong. Confirm important details with a counsellor.</p>
             </form>
-          </motion.section>
+          </section>
         )}
-      </AnimatePresence>
     </>
   );
 }

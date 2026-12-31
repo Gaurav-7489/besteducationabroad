@@ -27,7 +27,7 @@ function currentLang() {
 function LangFlag({ flag, size = 28 }: { flag: string | null; size?: number }) {
   return flag ? (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={`/flags/round/${flag}.svg`} alt="" width={size} height={size} loading="lazy" decoding="async" className="shrink-0 rounded-full shadow-[0_0_0_1px_rgba(13,13,15,0.12)]" />
+    <img src={`/flags/round/${flag}.webp`} alt="" width={size} height={size} loading="lazy" decoding="async" className="shrink-0 rounded-full shadow-[0_0_0_1px_rgba(13,13,15,0.12)]" />
   ) : (
     <span className="inline-flex shrink-0 items-center justify-center rounded-full bg-paper-2 text-muted" style={{ width: size, height: size }}>
       <Globe2 className="size-4" />

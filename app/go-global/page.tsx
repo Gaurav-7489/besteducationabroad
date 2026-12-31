@@ -4,7 +4,7 @@ import { contact, universityServices } from "@/lib/site";
 import { whatsappHello } from "@/lib/smartconnect/whatsapp";
 import PageHero from "@/components/sections/PageHero";
 import { Button } from "@/components/ui/Button";
-import { Reveal, SplitHeading, Stagger, StaggerItem } from "@/components/ui/Reveal";
+import { Reveal, SplitHeading } from "@/components/ui/Reveal";
 import LogoMarquee from "@/components/sections/LogoMarquee";
 import EnquirySection from "@/components/sections/EnquirySection";
 
@@ -51,9 +51,9 @@ export default function GoGlobal() {
 
       <section className="container-x pb-16 md:pb-24">
         <SplitHeading text="What BEA brings to your institution" className="max-w-3xl text-4xl font-bold sm:text-5xl" />
-        <Stagger className="mt-12 grid gap-4 md:grid-cols-2 md:pb-16">
+        <div className="mt-12 grid gap-4 md:grid-cols-2 md:pb-16">
           {pillars.map(({ Icon, title, text }, i) => (
-            <StaggerItem key={title} className={i % 2 ? "md:translate-y-16" : ""}>
+            <Reveal key={title} className={i % 2 ? "md:translate-y-16" : ""}>
               <div className="group h-full rounded-[28px] bg-white p-8 ring-1 ring-line transition-all duration-500 ease-out-expo hover:-translate-y-1 hover:bg-ink hover:text-paper hover:shadow-2xl">
                 <div className="flex items-center justify-between">
                   <span className="inline-flex size-14 items-center justify-center rounded-2xl bg-sun text-ink">
@@ -63,9 +63,9 @@ export default function GoGlobal() {
                 <h3 className="mt-8 text-2xl font-bold">{title}</h3>
                 <p className="mt-3 leading-relaxed text-muted transition-colors group-hover:text-white/70">{text}</p>
               </div>
-            </StaggerItem>
+            </Reveal>
           ))}
-        </Stagger>
+        </div>
       </section>
 
       <section className="relative mx-3 overflow-hidden rounded-[36px] bg-ink py-16 md:py-24 text-paper">

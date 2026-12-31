@@ -7,6 +7,7 @@ import JsonLd from "@/components/JsonLd";
 import EnquirySection from "@/components/sections/EnquirySection";
 import { EnquiryButton } from "@/components/smartconnect/EnquiryButton";
 import { Button } from "@/components/ui/Button";
+import { ShowMore } from "@/components/ui/ShowMore";
 import UniversityCard from "@/components/universities/UniversityCard";
 import { search } from "@/lib/discovery/search";
 import { breadcrumbs, pageMeta } from "@/lib/discovery/seo";
@@ -49,7 +50,7 @@ export default async function Country(props: Props) {
       <header className="px-3 pt-3">
         <div className="mx-auto grid max-w-[1400px] overflow-hidden rounded-[32px] text-white md:rounded-[40px] lg:grid-cols-2" style={{ backgroundColor: countryColour[d.country] }}>
           <div data-photo-main className="relative aspect-[4/3] overflow-hidden lg:order-last lg:aspect-auto lg:min-h-[600px]">
-            <Image src={d.image} alt="" fill priority className="object-cover" />
+            <Image src={d.image} alt="" fill priority sizes="(min-width:1024px) 700px, 100vw" className="object-cover" />
           </div>
           <div className="flex flex-col justify-center p-6 pb-8 sm:p-12 lg:p-16">
             <Link href="/destination" className="inline-flex min-h-11 w-fit items-center gap-1.5 text-[15px] text-white/80 hover:text-white"><ArrowLeft className="size-4" /> All destinations</Link>
@@ -88,9 +89,9 @@ export default async function Country(props: Props) {
         {universities.length > 0 ? (
           <>
             <h2 className="text-3xl font-bold sm:text-5xl">{universities.length === 1 ? "University" : `${universities.length} universities`} in {d.country}</h2>
-            <ul className="mt-8 grid grid-cols-1 gap-x-5 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+            <ShowMore step={9} className="mt-8 grid grid-cols-1 gap-x-5 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
               {universities.map((u) => <li key={u.slug}><UniversityCard u={u} /></li>)}
-            </ul>
+            </ShowMore>
           </>
         ) : (
           <>

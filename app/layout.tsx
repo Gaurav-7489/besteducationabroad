@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Suspense } from "react";
 import "./globals.css";
-import SmoothScroll from "@/components/SmoothScroll";
+import RouteScroll from "@/components/RouteScroll";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingActions from "@/components/FloatingActions";
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   title: { default: "Best Education Abroad | Study in Finland & Europe | India Market Development", template: "%s | Best Education Abroad" },
   description:
     "Best Education Abroad (BEA) gives students trusted, personalised guidance to study in Finland, across Europe, and in Japan, the USA, Canada and beyond, and helps universities build their presence in India.",
-  icons: { icon: "/images/logo-sm.png" },
+  icons: { icon: "/icon.png", apple: "/apple-icon.png" },
   openGraph: { siteName: "Best Education Abroad", type: "website", locale: "en_IN" },
 };
 
@@ -44,27 +44,26 @@ const WORDMARK = "Best Education Abroad";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={inter.variable} suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" className={inter.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: translateGuard + introScript }} />
         <noscript>
           <style>{`.preloader{display:none}`}</style>
         </noscript>
-        <link rel="preconnect" href="https://i.ytimg.com" />
       </head>
       <body className="min-h-dvh">
         {/* Intro (pure CSS): the logo and name settle in, then the whole sheet lifts away.
             One sliding layer and four small ones, so phones keep up while the page loads. */}
         <div className="preloader" aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/logo-sm.png" alt="" className="preloader__logo" width={96} height={96} />
+          <img src="/images/logo.webp" alt="" className="preloader__logo" width={96} height={96} />
           <span className="preloader__word">
             {WORDMARK.split(" ").map((word, i) => (
               <span key={word} style={{ animationDelay: `${0.12 + i * 0.09}s` }}>{word}</span>
             ))}
           </span>
         </div>
-        <SmoothScroll>
+        <RouteScroll />
           <Header />
           <main>{children}</main>
           <Suspense>
@@ -74,7 +73,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <PageTransition />
           <LazyWidgets />
           <SmartConnect />
-        </SmoothScroll>
       </body>
     </html>
   );

@@ -36,17 +36,27 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  compress: true,
   images: {
-    // Images in /public are already compressed WebP. Serving them straight from
-    // the CDN avoids the on-demand optimiser's first-request delay and quota.
-    unoptimized: true,
+    // Every size is made at build time and served straight from the CDN, so no
+    // visitor ever waits for an image to be resized.
+    loader: "custom",
+    loaderFile: "./lib/imageLoader.ts",
+    imageSizes: [480],
+    deviceSizes: [900, 1400],
     remotePatterns: [
       { protocol: "https", hostname: "i.ytimg.com" },
       { protocol: "https", hostname: "*.public.blob.vercel-storage.com" },
     ],
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // Pictures, flags and videos: a month in the browser, a year on the CDN (each deploy clears the CDN).
+      // Give a replaced picture a new file name, or returning visitors may keep the old one for a while.
+      // Code and fonts under /_next/static are already cached for good by Next.js.
+      { source: "/:dir(images|_img|flags|videos)/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=2592000, s-maxage=31536000, stale-while-revalidate=86400" }] },
+    ];
   },
   async redirects() {
     // Old site linked blog posts under /other/<slug>; keep those links working.

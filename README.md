@@ -89,3 +89,10 @@ To switch on AI answers, add these in Vercel → Project → Settings → Enviro
 | `BEA_ASSISTANT_FAST` | optional, `1` turns on fast mode (faster output, 2× price) |
 
 Each visitor is limited to 20 messages per 5 minutes per server instance.
+
+## Speed
+
+- Animations are plain CSS and never follow the scroll position. Cards that shrank and faded while scrolling made browsers draw blank or black areas, so please don't bring them back.
+- Drop new photos into `public/images` as WebP, about 1400 px wide. `npm run dev` and `npm run build` make the smaller copies phones use.
+- Pictures, flags and videos are cached for a month in the browser. When you replace one, give it a new file name.
+- The enquiry form, popups and chat bubble load after the page, the chat bubble last.

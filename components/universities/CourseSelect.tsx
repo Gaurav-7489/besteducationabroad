@@ -11,7 +11,7 @@ import { whatsappUrl } from "@/lib/smartconnect/whatsapp";
 import { WhatsappIcon } from "../icons";
 import { Button } from "../ui/Button";
 
-const SHOWN = 24;
+const SHOWN = 12;
 const id = (c: Course) => `${c.level}|${c.title}|${c.detail ?? ""}`;
 
 /** Tick courses, then ask BEA about them on WhatsApp or with the contact form. */
@@ -19,7 +19,7 @@ export default function CourseSelect({ name, courses }: { name: string; courses:
   const [picked, setPicked] = useState<Course[]>([]);
   const [find, setFind] = useState("");
   const [level, setLevel] = useState<Level>();
-  const [open, setOpen] = useState<Level[]>([]);
+  const [open, setOpen] = useState<Partial<Record<Level, number>>>({});
   useEffect(() => {
     const q = new URLSearchParams(location.search).get("find");
     if (q) setFind(q.slice(0, 80));
@@ -34,7 +34,7 @@ export default function CourseSelect({ name, courses }: { name: string; courses:
 
   return (
     <>
-      {courses.length > SHOWN && (
+      {courses.length > 24 && (
         <label className="relative mt-5 block max-w-xl">
           <span className="sr-only">Find a course at {name}</span>
           <Search aria-hidden className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted" />
@@ -54,12 +54,12 @@ export default function CourseSelect({ name, courses }: { name: string; courses:
       {has.map((l) => {
         const group = list.filter((c) => c.level === l);
         if (!group.length) return null;
-        const all = open.includes(l) || group.length <= SHOWN + 4;
+        const count = open[l] ?? SHOWN;
         return (
           <section key={l} className="mt-8">
             <h3 className="text-lg font-bold">{levelNames[l]} <span className="font-medium text-muted">{group.length}</span></h3>
             <ul className="mt-2 grid grid-cols-1 gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
-              {(all ? group : group.slice(0, SHOWN)).map((c) => {
+              {group.slice(0, count).map((c) => {
                 const on = isPicked(c);
                 return (
                   <li key={id(c)} className="border-b border-line">
@@ -74,7 +74,7 @@ export default function CourseSelect({ name, courses }: { name: string; courses:
                 );
               })}
             </ul>
-            {!all && <button type="button" onClick={() => setOpen((o) => [...o, l])} className="mt-3 min-h-11 font-medium underline decoration-sun-deep decoration-2 underline-offset-4">Show all {group.length}</button>}
+            {group.length > count && <button type="button" onClick={() => setOpen((o) => ({ ...o, [l]: count + SHOWN }))} className="mt-3 min-h-11 font-medium underline decoration-sun-deep decoration-2 underline-offset-4">Show {Math.min(SHOWN, group.length - count)} more</button>}
           </section>
         );
       })}

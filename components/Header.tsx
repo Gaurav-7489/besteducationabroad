@@ -3,70 +3,44 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { ArrowUpRight, Compass, Mail, Phone } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { useLenis } from "lenis/react";
 import clsx from "clsx";
-import { contact, findOut, forUniversities, nav, socials } from "@/lib/site";
-import { whatsappHello } from "@/lib/smartconnect/whatsapp";
+import { contact, findOut, forUniversities, nav } from "@/lib/nav";
+import { useScrollLock } from "@/lib/scrollLock";
 import { EnquiryButton } from "./smartconnect/EnquiryButton";
 import LanguageSwitcher from "./LanguageSwitcher";
 import SoundToggle from "./SoundToggle";
-import { FacebookLogo, InstagramLogo, WhatsappLogo, YoutubeLogo } from "./brandLogos";
-
-export function Socials({ className, size = "size-6" }: { className?: string; size?: string }) {
-  const items = [
-    { href: socials.instagram, label: "Instagram", Icon: InstagramLogo },
-    { href: whatsappHello(), label: "WhatsApp", Icon: WhatsappLogo },
-    { href: socials.facebook, label: "Facebook", Icon: FacebookLogo },
-    { href: socials.youtube, label: "YouTube", Icon: YoutubeLogo },
-  ];
-  return (
-    <div className={clsx("flex items-center gap-1", className)}>
-      {items.map(({ href, label, Icon }) => (
-        <motion.a
-          key={label}
-          href={href}
-          target="_blank"
-          rel="noreferrer"
-          aria-label={label}
-          whileHover={{ y: -2, scale: 1.08 }}
-          whileTap={{ scale: 0.9 }}
-          className="inline-flex size-11 items-center justify-center rounded-full"
-        >
-          <Icon className={size} />
-        </motion.a>
-      ))}
-    </div>
-  );
-}
+import { Socials } from "./Socials";
 
 export default function Header() {
   const pathname = usePathname();
-  const { scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
-  const [hovered, setHovered] = useState<string | null>(null);
-  const scrolledRef = useRef(false);
-  const hiddenRef = useRef(false);
+  const isOpen = useRef(false);
 
-  useMotionValueEvent(scrollY, "change", (v) => {
-    const prev = scrollY.getPrevious() ?? 0;
-    const nextScrolled = v > 40;
-    const nextHidden = v > 400 && v > prev && !open;
-    // Only touch React state when something actually flips, not on every scroll frame.
-    if (nextScrolled !== scrolledRef.current) setScrolled((scrolledRef.current = nextScrolled));
-    if (nextHidden !== hiddenRef.current) setHidden((hiddenRef.current = nextHidden));
-  });
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      // React ignores a set to the same value, so this only re-renders when something flips.
+      setScrolled(y > 40);
+      if (Math.abs(y - last) > 4) {
+        setHidden(y > 400 && y > last && !isOpen.current);
+        last = y;
+      }
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => setOpen(false), [pathname]);
-  const lenis = useLenis();
   useEffect(() => {
-    if (open) lenis?.stop();
-    else lenis?.start();
-  }, [open, lenis]);
+    isOpen.current = open;
+  }, [open]);
+  useScrollLock(open);
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
@@ -92,11 +66,7 @@ export default function Header() {
         </div>
       </div>
 
-      <motion.header
-        animate={{ y: hidden ? -110 : 0 }}
-        transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-        className="sticky top-0 z-40 px-3 pt-3 will-change-transform"
-      >
+      <header className={clsx("sticky top-0 z-40 px-3 pt-3 transition-transform duration-500 ease-out-expo", hidden && "-translate-y-[110px]")}>
         <div
           className={clsx(
             "mx-auto flex h-[72px] max-w-[1320px] items-center justify-between rounded-full pl-2 pr-2 transition-[background-color,box-shadow] duration-500 ease-out-expo",
@@ -104,28 +74,24 @@ export default function Header() {
           )}
         >
           <Link href="/" className="flex items-center gap-3 rounded-full pr-3" aria-label="Best Education Abroad home">
-            <motion.span className="relative block size-12 overflow-hidden rounded-full bg-ink">
-              <Image src="/images/logo-sm.png" alt="" fill unoptimized priority className="object-cover" />
-            </motion.span>
+            <span className="relative block size-12 overflow-hidden rounded-full bg-ink">
+              <Image src="/images/logo.webp" alt="" fill unoptimized priority className="object-cover" />
+            </span>
             <span className="hidden leading-tight sm:block lg:hidden xl:block">
               <span className="block whitespace-nowrap font-display text-lg font-bold">Best Education Abroad</span>
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-0.5 lg:flex" onMouseLeave={() => setHovered(null)}>
+          <nav className="hidden items-center gap-0.5 lg:flex">
             {nav.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                onMouseEnter={() => setHovered(item.href)}
-                className={clsx("relative whitespace-nowrap px-3 py-2 text-base font-medium transition-colors xl:px-3.5 min-[1360px]:px-4", isActive(item.href) ? "text-ink" : "text-ink/65 hover:text-ink")}
+                className={clsx("relative whitespace-nowrap rounded-full px-3 py-2 text-base font-medium transition-colors xl:px-3.5 min-[1360px]:px-4", isActive(item.href) ? "text-ink" : "text-ink/65 hover:bg-ink/[0.06] hover:text-ink")}
               >
-                {hovered === item.href && (
-                  <motion.span layoutId="nav-hover" className="absolute inset-0 rounded-full bg-ink/[0.06]" transition={{ type: "spring", stiffness: 380, damping: 30 }} />
-                )}
                 <span className="relative">{item.label}</span>
                 {isActive(item.href) && (
-                  <motion.span layoutId="nav-active" className="absolute bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-sun-deep" />
+                  <span className="absolute bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-sun-deep" />
                 )}
               </Link>
             ))}
@@ -151,24 +117,17 @@ export default function Header() {
               className="relative inline-flex size-12 items-center justify-center rounded-full bg-ink text-paper lg:hidden"
             >
               <span className="relative block h-3 w-5">
-                <motion.span animate={open ? { rotate: 45, top: 5 } : { rotate: 0, top: 0 }} className="absolute left-0 h-0.5 w-5 rounded bg-current" />
-                <motion.span animate={open ? { rotate: -45, top: 5 } : { rotate: 0, top: 10 }} className="absolute left-0 h-0.5 w-5 rounded bg-current" />
+                <span className={clsx("absolute left-0 top-[5px] h-0.5 w-5 rounded bg-current transition-transform duration-300", open ? "rotate-45" : "-translate-y-[5px]")} />
+                <span className={clsx("absolute left-0 top-[5px] h-0.5 w-5 rounded bg-current transition-transform duration-300", open ? "-rotate-45" : "translate-y-[5px]")} />
               </span>
             </button>
           </div>
         </div>
 
-        <AnimatePresence>
           {open && (
             // Full-width sheet filling the rest of the screen. Sizes scale with the screen
             // height (dvh) so everything fits without scrolling, even on short phones.
-            <motion.div
-              initial={{ clipPath: "inset(0 0 100% 0 round 28px)" }}
-              animate={{ clipPath: "inset(0 0 0% 0 round 28px)" }}
-              exit={{ clipPath: "inset(0 0 100% 0 round 28px)" }}
-              transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
-              data-lenis-prevent
-              className="-mx-3 mt-2 flex h-[calc(100dvh-5.75rem)] flex-col overflow-y-auto overscroll-contain rounded-t-[28px] bg-ink text-paper lg:hidden"
+            <div className="menu-in -mx-3 mt-2 flex h-[calc(100dvh-5.75rem)] flex-col overflow-y-auto overscroll-contain rounded-t-[28px] bg-ink text-paper lg:hidden"
             >
               <nav className="flex flex-1 flex-col justify-between px-6 pb-[max(1rem,env(safe-area-inset-bottom))] pt-[clamp(0.5rem,2dvh,1.5rem)] sm:px-10">
                 <div>
@@ -177,12 +136,7 @@ export default function Header() {
                     <ArrowUpRight className="size-5" />
                   </Link>
                   {[...nav, forUniversities].map((item, i) => (
-                    <motion.div
-                      key={item.href}
-                      initial={{ opacity: 0, y: 24 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.15 + i * 0.05, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                    >
+                    <div key={item.href} className="rise-in" style={{ animationDelay: `${0.04 + i * 0.035}s` }}>
                       <Link
                         href={item.href}
                         className={clsx(
@@ -193,24 +147,19 @@ export default function Header() {
                         {item.label}
                         <ArrowUpRight className="size-5 opacity-40" />
                       </Link>
-                    </motion.div>
+                    </div>
                   ))}
                 </div>
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 0.5, duration: 0.5 }}
-                  className="mt-4 flex flex-col text-[15px] text-white/70"
+                <div className="mt-4 flex flex-col text-[15px] text-white/70"
                 >
                   <a href={contact.phoneHref} className="inline-flex min-h-10 items-center">{contact.phoneDisplay}</a>
                   <a href={`mailto:${contact.email}`} className="inline-flex min-h-10 items-center break-all">{contact.email}</a>
                   <Socials className="-ml-2 text-paper" />
-                </motion.div>
+                </div>
               </nav>
-            </motion.div>
+            </div>
           )}
-        </AnimatePresence>
-      </motion.header>
+      </header>
     </>
   );
 }

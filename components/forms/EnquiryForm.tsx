@@ -1,6 +1,5 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
 import { Check, Copy, Mail, Plus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import clsx from "clsx";
@@ -18,7 +17,6 @@ import { choicesFor } from "./choices";
 import { Input, Textarea } from "./Field";
 import FieldPicker from "./FieldPicker";
 
-const ease = [0.16, 1, 0.3, 1] as const;
 const linkCls = "inline-flex min-h-11 items-center gap-1.5 text-sm font-medium underline underline-offset-4";
 const kinds = kindChoices.map((k) => ({ value: k.kind, label: k.label, hint: k.hint }));
 
@@ -183,13 +181,7 @@ export default function EnquiryForm({
             <Plus className={clsx("size-4 transition-transform duration-300", more && "rotate-45")} />
             {more ? "Hide extra details" : "Add more detail (optional)"}
           </button>
-          <AnimatePresence initial={false}>
-            {more && (
-              <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.4, ease }} className="-mx-1.5 overflow-hidden">
-                <div className="grid grid-cols-1 gap-3 px-1.5 pb-1.5 pt-2 sm:grid-cols-2">{extra.map(render)}</div>
-              </motion.div>
-            )}
-          </AnimatePresence>
+          {more && <div className="rise-in grid grid-cols-1 gap-3 pb-1.5 pt-2 sm:grid-cols-2">{extra.map(render)}</div>}
         </div>
       )}
       <div className="flex flex-wrap gap-3 pt-2 sm:col-span-2">
