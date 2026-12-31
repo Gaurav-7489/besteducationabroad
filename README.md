@@ -1,6 +1,6 @@
 # Best Education Abroad — website redesign
 
-A redesign of [besteducationabroad.in](https://www.besteducationabroad.in/) built with **Next.js 16**, **Tailwind CSS v4**, **Motion** (Framer Motion) and **Lenis** smooth scrolling.
+A redesign of [besteducationabroad.in](https://www.besteducationabroad.in/) built with **Next.js 16** and **Tailwind CSS v4**. Animations are plain CSS.
 
 ## Run locally
 
